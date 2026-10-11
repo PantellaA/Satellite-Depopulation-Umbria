@@ -1,0 +1,1197 @@
+﻿codice_comune,comune,anno,popolazione,fonte,provincia,stima
+054001,Assisi,2014,27840,ISTAT_ricostruzione,Perugia,False
+054001,Assisi,2015,27969,ISTAT_ricostruzione,Perugia,False
+054001,Assisi,2016,27957,ISTAT_ricostruzione,Perugia,False
+054001,Assisi,2017,28033,ISTAT_ricostruzione,Perugia,False
+054001,Assisi,2018,27990,ISTAT_ricostruzione,Perugia,False
+054001,Assisi,2019,27928,ISTAT_POSAS,Perugia,False
+054001,Assisi,2020,27952,ISTAT_POSAS,Perugia,False
+054001,Assisi,2021,28004,ISTAT_POSAS,Perugia,False
+054001,Assisi,2022,27880,ISTAT_POSAS,Perugia,False
+054001,Assisi,2023,27671,ISTAT_POSAS,Perugia,False
+054001,Assisi,2024,27507,ISTAT_POSAS,Perugia,False
+054001,Assisi,2025,27468,ISTAT_POSAS,Perugia,False
+054001,Assisi,2026,27400,ISTAT_POSAS,Perugia,True
+054002,Bastia Umbra,2014,21821,ISTAT_ricostruzione,Perugia,False
+054002,Bastia Umbra,2015,21764,ISTAT_ricostruzione,Perugia,False
+054002,Bastia Umbra,2016,21671,ISTAT_ricostruzione,Perugia,False
+054002,Bastia Umbra,2017,21522,ISTAT_ricostruzione,Perugia,False
+054002,Bastia Umbra,2018,21482,ISTAT_ricostruzione,Perugia,False
+054002,Bastia Umbra,2019,21480,ISTAT_POSAS,Perugia,False
+054002,Bastia Umbra,2020,21472,ISTAT_POSAS,Perugia,False
+054002,Bastia Umbra,2021,21379,ISTAT_POSAS,Perugia,False
+054002,Bastia Umbra,2022,21256,ISTAT_POSAS,Perugia,False
+054002,Bastia Umbra,2023,21267,ISTAT_POSAS,Perugia,False
+054002,Bastia Umbra,2024,21292,ISTAT_POSAS,Perugia,False
+054002,Bastia Umbra,2025,21321,ISTAT_POSAS,Perugia,False
+054002,Bastia Umbra,2026,21497,ISTAT_POSAS,Perugia,True
+054003,Bettona,2014,4344,ISTAT_ricostruzione,Perugia,False
+054003,Bettona,2015,4321,ISTAT_ricostruzione,Perugia,False
+054003,Bettona,2016,4326,ISTAT_ricostruzione,Perugia,False
+054003,Bettona,2017,4327,ISTAT_ricostruzione,Perugia,False
+054003,Bettona,2018,4273,ISTAT_ricostruzione,Perugia,False
+054003,Bettona,2019,4247,ISTAT_POSAS,Perugia,False
+054003,Bettona,2020,4260,ISTAT_POSAS,Perugia,False
+054003,Bettona,2021,4297,ISTAT_POSAS,Perugia,False
+054003,Bettona,2022,4288,ISTAT_POSAS,Perugia,False
+054003,Bettona,2023,4225,ISTAT_POSAS,Perugia,False
+054003,Bettona,2024,4256,ISTAT_POSAS,Perugia,False
+054003,Bettona,2025,4227,ISTAT_POSAS,Perugia,False
+054003,Bettona,2026,4247,ISTAT_POSAS,Perugia,True
+054004,Bevagna,2014,5167,ISTAT_ricostruzione,Perugia,False
+054004,Bevagna,2015,5120,ISTAT_ricostruzione,Perugia,False
+054004,Bevagna,2016,5062,ISTAT_ricostruzione,Perugia,False
+054004,Bevagna,2017,5073,ISTAT_ricostruzione,Perugia,False
+054004,Bevagna,2018,5000,ISTAT_ricostruzione,Perugia,False
+054004,Bevagna,2019,4932,ISTAT_POSAS,Perugia,False
+054004,Bevagna,2020,4902,ISTAT_POSAS,Perugia,False
+054004,Bevagna,2021,4833,ISTAT_POSAS,Perugia,False
+054004,Bevagna,2022,4777,ISTAT_POSAS,Perugia,False
+054004,Bevagna,2023,4793,ISTAT_POSAS,Perugia,False
+054004,Bevagna,2024,4743,ISTAT_POSAS,Perugia,False
+054004,Bevagna,2025,4747,ISTAT_POSAS,Perugia,False
+054004,Bevagna,2026,4736,ISTAT_POSAS,Perugia,True
+054005,Campello sul Clitunno,2014,2502,ISTAT_ricostruzione,Perugia,False
+054005,Campello sul Clitunno,2015,2475,ISTAT_ricostruzione,Perugia,False
+054005,Campello sul Clitunno,2016,2438,ISTAT_ricostruzione,Perugia,False
+054005,Campello sul Clitunno,2017,2399,ISTAT_ricostruzione,Perugia,False
+054005,Campello sul Clitunno,2018,2353,ISTAT_ricostruzione,Perugia,False
+054005,Campello sul Clitunno,2019,2336,ISTAT_POSAS,Perugia,False
+054005,Campello sul Clitunno,2020,2371,ISTAT_POSAS,Perugia,False
+054005,Campello sul Clitunno,2021,2361,ISTAT_POSAS,Perugia,False
+054005,Campello sul Clitunno,2022,2347,ISTAT_POSAS,Perugia,False
+054005,Campello sul Clitunno,2023,2316,ISTAT_POSAS,Perugia,False
+054005,Campello sul Clitunno,2024,2323,ISTAT_POSAS,Perugia,False
+054005,Campello sul Clitunno,2025,2316,ISTAT_POSAS,Perugia,False
+054005,Campello sul Clitunno,2026,2311,ISTAT_POSAS,Perugia,True
+054006,Cannara,2014,4375,ISTAT_ricostruzione,Perugia,False
+054006,Cannara,2015,4321,ISTAT_ricostruzione,Perugia,False
+054006,Cannara,2016,4266,ISTAT_ricostruzione,Perugia,False
+054006,Cannara,2017,4257,ISTAT_ricostruzione,Perugia,False
+054006,Cannara,2018,4264,ISTAT_ricostruzione,Perugia,False
+054006,Cannara,2019,4290,ISTAT_POSAS,Perugia,False
+054006,Cannara,2020,4248,ISTAT_POSAS,Perugia,False
+054006,Cannara,2021,4256,ISTAT_POSAS,Perugia,False
+054006,Cannara,2022,4198,ISTAT_POSAS,Perugia,False
+054006,Cannara,2023,4184,ISTAT_POSAS,Perugia,False
+054006,Cannara,2024,4171,ISTAT_POSAS,Perugia,False
+054006,Cannara,2025,4155,ISTAT_POSAS,Perugia,False
+054006,Cannara,2026,4169,ISTAT_POSAS,Perugia,True
+054007,Cascia,2014,3244,ISTAT_ricostruzione,Perugia,False
+054007,Cascia,2015,3233,ISTAT_ricostruzione,Perugia,False
+054007,Cascia,2016,3207,ISTAT_ricostruzione,Perugia,False
+054007,Cascia,2017,3164,ISTAT_ricostruzione,Perugia,False
+054007,Cascia,2018,3093,ISTAT_ricostruzione,Perugia,False
+054007,Cascia,2019,3085,ISTAT_POSAS,Perugia,False
+054007,Cascia,2020,3063,ISTAT_POSAS,Perugia,False
+054007,Cascia,2021,2977,ISTAT_POSAS,Perugia,False
+054007,Cascia,2022,2979,ISTAT_POSAS,Perugia,False
+054007,Cascia,2023,2965,ISTAT_POSAS,Perugia,False
+054007,Cascia,2024,2966,ISTAT_POSAS,Perugia,False
+054007,Cascia,2025,2948,ISTAT_POSAS,Perugia,False
+054007,Cascia,2026,2930,ISTAT_POSAS,Perugia,True
+054008,Castel Ritaldi,2014,3302,ISTAT_ricostruzione,Perugia,False
+054008,Castel Ritaldi,2015,3269,ISTAT_ricostruzione,Perugia,False
+054008,Castel Ritaldi,2016,3238,ISTAT_ricostruzione,Perugia,False
+054008,Castel Ritaldi,2017,3253,ISTAT_ricostruzione,Perugia,False
+054008,Castel Ritaldi,2018,3212,ISTAT_ricostruzione,Perugia,False
+054008,Castel Ritaldi,2019,3180,ISTAT_POSAS,Perugia,False
+054008,Castel Ritaldi,2020,3149,ISTAT_POSAS,Perugia,False
+054008,Castel Ritaldi,2021,3072,ISTAT_POSAS,Perugia,False
+054008,Castel Ritaldi,2022,3048,ISTAT_POSAS,Perugia,False
+054008,Castel Ritaldi,2023,3051,ISTAT_POSAS,Perugia,False
+054008,Castel Ritaldi,2024,3043,ISTAT_POSAS,Perugia,False
+054008,Castel Ritaldi,2025,3017,ISTAT_POSAS,Perugia,False
+054008,Castel Ritaldi,2026,2994,ISTAT_POSAS,Perugia,True
+054009,Castiglione del Lago,2014,15432,ISTAT_ricostruzione,Perugia,False
+054009,Castiglione del Lago,2015,15425,ISTAT_ricostruzione,Perugia,False
+054009,Castiglione del Lago,2016,15167,ISTAT_ricostruzione,Perugia,False
+054009,Castiglione del Lago,2017,14993,ISTAT_ricostruzione,Perugia,False
+054009,Castiglione del Lago,2018,14977,ISTAT_ricostruzione,Perugia,False
+054009,Castiglione del Lago,2019,14841,ISTAT_POSAS,Perugia,False
+054009,Castiglione del Lago,2020,14771,ISTAT_POSAS,Perugia,False
+054009,Castiglione del Lago,2021,15160,ISTAT_POSAS,Perugia,False
+054009,Castiglione del Lago,2022,15193,ISTAT_POSAS,Perugia,False
+054009,Castiglione del Lago,2023,15158,ISTAT_POSAS,Perugia,False
+054009,Castiglione del Lago,2024,15136,ISTAT_POSAS,Perugia,False
+054009,Castiglione del Lago,2025,15173,ISTAT_POSAS,Perugia,False
+054009,Castiglione del Lago,2026,15202,ISTAT_POSAS,Perugia,True
+054010,Cerreto di Spoleto,2014,1090,ISTAT_ricostruzione,Perugia,False
+054010,Cerreto di Spoleto,2015,1082,ISTAT_ricostruzione,Perugia,False
+054010,Cerreto di Spoleto,2016,1068,ISTAT_ricostruzione,Perugia,False
+054010,Cerreto di Spoleto,2017,1061,ISTAT_ricostruzione,Perugia,False
+054010,Cerreto di Spoleto,2018,1050,ISTAT_ricostruzione,Perugia,False
+054010,Cerreto di Spoleto,2019,1036,ISTAT_POSAS,Perugia,False
+054010,Cerreto di Spoleto,2020,1010,ISTAT_POSAS,Perugia,False
+054010,Cerreto di Spoleto,2021,1014,ISTAT_POSAS,Perugia,False
+054010,Cerreto di Spoleto,2022,985,ISTAT_POSAS,Perugia,False
+054010,Cerreto di Spoleto,2023,973,ISTAT_POSAS,Perugia,False
+054010,Cerreto di Spoleto,2024,970,ISTAT_POSAS,Perugia,False
+054010,Cerreto di Spoleto,2025,958,ISTAT_POSAS,Perugia,False
+054010,Cerreto di Spoleto,2026,961,ISTAT_POSAS,Perugia,True
+054011,Citerna,2014,3527,ISTAT_ricostruzione,Perugia,False
+054011,Citerna,2015,3522,ISTAT_ricostruzione,Perugia,False
+054011,Citerna,2016,3514,ISTAT_ricostruzione,Perugia,False
+054011,Citerna,2017,3502,ISTAT_ricostruzione,Perugia,False
+054011,Citerna,2018,3442,ISTAT_ricostruzione,Perugia,False
+054011,Citerna,2019,3400,ISTAT_POSAS,Perugia,False
+054011,Citerna,2020,3428,ISTAT_POSAS,Perugia,False
+054011,Citerna,2021,3419,ISTAT_POSAS,Perugia,False
+054011,Citerna,2022,3428,ISTAT_POSAS,Perugia,False
+054011,Citerna,2023,3367,ISTAT_POSAS,Perugia,False
+054011,Citerna,2024,3372,ISTAT_POSAS,Perugia,False
+054011,Citerna,2025,3400,ISTAT_POSAS,Perugia,False
+054011,Citerna,2026,3383,ISTAT_POSAS,Perugia,True
+054012,Città della Pieve,2014,7822,ISTAT_ricostruzione,Perugia,False
+054012,Città della Pieve,2015,7758,ISTAT_ricostruzione,Perugia,False
+054012,Città della Pieve,2016,7697,ISTAT_ricostruzione,Perugia,False
+054012,Città della Pieve,2017,7726,ISTAT_ricostruzione,Perugia,False
+054012,Città della Pieve,2018,7668,ISTAT_ricostruzione,Perugia,False
+054012,Città della Pieve,2019,7687,ISTAT_POSAS,Perugia,False
+054012,Città della Pieve,2020,7663,ISTAT_POSAS,Perugia,False
+054012,Città della Pieve,2021,7571,ISTAT_POSAS,Perugia,False
+054012,Città della Pieve,2022,7512,ISTAT_POSAS,Perugia,False
+054012,Città della Pieve,2023,7482,ISTAT_POSAS,Perugia,False
+054012,Città della Pieve,2024,7399,ISTAT_POSAS,Perugia,False
+054012,Città della Pieve,2025,7388,ISTAT_POSAS,Perugia,False
+054012,Città della Pieve,2026,7377,ISTAT_POSAS,Perugia,True
+054013,Città di Castello,2014,40031,ISTAT_ricostruzione,Perugia,False
+054013,Città di Castello,2015,39804,ISTAT_ricostruzione,Perugia,False
+054013,Città di Castello,2016,39588,ISTAT_ricostruzione,Perugia,False
+054013,Città di Castello,2017,39300,ISTAT_ricostruzione,Perugia,False
+054013,Città di Castello,2018,39109,ISTAT_ricostruzione,Perugia,False
+054013,Città di Castello,2019,38819,ISTAT_POSAS,Perugia,False
+054013,Città di Castello,2020,38650,ISTAT_POSAS,Perugia,False
+054013,Città di Castello,2021,38657,ISTAT_POSAS,Perugia,False
+054013,Città di Castello,2022,38505,ISTAT_POSAS,Perugia,False
+054013,Città di Castello,2023,38280,ISTAT_POSAS,Perugia,False
+054013,Città di Castello,2024,38100,ISTAT_POSAS,Perugia,False
+054013,Città di Castello,2025,37871,ISTAT_POSAS,Perugia,False
+054013,Città di Castello,2026,37847,ISTAT_POSAS,Perugia,True
+054014,Collazzone,2014,3482,ISTAT_ricostruzione,Perugia,False
+054014,Collazzone,2015,3422,ISTAT_ricostruzione,Perugia,False
+054014,Collazzone,2016,3457,ISTAT_ricostruzione,Perugia,False
+054014,Collazzone,2017,3432,ISTAT_ricostruzione,Perugia,False
+054014,Collazzone,2018,3421,ISTAT_ricostruzione,Perugia,False
+054014,Collazzone,2019,3410,ISTAT_POSAS,Perugia,False
+054014,Collazzone,2020,3381,ISTAT_POSAS,Perugia,False
+054014,Collazzone,2021,3400,ISTAT_POSAS,Perugia,False
+054014,Collazzone,2022,3365,ISTAT_POSAS,Perugia,False
+054014,Collazzone,2023,3325,ISTAT_POSAS,Perugia,False
+054014,Collazzone,2024,3302,ISTAT_POSAS,Perugia,False
+054014,Collazzone,2025,3288,ISTAT_POSAS,Perugia,False
+054014,Collazzone,2026,3284,ISTAT_POSAS,Perugia,True
+054015,Corciano,2014,20929,ISTAT_ricostruzione,Perugia,False
+054015,Corciano,2015,21081,ISTAT_ricostruzione,Perugia,False
+054015,Corciano,2016,21046,ISTAT_ricostruzione,Perugia,False
+054015,Corciano,2017,21070,ISTAT_ricostruzione,Perugia,False
+054015,Corciano,2018,21152,ISTAT_ricostruzione,Perugia,False
+054015,Corciano,2019,21124,ISTAT_POSAS,Perugia,False
+054015,Corciano,2020,21196,ISTAT_POSAS,Perugia,False
+054015,Corciano,2021,21391,ISTAT_POSAS,Perugia,False
+054015,Corciano,2022,21429,ISTAT_POSAS,Perugia,False
+054015,Corciano,2023,21605,ISTAT_POSAS,Perugia,False
+054015,Corciano,2024,21619,ISTAT_POSAS,Perugia,False
+054015,Corciano,2025,21623,ISTAT_POSAS,Perugia,False
+054015,Corciano,2026,21603,ISTAT_POSAS,Perugia,True
+054016,Costacciaro,2014,1253,ISTAT_ricostruzione,Perugia,False
+054016,Costacciaro,2015,1231,ISTAT_ricostruzione,Perugia,False
+054016,Costacciaro,2016,1212,ISTAT_ricostruzione,Perugia,False
+054016,Costacciaro,2017,1182,ISTAT_ricostruzione,Perugia,False
+054016,Costacciaro,2018,1166,ISTAT_ricostruzione,Perugia,False
+054016,Costacciaro,2019,1156,ISTAT_POSAS,Perugia,False
+054016,Costacciaro,2020,1139,ISTAT_POSAS,Perugia,False
+054016,Costacciaro,2021,1119,ISTAT_POSAS,Perugia,False
+054016,Costacciaro,2022,1110,ISTAT_POSAS,Perugia,False
+054016,Costacciaro,2023,1057,ISTAT_POSAS,Perugia,False
+054016,Costacciaro,2024,1046,ISTAT_POSAS,Perugia,False
+054016,Costacciaro,2025,1031,ISTAT_POSAS,Perugia,False
+054016,Costacciaro,2026,1020,ISTAT_POSAS,Perugia,True
+054017,Deruta,2014,9691,ISTAT_ricostruzione,Perugia,False
+054017,Deruta,2015,9524,ISTAT_ricostruzione,Perugia,False
+054017,Deruta,2016,9534,ISTAT_ricostruzione,Perugia,False
+054017,Deruta,2017,9516,ISTAT_ricostruzione,Perugia,False
+054017,Deruta,2018,9557,ISTAT_ricostruzione,Perugia,False
+054017,Deruta,2019,9550,ISTAT_POSAS,Perugia,False
+054017,Deruta,2020,9413,ISTAT_POSAS,Perugia,False
+054017,Deruta,2021,9478,ISTAT_POSAS,Perugia,False
+054017,Deruta,2022,9444,ISTAT_POSAS,Perugia,False
+054017,Deruta,2023,9470,ISTAT_POSAS,Perugia,False
+054017,Deruta,2024,9486,ISTAT_POSAS,Perugia,False
+054017,Deruta,2025,9530,ISTAT_POSAS,Perugia,False
+054017,Deruta,2026,9562,ISTAT_POSAS,Perugia,True
+054018,Foligno,2014,56696,ISTAT_ricostruzione,Perugia,False
+054018,Foligno,2015,56595,ISTAT_ricostruzione,Perugia,False
+054018,Foligno,2016,56340,ISTAT_ricostruzione,Perugia,False
+054018,Foligno,2017,56215,ISTAT_ricostruzione,Perugia,False
+054018,Foligno,2018,55870,ISTAT_ricostruzione,Perugia,False
+054018,Foligno,2019,55802,ISTAT_POSAS,Perugia,False
+054018,Foligno,2020,55609,ISTAT_POSAS,Perugia,False
+054018,Foligno,2021,55831,ISTAT_POSAS,Perugia,False
+054018,Foligno,2022,55503,ISTAT_POSAS,Perugia,False
+054018,Foligno,2023,55370,ISTAT_POSAS,Perugia,False
+054018,Foligno,2024,55265,ISTAT_POSAS,Perugia,False
+054018,Foligno,2025,55303,ISTAT_POSAS,Perugia,False
+054018,Foligno,2026,55262,ISTAT_POSAS,Perugia,True
+054019,Fossato di Vico,2014,2854,ISTAT_ricostruzione,Perugia,False
+054019,Fossato di Vico,2015,2804,ISTAT_ricostruzione,Perugia,False
+054019,Fossato di Vico,2016,2787,ISTAT_ricostruzione,Perugia,False
+054019,Fossato di Vico,2017,2756,ISTAT_ricostruzione,Perugia,False
+054019,Fossato di Vico,2018,2666,ISTAT_ricostruzione,Perugia,False
+054019,Fossato di Vico,2019,2630,ISTAT_POSAS,Perugia,False
+054019,Fossato di Vico,2020,2654,ISTAT_POSAS,Perugia,False
+054019,Fossato di Vico,2021,2650,ISTAT_POSAS,Perugia,False
+054019,Fossato di Vico,2022,2652,ISTAT_POSAS,Perugia,False
+054019,Fossato di Vico,2023,2641,ISTAT_POSAS,Perugia,False
+054019,Fossato di Vico,2024,2611,ISTAT_POSAS,Perugia,False
+054019,Fossato di Vico,2025,2555,ISTAT_POSAS,Perugia,False
+054019,Fossato di Vico,2026,2585,ISTAT_POSAS,Perugia,True
+054020,Fratta Todina,2014,1847,ISTAT_ricostruzione,Perugia,False
+054020,Fratta Todina,2015,1847,ISTAT_ricostruzione,Perugia,False
+054020,Fratta Todina,2016,1810,ISTAT_ricostruzione,Perugia,False
+054020,Fratta Todina,2017,1802,ISTAT_ricostruzione,Perugia,False
+054020,Fratta Todina,2018,1789,ISTAT_ricostruzione,Perugia,False
+054020,Fratta Todina,2019,1839,ISTAT_POSAS,Perugia,False
+054020,Fratta Todina,2020,1817,ISTAT_POSAS,Perugia,False
+054020,Fratta Todina,2021,1823,ISTAT_POSAS,Perugia,False
+054020,Fratta Todina,2022,1845,ISTAT_POSAS,Perugia,False
+054020,Fratta Todina,2023,1861,ISTAT_POSAS,Perugia,False
+054020,Fratta Todina,2024,1869,ISTAT_POSAS,Perugia,False
+054020,Fratta Todina,2025,1897,ISTAT_POSAS,Perugia,False
+054020,Fratta Todina,2026,1913,ISTAT_POSAS,Perugia,True
+054021,Giano dell'Umbria,2014,3818,ISTAT_ricostruzione,Perugia,False
+054021,Giano dell'Umbria,2015,3792,ISTAT_ricostruzione,Perugia,False
+054021,Giano dell'Umbria,2016,3820,ISTAT_ricostruzione,Perugia,False
+054021,Giano dell'Umbria,2017,3845,ISTAT_ricostruzione,Perugia,False
+054021,Giano dell'Umbria,2018,3861,ISTAT_ricostruzione,Perugia,False
+054021,Giano dell'Umbria,2019,3810,ISTAT_POSAS,Perugia,False
+054021,Giano dell'Umbria,2020,3766,ISTAT_POSAS,Perugia,False
+054021,Giano dell'Umbria,2021,3756,ISTAT_POSAS,Perugia,False
+054021,Giano dell'Umbria,2022,3654,ISTAT_POSAS,Perugia,False
+054021,Giano dell'Umbria,2023,3670,ISTAT_POSAS,Perugia,False
+054021,Giano dell'Umbria,2024,3663,ISTAT_POSAS,Perugia,False
+054021,Giano dell'Umbria,2025,3636,ISTAT_POSAS,Perugia,False
+054021,Giano dell'Umbria,2026,3669,ISTAT_POSAS,Perugia,True
+054022,Gualdo Cattaneo,2014,6259,ISTAT_ricostruzione,Perugia,False
+054022,Gualdo Cattaneo,2015,6229,ISTAT_ricostruzione,Perugia,False
+054022,Gualdo Cattaneo,2016,6120,ISTAT_ricostruzione,Perugia,False
+054022,Gualdo Cattaneo,2017,6025,ISTAT_ricostruzione,Perugia,False
+054022,Gualdo Cattaneo,2018,5921,ISTAT_ricostruzione,Perugia,False
+054022,Gualdo Cattaneo,2019,5847,ISTAT_POSAS,Perugia,False
+054022,Gualdo Cattaneo,2020,5789,ISTAT_POSAS,Perugia,False
+054022,Gualdo Cattaneo,2021,5759,ISTAT_POSAS,Perugia,False
+054022,Gualdo Cattaneo,2022,5691,ISTAT_POSAS,Perugia,False
+054022,Gualdo Cattaneo,2023,5625,ISTAT_POSAS,Perugia,False
+054022,Gualdo Cattaneo,2024,5616,ISTAT_POSAS,Perugia,False
+054022,Gualdo Cattaneo,2025,5613,ISTAT_POSAS,Perugia,False
+054022,Gualdo Cattaneo,2026,5628,ISTAT_POSAS,Perugia,True
+054023,Gualdo Tadino,2014,15387,ISTAT_ricostruzione,Perugia,False
+054023,Gualdo Tadino,2015,15261,ISTAT_ricostruzione,Perugia,False
+054023,Gualdo Tadino,2016,15103,ISTAT_ricostruzione,Perugia,False
+054023,Gualdo Tadino,2017,14921,ISTAT_ricostruzione,Perugia,False
+054023,Gualdo Tadino,2018,14858,ISTAT_ricostruzione,Perugia,False
+054023,Gualdo Tadino,2019,14815,ISTAT_POSAS,Perugia,False
+054023,Gualdo Tadino,2020,14614,ISTAT_POSAS,Perugia,False
+054023,Gualdo Tadino,2021,14408,ISTAT_POSAS,Perugia,False
+054023,Gualdo Tadino,2022,14313,ISTAT_POSAS,Perugia,False
+054023,Gualdo Tadino,2023,14328,ISTAT_POSAS,Perugia,False
+054023,Gualdo Tadino,2024,14255,ISTAT_POSAS,Perugia,False
+054023,Gualdo Tadino,2025,14224,ISTAT_POSAS,Perugia,False
+054023,Gualdo Tadino,2026,14133,ISTAT_POSAS,Perugia,True
+054024,Gubbio,2014,32546,ISTAT_ricostruzione,Perugia,False
+054024,Gubbio,2015,32456,ISTAT_ricostruzione,Perugia,False
+054024,Gubbio,2016,32195,ISTAT_ricostruzione,Perugia,False
+054024,Gubbio,2017,31987,ISTAT_ricostruzione,Perugia,False
+054024,Gubbio,2018,31843,ISTAT_ricostruzione,Perugia,False
+054024,Gubbio,2019,31747,ISTAT_POSAS,Perugia,False
+054024,Gubbio,2020,31516,ISTAT_POSAS,Perugia,False
+054024,Gubbio,2021,30923,ISTAT_POSAS,Perugia,False
+054024,Gubbio,2022,30650,ISTAT_POSAS,Perugia,False
+054024,Gubbio,2023,30516,ISTAT_POSAS,Perugia,False
+054024,Gubbio,2024,30388,ISTAT_POSAS,Perugia,False
+054024,Gubbio,2025,30308,ISTAT_POSAS,Perugia,False
+054024,Gubbio,2026,30190,ISTAT_POSAS,Perugia,True
+054025,Lisciano Niccone,2014,629,ISTAT_ricostruzione,Perugia,False
+054025,Lisciano Niccone,2015,630,ISTAT_ricostruzione,Perugia,False
+054025,Lisciano Niccone,2016,607,ISTAT_ricostruzione,Perugia,False
+054025,Lisciano Niccone,2017,598,ISTAT_ricostruzione,Perugia,False
+054025,Lisciano Niccone,2018,600,ISTAT_ricostruzione,Perugia,False
+054025,Lisciano Niccone,2019,594,ISTAT_POSAS,Perugia,False
+054025,Lisciano Niccone,2020,593,ISTAT_POSAS,Perugia,False
+054025,Lisciano Niccone,2021,590,ISTAT_POSAS,Perugia,False
+054025,Lisciano Niccone,2022,596,ISTAT_POSAS,Perugia,False
+054025,Lisciano Niccone,2023,599,ISTAT_POSAS,Perugia,False
+054025,Lisciano Niccone,2024,610,ISTAT_POSAS,Perugia,False
+054025,Lisciano Niccone,2025,596,ISTAT_POSAS,Perugia,False
+054025,Lisciano Niccone,2026,602,ISTAT_POSAS,Perugia,True
+054026,Magione,2014,14867,ISTAT_ricostruzione,Perugia,False
+054026,Magione,2015,14874,ISTAT_ricostruzione,Perugia,False
+054026,Magione,2016,14835,ISTAT_ricostruzione,Perugia,False
+054026,Magione,2017,14859,ISTAT_ricostruzione,Perugia,False
+054026,Magione,2018,14827,ISTAT_ricostruzione,Perugia,False
+054026,Magione,2019,14808,ISTAT_POSAS,Perugia,False
+054026,Magione,2020,14778,ISTAT_POSAS,Perugia,False
+054026,Magione,2021,14612,ISTAT_POSAS,Perugia,False
+054026,Magione,2022,14602,ISTAT_POSAS,Perugia,False
+054026,Magione,2023,14658,ISTAT_POSAS,Perugia,False
+054026,Magione,2024,14652,ISTAT_POSAS,Perugia,False
+054026,Magione,2025,14680,ISTAT_POSAS,Perugia,False
+054026,Magione,2026,14662,ISTAT_POSAS,Perugia,True
+054027,Marsciano,2014,18733,ISTAT_ricostruzione,Perugia,False
+054027,Marsciano,2015,18760,ISTAT_ricostruzione,Perugia,False
+054027,Marsciano,2016,18690,ISTAT_ricostruzione,Perugia,False
+054027,Marsciano,2017,18491,ISTAT_ricostruzione,Perugia,False
+054027,Marsciano,2018,18335,ISTAT_ricostruzione,Perugia,False
+054027,Marsciano,2019,18175,ISTAT_POSAS,Perugia,False
+054027,Marsciano,2020,18089,ISTAT_POSAS,Perugia,False
+054027,Marsciano,2021,18201,ISTAT_POSAS,Perugia,False
+054027,Marsciano,2022,18038,ISTAT_POSAS,Perugia,False
+054027,Marsciano,2023,18048,ISTAT_POSAS,Perugia,False
+054027,Marsciano,2024,17988,ISTAT_POSAS,Perugia,False
+054027,Marsciano,2025,17931,ISTAT_POSAS,Perugia,False
+054027,Marsciano,2026,17962,ISTAT_POSAS,Perugia,True
+054028,Massa Martana,2014,3803,ISTAT_ricostruzione,Perugia,False
+054028,Massa Martana,2015,3741,ISTAT_ricostruzione,Perugia,False
+054028,Massa Martana,2016,3747,ISTAT_ricostruzione,Perugia,False
+054028,Massa Martana,2017,3730,ISTAT_ricostruzione,Perugia,False
+054028,Massa Martana,2018,3724,ISTAT_ricostruzione,Perugia,False
+054028,Massa Martana,2019,3651,ISTAT_POSAS,Perugia,False
+054028,Massa Martana,2020,3668,ISTAT_POSAS,Perugia,False
+054028,Massa Martana,2021,3642,ISTAT_POSAS,Perugia,False
+054028,Massa Martana,2022,3641,ISTAT_POSAS,Perugia,False
+054028,Massa Martana,2023,3631,ISTAT_POSAS,Perugia,False
+054028,Massa Martana,2024,3604,ISTAT_POSAS,Perugia,False
+054028,Massa Martana,2025,3577,ISTAT_POSAS,Perugia,False
+054028,Massa Martana,2026,3553,ISTAT_POSAS,Perugia,True
+054029,Monte Castello di Vibio,2014,1614,ISTAT_ricostruzione,Perugia,False
+054029,Monte Castello di Vibio,2015,1613,ISTAT_ricostruzione,Perugia,False
+054029,Monte Castello di Vibio,2016,1561,ISTAT_ricostruzione,Perugia,False
+054029,Monte Castello di Vibio,2017,1547,ISTAT_ricostruzione,Perugia,False
+054029,Monte Castello di Vibio,2018,1530,ISTAT_ricostruzione,Perugia,False
+054029,Monte Castello di Vibio,2019,1510,ISTAT_POSAS,Perugia,False
+054029,Monte Castello di Vibio,2020,1495,ISTAT_POSAS,Perugia,False
+054029,Monte Castello di Vibio,2021,1455,ISTAT_POSAS,Perugia,False
+054029,Monte Castello di Vibio,2022,1450,ISTAT_POSAS,Perugia,False
+054029,Monte Castello di Vibio,2023,1427,ISTAT_POSAS,Perugia,False
+054029,Monte Castello di Vibio,2024,1412,ISTAT_POSAS,Perugia,False
+054029,Monte Castello di Vibio,2025,1418,ISTAT_POSAS,Perugia,False
+054029,Monte Castello di Vibio,2026,1378,ISTAT_POSAS,Perugia,True
+054030,Montefalco,2014,5774,ISTAT_ricostruzione,Perugia,False
+054030,Montefalco,2015,5693,ISTAT_ricostruzione,Perugia,False
+054030,Montefalco,2016,5649,ISTAT_ricostruzione,Perugia,False
+054030,Montefalco,2017,5601,ISTAT_ricostruzione,Perugia,False
+054030,Montefalco,2018,5544,ISTAT_ricostruzione,Perugia,False
+054030,Montefalco,2019,5507,ISTAT_POSAS,Perugia,False
+054030,Montefalco,2020,5483,ISTAT_POSAS,Perugia,False
+054030,Montefalco,2021,5461,ISTAT_POSAS,Perugia,False
+054030,Montefalco,2022,5421,ISTAT_POSAS,Perugia,False
+054030,Montefalco,2023,5363,ISTAT_POSAS,Perugia,False
+054030,Montefalco,2024,5326,ISTAT_POSAS,Perugia,False
+054030,Montefalco,2025,5251,ISTAT_POSAS,Perugia,False
+054030,Montefalco,2026,5266,ISTAT_POSAS,Perugia,True
+054031,Monteleone di Spoleto,2014,608,ISTAT_ricostruzione,Perugia,False
+054031,Monteleone di Spoleto,2015,604,ISTAT_ricostruzione,Perugia,False
+054031,Monteleone di Spoleto,2016,595,ISTAT_ricostruzione,Perugia,False
+054031,Monteleone di Spoleto,2017,581,ISTAT_ricostruzione,Perugia,False
+054031,Monteleone di Spoleto,2018,590,ISTAT_ricostruzione,Perugia,False
+054031,Monteleone di Spoleto,2019,587,ISTAT_POSAS,Perugia,False
+054031,Monteleone di Spoleto,2020,580,ISTAT_POSAS,Perugia,False
+054031,Monteleone di Spoleto,2021,574,ISTAT_POSAS,Perugia,False
+054031,Monteleone di Spoleto,2022,567,ISTAT_POSAS,Perugia,False
+054031,Monteleone di Spoleto,2023,555,ISTAT_POSAS,Perugia,False
+054031,Monteleone di Spoleto,2024,552,ISTAT_POSAS,Perugia,False
+054031,Monteleone di Spoleto,2025,539,ISTAT_POSAS,Perugia,False
+054031,Monteleone di Spoleto,2026,535,ISTAT_POSAS,Perugia,True
+054032,Monte Santa Maria Tiberina,2014,1202,ISTAT_ricostruzione,Perugia,False
+054032,Monte Santa Maria Tiberina,2015,1190,ISTAT_ricostruzione,Perugia,False
+054032,Monte Santa Maria Tiberina,2016,1179,ISTAT_ricostruzione,Perugia,False
+054032,Monte Santa Maria Tiberina,2017,1152,ISTAT_ricostruzione,Perugia,False
+054032,Monte Santa Maria Tiberina,2018,1144,ISTAT_ricostruzione,Perugia,False
+054032,Monte Santa Maria Tiberina,2019,1139,ISTAT_POSAS,Perugia,False
+054032,Monte Santa Maria Tiberina,2020,1127,ISTAT_POSAS,Perugia,False
+054032,Monte Santa Maria Tiberina,2021,1120,ISTAT_POSAS,Perugia,False
+054032,Monte Santa Maria Tiberina,2022,1112,ISTAT_POSAS,Perugia,False
+054032,Monte Santa Maria Tiberina,2023,1089,ISTAT_POSAS,Perugia,False
+054032,Monte Santa Maria Tiberina,2024,1084,ISTAT_POSAS,Perugia,False
+054032,Monte Santa Maria Tiberina,2025,1060,ISTAT_POSAS,Perugia,False
+054032,Monte Santa Maria Tiberina,2026,1045,ISTAT_POSAS,Perugia,True
+054033,Montone,2014,1692,ISTAT_ricostruzione,Perugia,False
+054033,Montone,2015,1676,ISTAT_ricostruzione,Perugia,False
+054033,Montone,2016,1668,ISTAT_ricostruzione,Perugia,False
+054033,Montone,2017,1655,ISTAT_ricostruzione,Perugia,False
+054033,Montone,2018,1626,ISTAT_ricostruzione,Perugia,False
+054033,Montone,2019,1612,ISTAT_POSAS,Perugia,False
+054033,Montone,2020,1604,ISTAT_POSAS,Perugia,False
+054033,Montone,2021,1603,ISTAT_POSAS,Perugia,False
+054033,Montone,2022,1579,ISTAT_POSAS,Perugia,False
+054033,Montone,2023,1585,ISTAT_POSAS,Perugia,False
+054033,Montone,2024,1541,ISTAT_POSAS,Perugia,False
+054033,Montone,2025,1537,ISTAT_POSAS,Perugia,False
+054033,Montone,2026,1534,ISTAT_POSAS,Perugia,True
+054034,Nocera Umbra,2014,5931,ISTAT_ricostruzione,Perugia,False
+054034,Nocera Umbra,2015,5845,ISTAT_ricostruzione,Perugia,False
+054034,Nocera Umbra,2016,5801,ISTAT_ricostruzione,Perugia,False
+054034,Nocera Umbra,2017,5742,ISTAT_ricostruzione,Perugia,False
+054034,Nocera Umbra,2018,5679,ISTAT_ricostruzione,Perugia,False
+054034,Nocera Umbra,2019,5647,ISTAT_POSAS,Perugia,False
+054034,Nocera Umbra,2020,5619,ISTAT_POSAS,Perugia,False
+054034,Nocera Umbra,2021,5601,ISTAT_POSAS,Perugia,False
+054034,Nocera Umbra,2022,5584,ISTAT_POSAS,Perugia,False
+054034,Nocera Umbra,2023,5528,ISTAT_POSAS,Perugia,False
+054034,Nocera Umbra,2024,5530,ISTAT_POSAS,Perugia,False
+054034,Nocera Umbra,2025,5506,ISTAT_POSAS,Perugia,False
+054034,Nocera Umbra,2026,5474,ISTAT_POSAS,Perugia,True
+054035,Norcia,2014,4934,ISTAT_ricostruzione,Perugia,False
+054035,Norcia,2015,4926,ISTAT_ricostruzione,Perugia,False
+054035,Norcia,2016,4950,ISTAT_ricostruzione,Perugia,False
+054035,Norcia,2017,4972,ISTAT_ricostruzione,Perugia,False
+054035,Norcia,2018,4868,ISTAT_ricostruzione,Perugia,False
+054035,Norcia,2019,4781,ISTAT_POSAS,Perugia,False
+054035,Norcia,2020,4724,ISTAT_POSAS,Perugia,False
+054035,Norcia,2021,4617,ISTAT_POSAS,Perugia,False
+054035,Norcia,2022,4556,ISTAT_POSAS,Perugia,False
+054035,Norcia,2023,4543,ISTAT_POSAS,Perugia,False
+054035,Norcia,2024,4497,ISTAT_POSAS,Perugia,False
+054035,Norcia,2025,4457,ISTAT_POSAS,Perugia,False
+054035,Norcia,2026,4399,ISTAT_POSAS,Perugia,True
+054036,Paciano,2014,987,ISTAT_ricostruzione,Perugia,False
+054036,Paciano,2015,971,ISTAT_ricostruzione,Perugia,False
+054036,Paciano,2016,981,ISTAT_ricostruzione,Perugia,False
+054036,Paciano,2017,973,ISTAT_ricostruzione,Perugia,False
+054036,Paciano,2018,989,ISTAT_ricostruzione,Perugia,False
+054036,Paciano,2019,984,ISTAT_POSAS,Perugia,False
+054036,Paciano,2020,968,ISTAT_POSAS,Perugia,False
+054036,Paciano,2021,950,ISTAT_POSAS,Perugia,False
+054036,Paciano,2022,952,ISTAT_POSAS,Perugia,False
+054036,Paciano,2023,955,ISTAT_POSAS,Perugia,False
+054036,Paciano,2024,940,ISTAT_POSAS,Perugia,False
+054036,Paciano,2025,937,ISTAT_POSAS,Perugia,False
+054036,Paciano,2026,923,ISTAT_POSAS,Perugia,True
+054037,Panicale,2014,5726,ISTAT_ricostruzione,Perugia,False
+054037,Panicale,2015,5667,ISTAT_ricostruzione,Perugia,False
+054037,Panicale,2016,5659,ISTAT_ricostruzione,Perugia,False
+054037,Panicale,2017,5571,ISTAT_ricostruzione,Perugia,False
+054037,Panicale,2018,5591,ISTAT_ricostruzione,Perugia,False
+054037,Panicale,2019,5525,ISTAT_POSAS,Perugia,False
+054037,Panicale,2020,5497,ISTAT_POSAS,Perugia,False
+054037,Panicale,2021,5421,ISTAT_POSAS,Perugia,False
+054037,Panicale,2022,5332,ISTAT_POSAS,Perugia,False
+054037,Panicale,2023,5302,ISTAT_POSAS,Perugia,False
+054037,Panicale,2024,5293,ISTAT_POSAS,Perugia,False
+054037,Panicale,2025,5312,ISTAT_POSAS,Perugia,False
+054037,Panicale,2026,5317,ISTAT_POSAS,Perugia,True
+054038,Passignano sul Trasimeno,2014,5655,ISTAT_ricostruzione,Perugia,False
+054038,Passignano sul Trasimeno,2015,5706,ISTAT_ricostruzione,Perugia,False
+054038,Passignano sul Trasimeno,2016,5651,ISTAT_ricostruzione,Perugia,False
+054038,Passignano sul Trasimeno,2017,5609,ISTAT_ricostruzione,Perugia,False
+054038,Passignano sul Trasimeno,2018,5564,ISTAT_ricostruzione,Perugia,False
+054038,Passignano sul Trasimeno,2019,5520,ISTAT_POSAS,Perugia,False
+054038,Passignano sul Trasimeno,2020,5509,ISTAT_POSAS,Perugia,False
+054038,Passignano sul Trasimeno,2021,5651,ISTAT_POSAS,Perugia,False
+054038,Passignano sul Trasimeno,2022,5662,ISTAT_POSAS,Perugia,False
+054038,Passignano sul Trasimeno,2023,5717,ISTAT_POSAS,Perugia,False
+054038,Passignano sul Trasimeno,2024,5691,ISTAT_POSAS,Perugia,False
+054038,Passignano sul Trasimeno,2025,5705,ISTAT_POSAS,Perugia,False
+054038,Passignano sul Trasimeno,2026,5686,ISTAT_POSAS,Perugia,True
+054039,Perugia,2014,165466,ISTAT_ricostruzione,Perugia,False
+054039,Perugia,2015,164227,ISTAT_ricostruzione,Perugia,False
+054039,Perugia,2016,164633,ISTAT_ricostruzione,Perugia,False
+054039,Perugia,2017,165106,ISTAT_ricostruzione,Perugia,False
+054039,Perugia,2018,164371,ISTAT_ricostruzione,Perugia,False
+054039,Perugia,2019,164768,ISTAT_POSAS,Perugia,False
+054039,Perugia,2020,164880,ISTAT_POSAS,Perugia,False
+054039,Perugia,2021,164721,ISTAT_POSAS,Perugia,False
+054039,Perugia,2022,162362,ISTAT_POSAS,Perugia,False
+054039,Perugia,2023,162367,ISTAT_POSAS,Perugia,False
+054039,Perugia,2024,162099,ISTAT_POSAS,Perugia,False
+054039,Perugia,2025,162050,ISTAT_POSAS,Perugia,False
+054039,Perugia,2026,162384,ISTAT_POSAS,Perugia,True
+054040,Piegaro,2014,3773,ISTAT_ricostruzione,Perugia,False
+054040,Piegaro,2015,3706,ISTAT_ricostruzione,Perugia,False
+054040,Piegaro,2016,3638,ISTAT_ricostruzione,Perugia,False
+054040,Piegaro,2017,3611,ISTAT_ricostruzione,Perugia,False
+054040,Piegaro,2018,3554,ISTAT_ricostruzione,Perugia,False
+054040,Piegaro,2019,3532,ISTAT_POSAS,Perugia,False
+054040,Piegaro,2020,3521,ISTAT_POSAS,Perugia,False
+054040,Piegaro,2021,3419,ISTAT_POSAS,Perugia,False
+054040,Piegaro,2022,3389,ISTAT_POSAS,Perugia,False
+054040,Piegaro,2023,3400,ISTAT_POSAS,Perugia,False
+054040,Piegaro,2024,3347,ISTAT_POSAS,Perugia,False
+054040,Piegaro,2025,3347,ISTAT_POSAS,Perugia,False
+054040,Piegaro,2026,3321,ISTAT_POSAS,Perugia,True
+054041,Pietralunga,2014,2124,ISTAT_ricostruzione,Perugia,False
+054041,Pietralunga,2015,2096,ISTAT_ricostruzione,Perugia,False
+054041,Pietralunga,2016,2090,ISTAT_ricostruzione,Perugia,False
+054041,Pietralunga,2017,2083,ISTAT_ricostruzione,Perugia,False
+054041,Pietralunga,2018,2053,ISTAT_ricostruzione,Perugia,False
+054041,Pietralunga,2019,2028,ISTAT_POSAS,Perugia,False
+054041,Pietralunga,2020,2010,ISTAT_POSAS,Perugia,False
+054041,Pietralunga,2021,1995,ISTAT_POSAS,Perugia,False
+054041,Pietralunga,2022,1990,ISTAT_POSAS,Perugia,False
+054041,Pietralunga,2023,1991,ISTAT_POSAS,Perugia,False
+054041,Pietralunga,2024,1973,ISTAT_POSAS,Perugia,False
+054041,Pietralunga,2025,2014,ISTAT_POSAS,Perugia,False
+054041,Pietralunga,2026,2010,ISTAT_POSAS,Perugia,True
+054042,Poggiodomo,2014,132,ISTAT_ricostruzione,Perugia,False
+054042,Poggiodomo,2015,128,ISTAT_ricostruzione,Perugia,False
+054042,Poggiodomo,2016,119,ISTAT_ricostruzione,Perugia,False
+054042,Poggiodomo,2017,114,ISTAT_ricostruzione,Perugia,False
+054042,Poggiodomo,2018,103,ISTAT_ricostruzione,Perugia,False
+054042,Poggiodomo,2019,98,ISTAT_POSAS,Perugia,False
+054042,Poggiodomo,2020,94,ISTAT_POSAS,Perugia,False
+054042,Poggiodomo,2021,94,ISTAT_POSAS,Perugia,False
+054042,Poggiodomo,2022,99,ISTAT_POSAS,Perugia,False
+054042,Poggiodomo,2023,94,ISTAT_POSAS,Perugia,False
+054042,Poggiodomo,2024,91,ISTAT_POSAS,Perugia,False
+054042,Poggiodomo,2025,84,ISTAT_POSAS,Perugia,False
+054042,Poggiodomo,2026,81,ISTAT_POSAS,Perugia,True
+054043,Preci,2014,734,ISTAT_ricostruzione,Perugia,False
+054043,Preci,2015,739,ISTAT_ricostruzione,Perugia,False
+054043,Preci,2016,715,ISTAT_ricostruzione,Perugia,False
+054043,Preci,2017,709,ISTAT_ricostruzione,Perugia,False
+054043,Preci,2018,697,ISTAT_ricostruzione,Perugia,False
+054043,Preci,2019,695,ISTAT_POSAS,Perugia,False
+054043,Preci,2020,706,ISTAT_POSAS,Perugia,False
+054043,Preci,2021,700,ISTAT_POSAS,Perugia,False
+054043,Preci,2022,683,ISTAT_POSAS,Perugia,False
+054043,Preci,2023,682,ISTAT_POSAS,Perugia,False
+054043,Preci,2024,698,ISTAT_POSAS,Perugia,False
+054043,Preci,2025,686,ISTAT_POSAS,Perugia,False
+054043,Preci,2026,678,ISTAT_POSAS,Perugia,True
+054044,San Giustino,2014,11320,ISTAT_ricostruzione,Perugia,False
+054044,San Giustino,2015,11272,ISTAT_ricostruzione,Perugia,False
+054044,San Giustino,2016,11185,ISTAT_ricostruzione,Perugia,False
+054044,San Giustino,2017,11113,ISTAT_ricostruzione,Perugia,False
+054044,San Giustino,2018,11086,ISTAT_ricostruzione,Perugia,False
+054044,San Giustino,2019,11108,ISTAT_POSAS,Perugia,False
+054044,San Giustino,2020,10988,ISTAT_POSAS,Perugia,False
+054044,San Giustino,2021,10975,ISTAT_POSAS,Perugia,False
+054044,San Giustino,2022,10956,ISTAT_POSAS,Perugia,False
+054044,San Giustino,2023,11080,ISTAT_POSAS,Perugia,False
+054044,San Giustino,2024,11092,ISTAT_POSAS,Perugia,False
+054044,San Giustino,2025,11060,ISTAT_POSAS,Perugia,False
+054044,San Giustino,2026,11020,ISTAT_POSAS,Perugia,True
+054045,Sant'Anatolia di Narco,2014,557,ISTAT_ricostruzione,Perugia,False
+054045,Sant'Anatolia di Narco,2015,569,ISTAT_ricostruzione,Perugia,False
+054045,Sant'Anatolia di Narco,2016,573,ISTAT_ricostruzione,Perugia,False
+054045,Sant'Anatolia di Narco,2017,564,ISTAT_ricostruzione,Perugia,False
+054045,Sant'Anatolia di Narco,2018,554,ISTAT_ricostruzione,Perugia,False
+054045,Sant'Anatolia di Narco,2019,558,ISTAT_POSAS,Perugia,False
+054045,Sant'Anatolia di Narco,2020,543,ISTAT_POSAS,Perugia,False
+054045,Sant'Anatolia di Narco,2021,526,ISTAT_POSAS,Perugia,False
+054045,Sant'Anatolia di Narco,2022,526,ISTAT_POSAS,Perugia,False
+054045,Sant'Anatolia di Narco,2023,501,ISTAT_POSAS,Perugia,False
+054045,Sant'Anatolia di Narco,2024,484,ISTAT_POSAS,Perugia,False
+054045,Sant'Anatolia di Narco,2025,486,ISTAT_POSAS,Perugia,False
+054045,Sant'Anatolia di Narco,2026,490,ISTAT_POSAS,Perugia,True
+054046,Scheggia e Pascelupo,2014,1398,ISTAT_ricostruzione,Perugia,False
+054046,Scheggia e Pascelupo,2015,1410,ISTAT_ricostruzione,Perugia,False
+054046,Scheggia e Pascelupo,2016,1389,ISTAT_ricostruzione,Perugia,False
+054046,Scheggia e Pascelupo,2017,1372,ISTAT_ricostruzione,Perugia,False
+054046,Scheggia e Pascelupo,2018,1342,ISTAT_ricostruzione,Perugia,False
+054046,Scheggia e Pascelupo,2019,1331,ISTAT_POSAS,Perugia,False
+054046,Scheggia e Pascelupo,2020,1345,ISTAT_POSAS,Perugia,False
+054046,Scheggia e Pascelupo,2021,1315,ISTAT_POSAS,Perugia,False
+054046,Scheggia e Pascelupo,2022,1280,ISTAT_POSAS,Perugia,False
+054046,Scheggia e Pascelupo,2023,1238,ISTAT_POSAS,Perugia,False
+054046,Scheggia e Pascelupo,2024,1244,ISTAT_POSAS,Perugia,False
+054046,Scheggia e Pascelupo,2025,1246,ISTAT_POSAS,Perugia,False
+054046,Scheggia e Pascelupo,2026,1231,ISTAT_POSAS,Perugia,True
+054047,Scheggino,2014,500,ISTAT_ricostruzione,Perugia,False
+054047,Scheggino,2015,482,ISTAT_ricostruzione,Perugia,False
+054047,Scheggino,2016,465,ISTAT_ricostruzione,Perugia,False
+054047,Scheggino,2017,451,ISTAT_ricostruzione,Perugia,False
+054047,Scheggino,2018,452,ISTAT_ricostruzione,Perugia,False
+054047,Scheggino,2019,461,ISTAT_POSAS,Perugia,False
+054047,Scheggino,2020,462,ISTAT_POSAS,Perugia,False
+054047,Scheggino,2021,463,ISTAT_POSAS,Perugia,False
+054047,Scheggino,2022,451,ISTAT_POSAS,Perugia,False
+054047,Scheggino,2023,446,ISTAT_POSAS,Perugia,False
+054047,Scheggino,2024,435,ISTAT_POSAS,Perugia,False
+054047,Scheggino,2025,426,ISTAT_POSAS,Perugia,False
+054047,Scheggino,2026,422,ISTAT_POSAS,Perugia,True
+054048,Sellano,2014,1115,ISTAT_ricostruzione,Perugia,False
+054048,Sellano,2015,1118,ISTAT_ricostruzione,Perugia,False
+054048,Sellano,2016,1080,ISTAT_ricostruzione,Perugia,False
+054048,Sellano,2017,1075,ISTAT_ricostruzione,Perugia,False
+054048,Sellano,2018,1053,ISTAT_ricostruzione,Perugia,False
+054048,Sellano,2019,1028,ISTAT_POSAS,Perugia,False
+054048,Sellano,2020,1037,ISTAT_POSAS,Perugia,False
+054048,Sellano,2021,1003,ISTAT_POSAS,Perugia,False
+054048,Sellano,2022,1002,ISTAT_POSAS,Perugia,False
+054048,Sellano,2023,972,ISTAT_POSAS,Perugia,False
+054048,Sellano,2024,964,ISTAT_POSAS,Perugia,False
+054048,Sellano,2025,944,ISTAT_POSAS,Perugia,False
+054048,Sellano,2026,918,ISTAT_POSAS,Perugia,True
+054049,Sigillo,2014,2465,ISTAT_ricostruzione,Perugia,False
+054049,Sigillo,2015,2426,ISTAT_ricostruzione,Perugia,False
+054049,Sigillo,2016,2408,ISTAT_ricostruzione,Perugia,False
+054049,Sigillo,2017,2373,ISTAT_ricostruzione,Perugia,False
+054049,Sigillo,2018,2361,ISTAT_ricostruzione,Perugia,False
+054049,Sigillo,2019,2363,ISTAT_POSAS,Perugia,False
+054049,Sigillo,2020,2314,ISTAT_POSAS,Perugia,False
+054049,Sigillo,2021,2319,ISTAT_POSAS,Perugia,False
+054049,Sigillo,2022,2305,ISTAT_POSAS,Perugia,False
+054049,Sigillo,2023,2335,ISTAT_POSAS,Perugia,False
+054049,Sigillo,2024,2308,ISTAT_POSAS,Perugia,False
+054049,Sigillo,2025,2299,ISTAT_POSAS,Perugia,False
+054049,Sigillo,2026,2282,ISTAT_POSAS,Perugia,True
+054050,Spello,2014,8686,ISTAT_ricostruzione,Perugia,False
+054050,Spello,2015,8711,ISTAT_ricostruzione,Perugia,False
+054050,Spello,2016,8634,ISTAT_ricostruzione,Perugia,False
+054050,Spello,2017,8571,ISTAT_ricostruzione,Perugia,False
+054050,Spello,2018,8552,ISTAT_ricostruzione,Perugia,False
+054050,Spello,2019,8534,ISTAT_POSAS,Perugia,False
+054050,Spello,2020,8434,ISTAT_POSAS,Perugia,False
+054050,Spello,2021,8371,ISTAT_POSAS,Perugia,False
+054050,Spello,2022,8314,ISTAT_POSAS,Perugia,False
+054050,Spello,2023,8274,ISTAT_POSAS,Perugia,False
+054050,Spello,2024,8270,ISTAT_POSAS,Perugia,False
+054050,Spello,2025,8210,ISTAT_POSAS,Perugia,False
+054050,Spello,2026,8208,ISTAT_POSAS,Perugia,True
+054051,Spoleto,2014,38344,ISTAT_ricostruzione,Perugia,False
+054051,Spoleto,2015,38412,ISTAT_ricostruzione,Perugia,False
+054051,Spoleto,2016,37996,ISTAT_ricostruzione,Perugia,False
+054051,Spoleto,2017,37803,ISTAT_ricostruzione,Perugia,False
+054051,Spoleto,2018,37734,ISTAT_ricostruzione,Perugia,False
+054051,Spoleto,2019,37630,ISTAT_POSAS,Perugia,False
+054051,Spoleto,2020,37389,ISTAT_POSAS,Perugia,False
+054051,Spoleto,2021,36914,ISTAT_POSAS,Perugia,False
+054051,Spoleto,2022,36467,ISTAT_POSAS,Perugia,False
+054051,Spoleto,2023,36360,ISTAT_POSAS,Perugia,False
+054051,Spoleto,2024,36149,ISTAT_POSAS,Perugia,False
+054051,Spoleto,2025,35983,ISTAT_POSAS,Perugia,False
+054051,Spoleto,2026,35875,ISTAT_POSAS,Perugia,True
+054052,Todi,2014,16756,ISTAT_ricostruzione,Perugia,False
+054052,Todi,2015,16618,ISTAT_ricostruzione,Perugia,False
+054052,Todi,2016,16401,ISTAT_ricostruzione,Perugia,False
+054052,Todi,2017,16148,ISTAT_ricostruzione,Perugia,False
+054052,Todi,2018,16002,ISTAT_ricostruzione,Perugia,False
+054052,Todi,2019,15754,ISTAT_POSAS,Perugia,False
+054052,Todi,2020,15614,ISTAT_POSAS,Perugia,False
+054052,Todi,2021,15877,ISTAT_POSAS,Perugia,False
+054052,Todi,2022,15789,ISTAT_POSAS,Perugia,False
+054052,Todi,2023,15698,ISTAT_POSAS,Perugia,False
+054052,Todi,2024,15572,ISTAT_POSAS,Perugia,False
+054052,Todi,2025,15481,ISTAT_POSAS,Perugia,False
+054052,Todi,2026,15432,ISTAT_POSAS,Perugia,True
+054053,Torgiano,2014,6631,ISTAT_ricostruzione,Perugia,False
+054053,Torgiano,2015,6647,ISTAT_ricostruzione,Perugia,False
+054053,Torgiano,2016,6634,ISTAT_ricostruzione,Perugia,False
+054053,Torgiano,2017,6623,ISTAT_ricostruzione,Perugia,False
+054053,Torgiano,2018,6518,ISTAT_ricostruzione,Perugia,False
+054053,Torgiano,2019,6449,ISTAT_POSAS,Perugia,False
+054053,Torgiano,2020,6461,ISTAT_POSAS,Perugia,False
+054053,Torgiano,2021,6644,ISTAT_POSAS,Perugia,False
+054053,Torgiano,2022,6640,ISTAT_POSAS,Perugia,False
+054053,Torgiano,2023,6597,ISTAT_POSAS,Perugia,False
+054053,Torgiano,2024,6598,ISTAT_POSAS,Perugia,False
+054053,Torgiano,2025,6585,ISTAT_POSAS,Perugia,False
+054053,Torgiano,2026,6628,ISTAT_POSAS,Perugia,True
+054054,Trevi,2014,8431,ISTAT_ricostruzione,Perugia,False
+054054,Trevi,2015,8479,ISTAT_ricostruzione,Perugia,False
+054054,Trevi,2016,8419,ISTAT_ricostruzione,Perugia,False
+054054,Trevi,2017,8291,ISTAT_ricostruzione,Perugia,False
+054054,Trevi,2018,8266,ISTAT_ricostruzione,Perugia,False
+054054,Trevi,2019,8253,ISTAT_POSAS,Perugia,False
+054054,Trevi,2020,8243,ISTAT_POSAS,Perugia,False
+054054,Trevi,2021,8130,ISTAT_POSAS,Perugia,False
+054054,Trevi,2022,8127,ISTAT_POSAS,Perugia,False
+054054,Trevi,2023,8076,ISTAT_POSAS,Perugia,False
+054054,Trevi,2024,7959,ISTAT_POSAS,Perugia,False
+054054,Trevi,2025,7927,ISTAT_POSAS,Perugia,False
+054054,Trevi,2026,7969,ISTAT_POSAS,Perugia,True
+054055,Tuoro sul Trasimeno,2014,3852,ISTAT_ricostruzione,Perugia,False
+054055,Tuoro sul Trasimeno,2015,3837,ISTAT_ricostruzione,Perugia,False
+054055,Tuoro sul Trasimeno,2016,3787,ISTAT_ricostruzione,Perugia,False
+054055,Tuoro sul Trasimeno,2017,3791,ISTAT_ricostruzione,Perugia,False
+054055,Tuoro sul Trasimeno,2018,3761,ISTAT_ricostruzione,Perugia,False
+054055,Tuoro sul Trasimeno,2019,3777,ISTAT_POSAS,Perugia,False
+054055,Tuoro sul Trasimeno,2020,3784,ISTAT_POSAS,Perugia,False
+054055,Tuoro sul Trasimeno,2021,3738,ISTAT_POSAS,Perugia,False
+054055,Tuoro sul Trasimeno,2022,3743,ISTAT_POSAS,Perugia,False
+054055,Tuoro sul Trasimeno,2023,3733,ISTAT_POSAS,Perugia,False
+054055,Tuoro sul Trasimeno,2024,3732,ISTAT_POSAS,Perugia,False
+054055,Tuoro sul Trasimeno,2025,3779,ISTAT_POSAS,Perugia,False
+054055,Tuoro sul Trasimeno,2026,3793,ISTAT_POSAS,Perugia,True
+054056,Umbertide,2014,16650,ISTAT_ricostruzione,Perugia,False
+054056,Umbertide,2015,16533,ISTAT_ricostruzione,Perugia,False
+054056,Umbertide,2016,16538,ISTAT_ricostruzione,Perugia,False
+054056,Umbertide,2017,16439,ISTAT_ricostruzione,Perugia,False
+054056,Umbertide,2018,16344,ISTAT_ricostruzione,Perugia,False
+054056,Umbertide,2019,16426,ISTAT_POSAS,Perugia,False
+054056,Umbertide,2020,16398,ISTAT_POSAS,Perugia,False
+054056,Umbertide,2021,16367,ISTAT_POSAS,Perugia,False
+054056,Umbertide,2022,16358,ISTAT_POSAS,Perugia,False
+054056,Umbertide,2023,16338,ISTAT_POSAS,Perugia,False
+054056,Umbertide,2024,16254,ISTAT_POSAS,Perugia,False
+054056,Umbertide,2025,16232,ISTAT_POSAS,Perugia,False
+054056,Umbertide,2026,16207,ISTAT_POSAS,Perugia,True
+054057,Valfabbrica,2014,3453,ISTAT_ricostruzione,Perugia,False
+054057,Valfabbrica,2015,3401,ISTAT_ricostruzione,Perugia,False
+054057,Valfabbrica,2016,3353,ISTAT_ricostruzione,Perugia,False
+054057,Valfabbrica,2017,3362,ISTAT_ricostruzione,Perugia,False
+054057,Valfabbrica,2018,3362,ISTAT_ricostruzione,Perugia,False
+054057,Valfabbrica,2019,3319,ISTAT_POSAS,Perugia,False
+054057,Valfabbrica,2020,3253,ISTAT_POSAS,Perugia,False
+054057,Valfabbrica,2021,3253,ISTAT_POSAS,Perugia,False
+054057,Valfabbrica,2022,3246,ISTAT_POSAS,Perugia,False
+054057,Valfabbrica,2023,3214,ISTAT_POSAS,Perugia,False
+054057,Valfabbrica,2024,3226,ISTAT_POSAS,Perugia,False
+054057,Valfabbrica,2025,3224,ISTAT_POSAS,Perugia,False
+054057,Valfabbrica,2026,3225,ISTAT_POSAS,Perugia,True
+054058,Vallo di Nera,2014,387,ISTAT_ricostruzione,Perugia,False
+054058,Vallo di Nera,2015,375,ISTAT_ricostruzione,Perugia,False
+054058,Vallo di Nera,2016,368,ISTAT_ricostruzione,Perugia,False
+054058,Vallo di Nera,2017,380,ISTAT_ricostruzione,Perugia,False
+054058,Vallo di Nera,2018,365,ISTAT_ricostruzione,Perugia,False
+054058,Vallo di Nera,2019,355,ISTAT_POSAS,Perugia,False
+054058,Vallo di Nera,2020,356,ISTAT_POSAS,Perugia,False
+054058,Vallo di Nera,2021,350,ISTAT_POSAS,Perugia,False
+054058,Vallo di Nera,2022,340,ISTAT_POSAS,Perugia,False
+054058,Vallo di Nera,2023,346,ISTAT_POSAS,Perugia,False
+054058,Vallo di Nera,2024,327,ISTAT_POSAS,Perugia,False
+054058,Vallo di Nera,2025,334,ISTAT_POSAS,Perugia,False
+054058,Vallo di Nera,2026,317,ISTAT_POSAS,Perugia,True
+054059,Valtopina,2014,1450,ISTAT_ricostruzione,Perugia,False
+054059,Valtopina,2015,1432,ISTAT_ricostruzione,Perugia,False
+054059,Valtopina,2016,1376,ISTAT_ricostruzione,Perugia,False
+054059,Valtopina,2017,1381,ISTAT_ricostruzione,Perugia,False
+054059,Valtopina,2018,1366,ISTAT_ricostruzione,Perugia,False
+054059,Valtopina,2019,1331,ISTAT_POSAS,Perugia,False
+054059,Valtopina,2020,1311,ISTAT_POSAS,Perugia,False
+054059,Valtopina,2021,1296,ISTAT_POSAS,Perugia,False
+054059,Valtopina,2022,1271,ISTAT_POSAS,Perugia,False
+054059,Valtopina,2023,1282,ISTAT_POSAS,Perugia,False
+054059,Valtopina,2024,1282,ISTAT_POSAS,Perugia,False
+054059,Valtopina,2025,1288,ISTAT_POSAS,Perugia,False
+054059,Valtopina,2026,1258,ISTAT_POSAS,Perugia,True
+055001,Acquasparta,2014,4862,ISTAT_ricostruzione,Terni,False
+055001,Acquasparta,2015,4786,ISTAT_ricostruzione,Terni,False
+055001,Acquasparta,2016,4705,ISTAT_ricostruzione,Terni,False
+055001,Acquasparta,2017,4667,ISTAT_ricostruzione,Terni,False
+055001,Acquasparta,2018,4636,ISTAT_ricostruzione,Terni,False
+055001,Acquasparta,2019,4623,ISTAT_POSAS,Terni,False
+055001,Acquasparta,2020,4570,ISTAT_POSAS,Terni,False
+055001,Acquasparta,2021,4456,ISTAT_POSAS,Terni,False
+055001,Acquasparta,2022,4436,ISTAT_POSAS,Terni,False
+055001,Acquasparta,2023,4415,ISTAT_POSAS,Terni,False
+055001,Acquasparta,2024,4391,ISTAT_POSAS,Terni,False
+055001,Acquasparta,2025,4351,ISTAT_POSAS,Terni,False
+055001,Acquasparta,2026,4330,ISTAT_POSAS,Terni,True
+055002,Allerona,2014,1830,ISTAT_ricostruzione,Terni,False
+055002,Allerona,2015,1802,ISTAT_ricostruzione,Terni,False
+055002,Allerona,2016,1796,ISTAT_ricostruzione,Terni,False
+055002,Allerona,2017,1763,ISTAT_ricostruzione,Terni,False
+055002,Allerona,2018,1775,ISTAT_ricostruzione,Terni,False
+055002,Allerona,2019,1764,ISTAT_POSAS,Terni,False
+055002,Allerona,2020,1724,ISTAT_POSAS,Terni,False
+055002,Allerona,2021,1686,ISTAT_POSAS,Terni,False
+055002,Allerona,2022,1685,ISTAT_POSAS,Terni,False
+055002,Allerona,2023,1687,ISTAT_POSAS,Terni,False
+055002,Allerona,2024,1691,ISTAT_POSAS,Terni,False
+055002,Allerona,2025,1687,ISTAT_POSAS,Terni,False
+055002,Allerona,2026,1679,ISTAT_POSAS,Terni,True
+055003,Alviano,2014,1466,ISTAT_ricostruzione,Terni,False
+055003,Alviano,2015,1458,ISTAT_ricostruzione,Terni,False
+055003,Alviano,2016,1464,ISTAT_ricostruzione,Terni,False
+055003,Alviano,2017,1468,ISTAT_ricostruzione,Terni,False
+055003,Alviano,2018,1456,ISTAT_ricostruzione,Terni,False
+055003,Alviano,2019,1444,ISTAT_POSAS,Terni,False
+055003,Alviano,2020,1433,ISTAT_POSAS,Terni,False
+055003,Alviano,2021,1403,ISTAT_POSAS,Terni,False
+055003,Alviano,2022,1396,ISTAT_POSAS,Terni,False
+055003,Alviano,2023,1368,ISTAT_POSAS,Terni,False
+055003,Alviano,2024,1345,ISTAT_POSAS,Terni,False
+055003,Alviano,2025,1330,ISTAT_POSAS,Terni,False
+055003,Alviano,2026,1318,ISTAT_POSAS,Terni,True
+055004,Amelia,2014,11847,ISTAT_ricostruzione,Terni,False
+055004,Amelia,2015,11741,ISTAT_ricostruzione,Terni,False
+055004,Amelia,2016,11691,ISTAT_ricostruzione,Terni,False
+055004,Amelia,2017,11647,ISTAT_ricostruzione,Terni,False
+055004,Amelia,2018,11552,ISTAT_ricostruzione,Terni,False
+055004,Amelia,2019,11499,ISTAT_POSAS,Terni,False
+055004,Amelia,2020,11482,ISTAT_POSAS,Terni,False
+055004,Amelia,2021,11682,ISTAT_POSAS,Terni,False
+055004,Amelia,2022,11607,ISTAT_POSAS,Terni,False
+055004,Amelia,2023,11564,ISTAT_POSAS,Terni,False
+055004,Amelia,2024,11518,ISTAT_POSAS,Terni,False
+055004,Amelia,2025,11474,ISTAT_POSAS,Terni,False
+055004,Amelia,2026,11404,ISTAT_POSAS,Terni,True
+055005,Arrone,2014,2778,ISTAT_ricostruzione,Terni,False
+055005,Arrone,2015,2778,ISTAT_ricostruzione,Terni,False
+055005,Arrone,2016,2745,ISTAT_ricostruzione,Terni,False
+055005,Arrone,2017,2734,ISTAT_ricostruzione,Terni,False
+055005,Arrone,2018,2725,ISTAT_ricostruzione,Terni,False
+055005,Arrone,2019,2713,ISTAT_POSAS,Terni,False
+055005,Arrone,2020,2696,ISTAT_POSAS,Terni,False
+055005,Arrone,2021,2558,ISTAT_POSAS,Terni,False
+055005,Arrone,2022,2561,ISTAT_POSAS,Terni,False
+055005,Arrone,2023,2557,ISTAT_POSAS,Terni,False
+055005,Arrone,2024,2526,ISTAT_POSAS,Terni,False
+055005,Arrone,2025,2493,ISTAT_POSAS,Terni,False
+055005,Arrone,2026,2504,ISTAT_POSAS,Terni,True
+055006,Attigliano,2014,2027,ISTAT_ricostruzione,Terni,False
+055006,Attigliano,2015,2049,ISTAT_ricostruzione,Terni,False
+055006,Attigliano,2016,2060,ISTAT_ricostruzione,Terni,False
+055006,Attigliano,2017,2027,ISTAT_ricostruzione,Terni,False
+055006,Attigliano,2018,2037,ISTAT_ricostruzione,Terni,False
+055006,Attigliano,2019,2023,ISTAT_POSAS,Terni,False
+055006,Attigliano,2020,1998,ISTAT_POSAS,Terni,False
+055006,Attigliano,2021,1950,ISTAT_POSAS,Terni,False
+055006,Attigliano,2022,1969,ISTAT_POSAS,Terni,False
+055006,Attigliano,2023,1963,ISTAT_POSAS,Terni,False
+055006,Attigliano,2024,1974,ISTAT_POSAS,Terni,False
+055006,Attigliano,2025,1946,ISTAT_POSAS,Terni,False
+055006,Attigliano,2026,1962,ISTAT_POSAS,Terni,True
+055007,Baschi,2014,2816,ISTAT_ricostruzione,Terni,False
+055007,Baschi,2015,2773,ISTAT_ricostruzione,Terni,False
+055007,Baschi,2016,2715,ISTAT_ricostruzione,Terni,False
+055007,Baschi,2017,2710,ISTAT_ricostruzione,Terni,False
+055007,Baschi,2018,2683,ISTAT_ricostruzione,Terni,False
+055007,Baschi,2019,2677,ISTAT_POSAS,Terni,False
+055007,Baschi,2020,2679,ISTAT_POSAS,Terni,False
+055007,Baschi,2021,2657,ISTAT_POSAS,Terni,False
+055007,Baschi,2022,2590,ISTAT_POSAS,Terni,False
+055007,Baschi,2023,2580,ISTAT_POSAS,Terni,False
+055007,Baschi,2024,2555,ISTAT_POSAS,Terni,False
+055007,Baschi,2025,2542,ISTAT_POSAS,Terni,False
+055007,Baschi,2026,2544,ISTAT_POSAS,Terni,True
+055008,Calvi dell'Umbria,2014,1852,ISTAT_ricostruzione,Terni,False
+055008,Calvi dell'Umbria,2015,1842,ISTAT_ricostruzione,Terni,False
+055008,Calvi dell'Umbria,2016,1833,ISTAT_ricostruzione,Terni,False
+055008,Calvi dell'Umbria,2017,1806,ISTAT_ricostruzione,Terni,False
+055008,Calvi dell'Umbria,2018,1771,ISTAT_ricostruzione,Terni,False
+055008,Calvi dell'Umbria,2019,1760,ISTAT_POSAS,Terni,False
+055008,Calvi dell'Umbria,2020,1740,ISTAT_POSAS,Terni,False
+055008,Calvi dell'Umbria,2021,1693,ISTAT_POSAS,Terni,False
+055008,Calvi dell'Umbria,2022,1697,ISTAT_POSAS,Terni,False
+055008,Calvi dell'Umbria,2023,1695,ISTAT_POSAS,Terni,False
+055008,Calvi dell'Umbria,2024,1671,ISTAT_POSAS,Terni,False
+055008,Calvi dell'Umbria,2025,1676,ISTAT_POSAS,Terni,False
+055008,Calvi dell'Umbria,2026,1660,ISTAT_POSAS,Terni,True
+055009,Castel Giorgio,2014,2175,ISTAT_ricostruzione,Terni,False
+055009,Castel Giorgio,2015,2159,ISTAT_ricostruzione,Terni,False
+055009,Castel Giorgio,2016,2120,ISTAT_ricostruzione,Terni,False
+055009,Castel Giorgio,2017,2115,ISTAT_ricostruzione,Terni,False
+055009,Castel Giorgio,2018,2080,ISTAT_ricostruzione,Terni,False
+055009,Castel Giorgio,2019,2106,ISTAT_POSAS,Terni,False
+055009,Castel Giorgio,2020,2095,ISTAT_POSAS,Terni,False
+055009,Castel Giorgio,2021,2037,ISTAT_POSAS,Terni,False
+055009,Castel Giorgio,2022,2034,ISTAT_POSAS,Terni,False
+055009,Castel Giorgio,2023,2023,ISTAT_POSAS,Terni,False
+055009,Castel Giorgio,2024,1989,ISTAT_POSAS,Terni,False
+055009,Castel Giorgio,2025,2002,ISTAT_POSAS,Terni,False
+055009,Castel Giorgio,2026,1992,ISTAT_POSAS,Terni,True
+055010,Castel Viscardo,2014,3033,ISTAT_ricostruzione,Terni,False
+055010,Castel Viscardo,2015,2981,ISTAT_ricostruzione,Terni,False
+055010,Castel Viscardo,2016,2930,ISTAT_ricostruzione,Terni,False
+055010,Castel Viscardo,2017,2898,ISTAT_ricostruzione,Terni,False
+055010,Castel Viscardo,2018,2857,ISTAT_ricostruzione,Terni,False
+055010,Castel Viscardo,2019,2843,ISTAT_POSAS,Terni,False
+055010,Castel Viscardo,2020,2812,ISTAT_POSAS,Terni,False
+055010,Castel Viscardo,2021,2758,ISTAT_POSAS,Terni,False
+055010,Castel Viscardo,2022,2731,ISTAT_POSAS,Terni,False
+055010,Castel Viscardo,2023,2688,ISTAT_POSAS,Terni,False
+055010,Castel Viscardo,2024,2648,ISTAT_POSAS,Terni,False
+055010,Castel Viscardo,2025,2649,ISTAT_POSAS,Terni,False
+055010,Castel Viscardo,2026,2640,ISTAT_POSAS,Terni,True
+055011,Fabro,2014,2912,ISTAT_ricostruzione,Terni,False
+055011,Fabro,2015,2871,ISTAT_ricostruzione,Terni,False
+055011,Fabro,2016,2862,ISTAT_ricostruzione,Terni,False
+055011,Fabro,2017,2832,ISTAT_ricostruzione,Terni,False
+055011,Fabro,2018,2816,ISTAT_ricostruzione,Terni,False
+055011,Fabro,2019,2739,ISTAT_POSAS,Terni,False
+055011,Fabro,2020,2715,ISTAT_POSAS,Terni,False
+055011,Fabro,2021,2648,ISTAT_POSAS,Terni,False
+055011,Fabro,2022,2626,ISTAT_POSAS,Terni,False
+055011,Fabro,2023,2611,ISTAT_POSAS,Terni,False
+055011,Fabro,2024,2580,ISTAT_POSAS,Terni,False
+055011,Fabro,2025,2579,ISTAT_POSAS,Terni,False
+055011,Fabro,2026,2570,ISTAT_POSAS,Terni,True
+055012,Ferentillo,2014,1929,ISTAT_ricostruzione,Terni,False
+055012,Ferentillo,2015,1924,ISTAT_ricostruzione,Terni,False
+055012,Ferentillo,2016,1911,ISTAT_ricostruzione,Terni,False
+055012,Ferentillo,2017,1894,ISTAT_ricostruzione,Terni,False
+055012,Ferentillo,2018,1866,ISTAT_ricostruzione,Terni,False
+055012,Ferentillo,2019,1847,ISTAT_POSAS,Terni,False
+055012,Ferentillo,2020,1833,ISTAT_POSAS,Terni,False
+055012,Ferentillo,2021,1820,ISTAT_POSAS,Terni,False
+055012,Ferentillo,2022,1822,ISTAT_POSAS,Terni,False
+055012,Ferentillo,2023,1814,ISTAT_POSAS,Terni,False
+055012,Ferentillo,2024,1777,ISTAT_POSAS,Terni,False
+055012,Ferentillo,2025,1788,ISTAT_POSAS,Terni,False
+055012,Ferentillo,2026,1767,ISTAT_POSAS,Terni,True
+055013,Ficulle,2014,1700,ISTAT_ricostruzione,Terni,False
+055013,Ficulle,2015,1692,ISTAT_ricostruzione,Terni,False
+055013,Ficulle,2016,1666,ISTAT_ricostruzione,Terni,False
+055013,Ficulle,2017,1651,ISTAT_ricostruzione,Terni,False
+055013,Ficulle,2018,1609,ISTAT_ricostruzione,Terni,False
+055013,Ficulle,2019,1593,ISTAT_POSAS,Terni,False
+055013,Ficulle,2020,1606,ISTAT_POSAS,Terni,False
+055013,Ficulle,2021,1583,ISTAT_POSAS,Terni,False
+055013,Ficulle,2022,1584,ISTAT_POSAS,Terni,False
+055013,Ficulle,2023,1565,ISTAT_POSAS,Terni,False
+055013,Ficulle,2024,1547,ISTAT_POSAS,Terni,False
+055013,Ficulle,2025,1562,ISTAT_POSAS,Terni,False
+055013,Ficulle,2026,1548,ISTAT_POSAS,Terni,True
+055014,Giove,2014,1934,ISTAT_ricostruzione,Terni,False
+055014,Giove,2015,1944,ISTAT_ricostruzione,Terni,False
+055014,Giove,2016,1942,ISTAT_ricostruzione,Terni,False
+055014,Giove,2017,1910,ISTAT_ricostruzione,Terni,False
+055014,Giove,2018,1920,ISTAT_ricostruzione,Terni,False
+055014,Giove,2019,1886,ISTAT_POSAS,Terni,False
+055014,Giove,2020,1865,ISTAT_POSAS,Terni,False
+055014,Giove,2021,1857,ISTAT_POSAS,Terni,False
+055014,Giove,2022,1846,ISTAT_POSAS,Terni,False
+055014,Giove,2023,1855,ISTAT_POSAS,Terni,False
+055014,Giove,2024,1830,ISTAT_POSAS,Terni,False
+055014,Giove,2025,1842,ISTAT_POSAS,Terni,False
+055014,Giove,2026,1829,ISTAT_POSAS,Terni,True
+055015,Guardea,2014,1847,ISTAT_ricostruzione,Terni,False
+055015,Guardea,2015,1853,ISTAT_ricostruzione,Terni,False
+055015,Guardea,2016,1847,ISTAT_ricostruzione,Terni,False
+055015,Guardea,2017,1842,ISTAT_ricostruzione,Terni,False
+055015,Guardea,2018,1814,ISTAT_ricostruzione,Terni,False
+055015,Guardea,2019,1792,ISTAT_POSAS,Terni,False
+055015,Guardea,2020,1775,ISTAT_POSAS,Terni,False
+055015,Guardea,2021,1749,ISTAT_POSAS,Terni,False
+055015,Guardea,2022,1750,ISTAT_POSAS,Terni,False
+055015,Guardea,2023,1742,ISTAT_POSAS,Terni,False
+055015,Guardea,2024,1728,ISTAT_POSAS,Terni,False
+055015,Guardea,2025,1735,ISTAT_POSAS,Terni,False
+055015,Guardea,2026,1714,ISTAT_POSAS,Terni,True
+055016,Lugnano in Teverina,2014,1512,ISTAT_ricostruzione,Terni,False
+055016,Lugnano in Teverina,2015,1513,ISTAT_ricostruzione,Terni,False
+055016,Lugnano in Teverina,2016,1491,ISTAT_ricostruzione,Terni,False
+055016,Lugnano in Teverina,2017,1468,ISTAT_ricostruzione,Terni,False
+055016,Lugnano in Teverina,2018,1452,ISTAT_ricostruzione,Terni,False
+055016,Lugnano in Teverina,2019,1435,ISTAT_POSAS,Terni,False
+055016,Lugnano in Teverina,2020,1430,ISTAT_POSAS,Terni,False
+055016,Lugnano in Teverina,2021,1429,ISTAT_POSAS,Terni,False
+055016,Lugnano in Teverina,2022,1431,ISTAT_POSAS,Terni,False
+055016,Lugnano in Teverina,2023,1429,ISTAT_POSAS,Terni,False
+055016,Lugnano in Teverina,2024,1404,ISTAT_POSAS,Terni,False
+055016,Lugnano in Teverina,2025,1396,ISTAT_POSAS,Terni,False
+055016,Lugnano in Teverina,2026,1390,ISTAT_POSAS,Terni,True
+055017,Montecastrilli,2014,5177,ISTAT_ricostruzione,Terni,False
+055017,Montecastrilli,2015,5083,ISTAT_ricostruzione,Terni,False
+055017,Montecastrilli,2016,4966,ISTAT_ricostruzione,Terni,False
+055017,Montecastrilli,2017,4988,ISTAT_ricostruzione,Terni,False
+055017,Montecastrilli,2018,4973,ISTAT_ricostruzione,Terni,False
+055017,Montecastrilli,2019,5010,ISTAT_POSAS,Terni,False
+055017,Montecastrilli,2020,4907,ISTAT_POSAS,Terni,False
+055017,Montecastrilli,2021,4821,ISTAT_POSAS,Terni,False
+055017,Montecastrilli,2022,4820,ISTAT_POSAS,Terni,False
+055017,Montecastrilli,2023,4814,ISTAT_POSAS,Terni,False
+055017,Montecastrilli,2024,4780,ISTAT_POSAS,Terni,False
+055017,Montecastrilli,2025,4795,ISTAT_POSAS,Terni,False
+055017,Montecastrilli,2026,4787,ISTAT_POSAS,Terni,True
+055018,Montecchio,2014,1695,ISTAT_ricostruzione,Terni,False
+055018,Montecchio,2015,1672,ISTAT_ricostruzione,Terni,False
+055018,Montecchio,2016,1679,ISTAT_ricostruzione,Terni,False
+055018,Montecchio,2017,1666,ISTAT_ricostruzione,Terni,False
+055018,Montecchio,2018,1640,ISTAT_ricostruzione,Terni,False
+055018,Montecchio,2019,1637,ISTAT_POSAS,Terni,False
+055018,Montecchio,2020,1596,ISTAT_POSAS,Terni,False
+055018,Montecchio,2021,1592,ISTAT_POSAS,Terni,False
+055018,Montecchio,2022,1559,ISTAT_POSAS,Terni,False
+055018,Montecchio,2023,1528,ISTAT_POSAS,Terni,False
+055018,Montecchio,2024,1493,ISTAT_POSAS,Terni,False
+055018,Montecchio,2025,1475,ISTAT_POSAS,Terni,False
+055018,Montecchio,2026,1427,ISTAT_POSAS,Terni,True
+055019,Montefranco,2014,1266,ISTAT_ricostruzione,Terni,False
+055019,Montefranco,2015,1259,ISTAT_ricostruzione,Terni,False
+055019,Montefranco,2016,1265,ISTAT_ricostruzione,Terni,False
+055019,Montefranco,2017,1269,ISTAT_ricostruzione,Terni,False
+055019,Montefranco,2018,1288,ISTAT_ricostruzione,Terni,False
+055019,Montefranco,2019,1271,ISTAT_POSAS,Terni,False
+055019,Montefranco,2020,1282,ISTAT_POSAS,Terni,False
+055019,Montefranco,2021,1256,ISTAT_POSAS,Terni,False
+055019,Montefranco,2022,1263,ISTAT_POSAS,Terni,False
+055019,Montefranco,2023,1261,ISTAT_POSAS,Terni,False
+055019,Montefranco,2024,1285,ISTAT_POSAS,Terni,False
+055019,Montefranco,2025,1255,ISTAT_POSAS,Terni,False
+055019,Montefranco,2026,1243,ISTAT_POSAS,Terni,True
+055020,Montegabbione,2014,1254,ISTAT_ricostruzione,Terni,False
+055020,Montegabbione,2015,1236,ISTAT_ricostruzione,Terni,False
+055020,Montegabbione,2016,1219,ISTAT_ricostruzione,Terni,False
+055020,Montegabbione,2017,1192,ISTAT_ricostruzione,Terni,False
+055020,Montegabbione,2018,1168,ISTAT_ricostruzione,Terni,False
+055020,Montegabbione,2019,1172,ISTAT_POSAS,Terni,False
+055020,Montegabbione,2020,1146,ISTAT_POSAS,Terni,False
+055020,Montegabbione,2021,1118,ISTAT_POSAS,Terni,False
+055020,Montegabbione,2022,1120,ISTAT_POSAS,Terni,False
+055020,Montegabbione,2023,1113,ISTAT_POSAS,Terni,False
+055020,Montegabbione,2024,1114,ISTAT_POSAS,Terni,False
+055020,Montegabbione,2025,1098,ISTAT_POSAS,Terni,False
+055020,Montegabbione,2026,1095,ISTAT_POSAS,Terni,True
+055021,Monteleone d'Orvieto,2014,1501,ISTAT_ricostruzione,Terni,False
+055021,Monteleone d'Orvieto,2015,1507,ISTAT_ricostruzione,Terni,False
+055021,Monteleone d'Orvieto,2016,1463,ISTAT_ricostruzione,Terni,False
+055021,Monteleone d'Orvieto,2017,1432,ISTAT_ricostruzione,Terni,False
+055021,Monteleone d'Orvieto,2018,1426,ISTAT_ricostruzione,Terni,False
+055021,Monteleone d'Orvieto,2019,1427,ISTAT_POSAS,Terni,False
+055021,Monteleone d'Orvieto,2020,1383,ISTAT_POSAS,Terni,False
+055021,Monteleone d'Orvieto,2021,1376,ISTAT_POSAS,Terni,False
+055021,Monteleone d'Orvieto,2022,1369,ISTAT_POSAS,Terni,False
+055021,Monteleone d'Orvieto,2023,1368,ISTAT_POSAS,Terni,False
+055021,Monteleone d'Orvieto,2024,1361,ISTAT_POSAS,Terni,False
+055021,Monteleone d'Orvieto,2025,1357,ISTAT_POSAS,Terni,False
+055021,Monteleone d'Orvieto,2026,1357,ISTAT_POSAS,Terni,True
+055022,Narni,2014,19918,ISTAT_ricostruzione,Terni,False
+055022,Narni,2015,19739,ISTAT_ricostruzione,Terni,False
+055022,Narni,2016,19564,ISTAT_ricostruzione,Terni,False
+055022,Narni,2017,19307,ISTAT_ricostruzione,Terni,False
+055022,Narni,2018,19048,ISTAT_ricostruzione,Terni,False
+055022,Narni,2019,18839,ISTAT_POSAS,Terni,False
+055022,Narni,2020,18691,ISTAT_POSAS,Terni,False
+055022,Narni,2021,18405,ISTAT_POSAS,Terni,False
+055022,Narni,2022,18258,ISTAT_POSAS,Terni,False
+055022,Narni,2023,17980,ISTAT_POSAS,Terni,False
+055022,Narni,2024,17861,ISTAT_POSAS,Terni,False
+055022,Narni,2025,17769,ISTAT_POSAS,Terni,False
+055022,Narni,2026,17626,ISTAT_POSAS,Terni,True
+055023,Orvieto,2014,21093,ISTAT_ricostruzione,Terni,False
+055023,Orvieto,2015,20856,ISTAT_ricostruzione,Terni,False
+055023,Orvieto,2016,20797,ISTAT_ricostruzione,Terni,False
+055023,Orvieto,2017,20665,ISTAT_ricostruzione,Terni,False
+055023,Orvieto,2018,20488,ISTAT_ricostruzione,Terni,False
+055023,Orvieto,2019,20406,ISTAT_POSAS,Terni,False
+055023,Orvieto,2020,20272,ISTAT_POSAS,Terni,False
+055023,Orvieto,2021,19931,ISTAT_POSAS,Terni,False
+055023,Orvieto,2022,19689,ISTAT_POSAS,Terni,False
+055023,Orvieto,2023,19497,ISTAT_POSAS,Terni,False
+055023,Orvieto,2024,19319,ISTAT_POSAS,Terni,False
+055023,Orvieto,2025,19196,ISTAT_POSAS,Terni,False
+055023,Orvieto,2026,19052,ISTAT_POSAS,Terni,True
+055024,Otricoli,2014,1909,ISTAT_ricostruzione,Terni,False
+055024,Otricoli,2015,1897,ISTAT_ricostruzione,Terni,False
+055024,Otricoli,2016,1878,ISTAT_ricostruzione,Terni,False
+055024,Otricoli,2017,1873,ISTAT_ricostruzione,Terni,False
+055024,Otricoli,2018,1835,ISTAT_ricostruzione,Terni,False
+055024,Otricoli,2019,1800,ISTAT_POSAS,Terni,False
+055024,Otricoli,2020,1790,ISTAT_POSAS,Terni,False
+055024,Otricoli,2021,1735,ISTAT_POSAS,Terni,False
+055024,Otricoli,2022,1724,ISTAT_POSAS,Terni,False
+055024,Otricoli,2023,1718,ISTAT_POSAS,Terni,False
+055024,Otricoli,2024,1676,ISTAT_POSAS,Terni,False
+055024,Otricoli,2025,1697,ISTAT_POSAS,Terni,False
+055024,Otricoli,2026,1717,ISTAT_POSAS,Terni,True
+055025,Parrano,2014,577,ISTAT_ricostruzione,Terni,False
+055025,Parrano,2015,565,ISTAT_ricostruzione,Terni,False
+055025,Parrano,2016,530,ISTAT_ricostruzione,Terni,False
+055025,Parrano,2017,527,ISTAT_ricostruzione,Terni,False
+055025,Parrano,2018,521,ISTAT_ricostruzione,Terni,False
+055025,Parrano,2019,504,ISTAT_POSAS,Terni,False
+055025,Parrano,2020,487,ISTAT_POSAS,Terni,False
+055025,Parrano,2021,498,ISTAT_POSAS,Terni,False
+055025,Parrano,2022,485,ISTAT_POSAS,Terni,False
+055025,Parrano,2023,488,ISTAT_POSAS,Terni,False
+055025,Parrano,2024,477,ISTAT_POSAS,Terni,False
+055025,Parrano,2025,490,ISTAT_POSAS,Terni,False
+055025,Parrano,2026,492,ISTAT_POSAS,Terni,True
+055026,Penna in Teverina,2014,1066,ISTAT_ricostruzione,Terni,False
+055026,Penna in Teverina,2015,1096,ISTAT_ricostruzione,Terni,False
+055026,Penna in Teverina,2016,1099,ISTAT_ricostruzione,Terni,False
+055026,Penna in Teverina,2017,1094,ISTAT_ricostruzione,Terni,False
+055026,Penna in Teverina,2018,1085,ISTAT_ricostruzione,Terni,False
+055026,Penna in Teverina,2019,1071,ISTAT_POSAS,Terni,False
+055026,Penna in Teverina,2020,1061,ISTAT_POSAS,Terni,False
+055026,Penna in Teverina,2021,1051,ISTAT_POSAS,Terni,False
+055026,Penna in Teverina,2022,1029,ISTAT_POSAS,Terni,False
+055026,Penna in Teverina,2023,1028,ISTAT_POSAS,Terni,False
+055026,Penna in Teverina,2024,1016,ISTAT_POSAS,Terni,False
+055026,Penna in Teverina,2025,1022,ISTAT_POSAS,Terni,False
+055026,Penna in Teverina,2026,1024,ISTAT_POSAS,Terni,True
+055027,Polino,2014,235,ISTAT_ricostruzione,Terni,False
+055027,Polino,2015,236,ISTAT_ricostruzione,Terni,False
+055027,Polino,2016,234,ISTAT_ricostruzione,Terni,False
+055027,Polino,2017,242,ISTAT_ricostruzione,Terni,False
+055027,Polino,2018,235,ISTAT_ricostruzione,Terni,False
+055027,Polino,2019,226,ISTAT_POSAS,Terni,False
+055027,Polino,2020,223,ISTAT_POSAS,Terni,False
+055027,Polino,2021,219,ISTAT_POSAS,Terni,False
+055027,Polino,2022,207,ISTAT_POSAS,Terni,False
+055027,Polino,2023,206,ISTAT_POSAS,Terni,False
+055027,Polino,2024,204,ISTAT_POSAS,Terni,False
+055027,Polino,2025,220,ISTAT_POSAS,Terni,False
+055027,Polino,2026,233,ISTAT_POSAS,Terni,True
+055028,Porano,2014,1980,ISTAT_ricostruzione,Terni,False
+055028,Porano,2015,2023,ISTAT_ricostruzione,Terni,False
+055028,Porano,2016,1975,ISTAT_ricostruzione,Terni,False
+055028,Porano,2017,1977,ISTAT_ricostruzione,Terni,False
+055028,Porano,2018,1988,ISTAT_ricostruzione,Terni,False
+055028,Porano,2019,1938,ISTAT_POSAS,Terni,False
+055028,Porano,2020,1909,ISTAT_POSAS,Terni,False
+055028,Porano,2021,1913,ISTAT_POSAS,Terni,False
+055028,Porano,2022,1904,ISTAT_POSAS,Terni,False
+055028,Porano,2023,1923,ISTAT_POSAS,Terni,False
+055028,Porano,2024,1848,ISTAT_POSAS,Terni,False
+055028,Porano,2025,1840,ISTAT_POSAS,Terni,False
+055028,Porano,2026,1816,ISTAT_POSAS,Terni,True
+055029,San Gemini,2014,5030,ISTAT_ricostruzione,Terni,False
+055029,San Gemini,2015,5033,ISTAT_ricostruzione,Terni,False
+055029,San Gemini,2016,4995,ISTAT_ricostruzione,Terni,False
+055029,San Gemini,2017,5006,ISTAT_ricostruzione,Terni,False
+055029,San Gemini,2018,4971,ISTAT_ricostruzione,Terni,False
+055029,San Gemini,2019,4910,ISTAT_POSAS,Terni,False
+055029,San Gemini,2020,4888,ISTAT_POSAS,Terni,False
+055029,San Gemini,2021,4836,ISTAT_POSAS,Terni,False
+055029,San Gemini,2022,4769,ISTAT_POSAS,Terni,False
+055029,San Gemini,2023,4737,ISTAT_POSAS,Terni,False
+055029,San Gemini,2024,4690,ISTAT_POSAS,Terni,False
+055029,San Gemini,2025,4628,ISTAT_POSAS,Terni,False
+055029,San Gemini,2026,4611,ISTAT_POSAS,Terni,True
+055030,San Venanzo,2014,2270,ISTAT_ricostruzione,Terni,False
+055030,San Venanzo,2015,2236,ISTAT_ricostruzione,Terni,False
+055030,San Venanzo,2016,2212,ISTAT_ricostruzione,Terni,False
+055030,San Venanzo,2017,2214,ISTAT_ricostruzione,Terni,False
+055030,San Venanzo,2018,2192,ISTAT_ricostruzione,Terni,False
+055030,San Venanzo,2019,2207,ISTAT_POSAS,Terni,False
+055030,San Venanzo,2020,2202,ISTAT_POSAS,Terni,False
+055030,San Venanzo,2021,2157,ISTAT_POSAS,Terni,False
+055030,San Venanzo,2022,2182,ISTAT_POSAS,Terni,False
+055030,San Venanzo,2023,2185,ISTAT_POSAS,Terni,False
+055030,San Venanzo,2024,2161,ISTAT_POSAS,Terni,False
+055030,San Venanzo,2025,2151,ISTAT_POSAS,Terni,False
+055030,San Venanzo,2026,2122,ISTAT_POSAS,Terni,True
+055031,Stroncone,2014,4914,ISTAT_ricostruzione,Terni,False
+055031,Stroncone,2015,4889,ISTAT_ricostruzione,Terni,False
+055031,Stroncone,2016,4873,ISTAT_ricostruzione,Terni,False
+055031,Stroncone,2017,4844,ISTAT_ricostruzione,Terni,False
+055031,Stroncone,2018,4770,ISTAT_ricostruzione,Terni,False
+055031,Stroncone,2019,4746,ISTAT_POSAS,Terni,False
+055031,Stroncone,2020,4734,ISTAT_POSAS,Terni,False
+055031,Stroncone,2021,4685,ISTAT_POSAS,Terni,False
+055031,Stroncone,2022,4638,ISTAT_POSAS,Terni,False
+055031,Stroncone,2023,4625,ISTAT_POSAS,Terni,False
+055031,Stroncone,2024,4604,ISTAT_POSAS,Terni,False
+055031,Stroncone,2025,4613,ISTAT_POSAS,Terni,False
+055031,Stroncone,2026,4606,ISTAT_POSAS,Terni,True
+055032,Terni,2014,111484,ISTAT_ricostruzione,Terni,False
+055032,Terni,2015,111383,ISTAT_ricostruzione,Terni,False
+055032,Terni,2016,111028,ISTAT_ricostruzione,Terni,False
+055032,Terni,2017,110949,ISTAT_ricostruzione,Terni,False
+055032,Terni,2018,110777,ISTAT_ricostruzione,Terni,False
+055032,Terni,2019,110554,ISTAT_POSAS,Terni,False
+055032,Terni,2020,110003,ISTAT_POSAS,Terni,False
+055032,Terni,2021,107982,ISTAT_POSAS,Terni,False
+055032,Terni,2022,107165,ISTAT_POSAS,Terni,False
+055032,Terni,2023,106793,ISTAT_POSAS,Terni,False
+055032,Terni,2024,106436,ISTAT_POSAS,Terni,False
+055032,Terni,2025,106310,ISTAT_POSAS,Terni,False
+055032,Terni,2026,106272,ISTAT_POSAS,Terni,True
+055033,Avigliano Umbro,2014,2572,ISTAT_ricostruzione,Terni,False
+055033,Avigliano Umbro,2015,2593,ISTAT_ricostruzione,Terni,False
+055033,Avigliano Umbro,2016,2540,ISTAT_ricostruzione,Terni,False
+055033,Avigliano Umbro,2017,2513,ISTAT_ricostruzione,Terni,False
+055033,Avigliano Umbro,2018,2499,ISTAT_ricostruzione,Terni,False
+055033,Avigliano Umbro,2019,2453,ISTAT_POSAS,Terni,False
+055033,Avigliano Umbro,2020,2428,ISTAT_POSAS,Terni,False
+055033,Avigliano Umbro,2021,2405,ISTAT_POSAS,Terni,False
+055033,Avigliano Umbro,2022,2384,ISTAT_POSAS,Terni,False
+055033,Avigliano Umbro,2023,2363,ISTAT_POSAS,Terni,False
+055033,Avigliano Umbro,2024,2347,ISTAT_POSAS,Terni,False
+055033,Avigliano Umbro,2025,2317,ISTAT_POSAS,Terni,False
+055033,Avigliano Umbro,2026,2308,ISTAT_POSAS,Terni,True
