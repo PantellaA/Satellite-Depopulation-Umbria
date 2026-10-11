@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Raw datasets
+DATASET/PERUGIA/
+DATASET/TERNI/
+
+# Satellite / raster files
+*.tif
+*.tiff
+*.jp2
+
+# PDFs
+*.pdf
+
+# OS
+.DS_Store
+Thumbs.db
