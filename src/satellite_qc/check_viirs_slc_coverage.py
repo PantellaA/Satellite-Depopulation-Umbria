@@ -7,7 +7,20 @@ from pathlib import Path
 
 PROJECT_ID = "satellite-depopulation-umbria"
 
-PROJECT_DIR = Path(__file__).resolve().parents[1]
+def find_project_root():
+    current = Path(__file__).resolve().parent
+
+    for parent in [current, *current.parents]:
+        if (
+            (parent / "src").exists()
+            and (parent / "requirements.txt").exists()
+        ):
+            return parent
+
+    raise RuntimeError("Project root not found.")
+
+
+PROJECT_DIR = find_project_root()
 
 BOUNDARIES_FILE = (
     PROJECT_DIR

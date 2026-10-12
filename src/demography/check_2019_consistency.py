@@ -7,7 +7,21 @@ import re
 # PATHS
 # =========================================================
 
-PROJECT_DIR = Path(__file__).resolve().parents[1]
+def find_project_root():
+    current = Path(__file__).resolve().parent
+
+    for parent in [current, *current.parents]:
+        if (
+            (parent / "src").exists()
+            and (parent / "requirements.txt").exists()
+        ):
+            return parent
+
+    raise RuntimeError("Project root not found.")
+
+
+PROJECT_DIR = find_project_root()
+
 DATASET_DIR = PROJECT_DIR / "DATASET"
 OUTPUT_DIR = PROJECT_DIR / "outputs" / "tables"
 
