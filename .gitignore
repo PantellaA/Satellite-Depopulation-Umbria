@@ -9,6 +9,7 @@ __pycache__/
 # Raw datasets
 DATASET/PERUGIA/
 DATASET/TERNI/
+DATASET/boundaries/
 
 # Satellite / raster files
 *.tif
@@ -21,3 +22,4 @@ DATASET/TERNI/
 # OS
 .DS_Store
 Thumbs.db
+
