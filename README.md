@@ -1041,3 +1041,94 @@ Primary specification:
 
 ```text
 Demographic vulnerability + lagged VIIRS
+
+## Territorial interpretation completed
+
+The final territorial-analysis phase was completed using the 2024
+EO-enhanced vulnerability index.
+
+The analysis focused on:
+
+- the municipalities with the highest vulnerability scores;
+- changes in ranking after adding VIIRS to the demographic component;
+- changes in relative vulnerability ranking between 2018 and 2024;
+- presentation-ready territorial maps.
+
+### Highest-vulnerability municipalities in 2024
+
+The ten municipalities with the highest EO-enhanced vulnerability scores are:
+
+1. Poggiodomo
+2. Vallo di Nera
+3. Sant'Anatolia di Narco
+4. Scheggino
+5. Parrano
+6. Costacciaro
+7. Polino
+8. Montecchio
+9. Monteleone di Spoleto
+10. Porano
+
+The highest score is observed for Poggiodomo:
+
+\[
+Index = 2.570
+\]
+
+### Effect of adding VIIRS
+
+Adding lagged VIIRS information does not simply reproduce the demographic
+ranking.
+
+Largest upward ranking shifts:
+
+- Preci: +22 positions;
+- Cascia: +17;
+- Nocera Umbra: +17;
+- Lisciano Niccone: +17;
+- Allerona: +16.
+
+Largest downward ranking shifts:
+
+- Giove: -57 positions;
+- Citerna: -28;
+- Trevi: -26;
+- San Gemini: -20;
+- Fossato di Vico: -18.
+
+This shows that EO information meaningfully reclassifies some
+municipalities rather than uniformly increasing or decreasing
+vulnerability.
+
+### Relative evolution from 2018 to 2024
+
+Largest increases in relative vulnerability rank include:
+
+- Porano: rank 57 -> 10;
+- Paciano: 49 -> 23;
+- Alviano: 39 -> 16;
+- Montecastrilli: 63 -> 44;
+- San Gemini: 79 -> 61.
+
+Largest decreases include:
+
+- Preci: rank 7 -> 53;
+- Lisciano Niccone: 23 -> 52;
+- Campello sul Clitunno: 24 -> 48;
+- Cascia: 15 -> 38;
+- Montegabbione: 5 -> 28.
+
+These changes must be interpreted as **relative changes within Umbria**.
+Because the index is standardized separately within each year, a change
+in ranking does not necessarily imply an equivalent change in absolute
+vulnerability.
+
+### Final territorial outputs
+
+Tables:
+
+```text
+outputs/tables/territorial_ranking_2024.csv
+outputs/tables/territorial_eo_rank_shifts_2024.csv
+outputs/tables/territorial_rank_evolution_2018_2024.csv
+outputs/tables/territorial_summary_final.csv
