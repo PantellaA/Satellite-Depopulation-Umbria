@@ -1,0 +1,4 @@
+﻿sensor,positive_years,negative_years,n_years
+Sentinel-2 NDVI,2,3,5
+Sentinel-1 VH,1,4,5
+VIIRS,2,3,5

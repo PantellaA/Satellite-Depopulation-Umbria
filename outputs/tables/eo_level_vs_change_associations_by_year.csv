@@ -1,0 +1,31 @@
+﻿sensor,feature_type,feature,year,n,pearson,spearman
+Sentinel-2 NDVI,level,s2_ndvi_summer_mean_lag1,2019,92,-0.33172100205511157,-0.26879151703836135
+Sentinel-2 NDVI,level,s2_ndvi_summer_mean_lag1,2020,92,-0.2860724564795062,-0.23956968697501657
+Sentinel-2 NDVI,level,s2_ndvi_summer_mean_lag1,2021,92,-0.292180119100672,-0.1812808489172748
+Sentinel-2 NDVI,level,s2_ndvi_summer_mean_lag1,2022,92,-0.28079206648026556,-0.2596211642494952
+Sentinel-2 NDVI,level,s2_ndvi_summer_mean_lag1,2023,92,-0.1077846641970163,-0.10280852769109688
+Sentinel-2 NDVI,change,delta_s2_ndvi_summer_mean,2019,92,-0.15710874150545942,-0.18736803168780727
+Sentinel-2 NDVI,change,delta_s2_ndvi_summer_mean,2020,92,0.11693638577877387,0.1932863770170923
+Sentinel-2 NDVI,change,delta_s2_ndvi_summer_mean,2021,92,-0.05805417044909776,-0.03929395717689101
+Sentinel-2 NDVI,change,delta_s2_ndvi_summer_mean,2022,92,-0.18309746126254697,-0.20888368293697887
+Sentinel-2 NDVI,change,delta_s2_ndvi_summer_mean,2023,92,0.15583021450558457,0.22927511549850196
+Sentinel-1 VH,level,s1_vh_annual_mean_lag1,2019,92,-0.3346350585146681,-0.23631767951543547
+Sentinel-1 VH,level,s1_vh_annual_mean_lag1,2020,92,-0.31673438258264147,-0.19764807422591435
+Sentinel-1 VH,level,s1_vh_annual_mean_lag1,2021,92,-0.3240718962048803,-0.1853189021749118
+Sentinel-1 VH,level,s1_vh_annual_mean_lag1,2022,92,-0.2520881733285932,-0.25202287193872047
+Sentinel-1 VH,level,s1_vh_annual_mean_lag1,2023,92,-0.13898517984088574,-0.1509646246509698
+Sentinel-1 VH,change,delta_s1_vh_annual_mean,2019,92,-0.04020133267538286,-0.06451612903225806
+Sentinel-1 VH,change,delta_s1_vh_annual_mean,2020,92,-0.10938508998891051,-0.021731424255968437
+Sentinel-1 VH,change,delta_s1_vh_annual_mean,2021,92,-0.1686303637571106,-0.1273065645346616
+Sentinel-1 VH,change,delta_s1_vh_annual_mean,2022,92,-0.08557966553568083,-0.0991014595502674
+Sentinel-1 VH,change,delta_s1_vh_annual_mean,2023,92,0.13202838548496534,0.10893496345411481
+VIIRS,level,viirs_rad_annual_weighted_mean_lag1,2019,92,0.2643984756551301,0.33347718200453125
+VIIRS,level,viirs_rad_annual_weighted_mean_lag1,2020,92,0.1869940203844493,0.2814296502936054
+VIIRS,level,viirs_rad_annual_weighted_mean_lag1,2021,92,0.20740655723172993,0.2157738381943417
+VIIRS,level,viirs_rad_annual_weighted_mean_lag1,2022,92,0.2684235501729023,0.3640244748239138
+VIIRS,level,viirs_rad_annual_weighted_mean_lag1,2023,92,0.17021804733826393,0.18508000971119662
+VIIRS,change,delta_viirs_rad_annual_weighted_mean,2019,92,-0.06644779960041179,-0.053188046175423456
+VIIRS,change,delta_viirs_rad_annual_weighted_mean,2020,92,0.1431619748283769,0.15538738960898849
+VIIRS,change,delta_viirs_rad_annual_weighted_mean,2021,92,-0.028057634927575018,-0.04384062019598607
+VIIRS,change,delta_viirs_rad_annual_weighted_mean,2022,92,0.1026088781081254,0.17186319991369078
+VIIRS,change,delta_viirs_rad_annual_weighted_mean,2023,92,-0.04992518798720426,-0.04972816349528882

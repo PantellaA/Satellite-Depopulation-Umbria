@@ -1,47 +1,46 @@
 # Satellite-Based Early Warning of Depopulation in Umbria
 
+# EO-Enhanced Demographic Vulnerability to Depopulation in Umbria
+
 ## Project purpose
 
-This repository is the working record for a project developed for the **Big Data for Official Statistics** course.
+This repository is the working record for a project developed for the
+**Big Data for Official Statistics** course.
 
-The project asks whether Earth Observation (EO) indicators can add predictive information about future population decline in small municipalities in Umbria, Italy, beyond what is already contained in demographic history.
+The project aims to build and validate an interpretable
+**municipality-level composite indicator of vulnerability to future
+population decline**, combining official demographic information with
+lagged Earth Observation (EO) data.
 
 The main research question is:
 
-> **Can temporal Earth Observation indicators improve the early prediction of population decline in small municipalities in Umbria beyond what can be predicted from demographic history alone?**
+> **Can lagged Earth Observation information improve a demographic
+> vulnerability indicator's ability to identify municipalities that
+> subsequently experience larger population decline?**
 
-The project is intentionally framed as a **predictive comparison**, not as an attempt to claim that satellite imagery directly measures population or abandonment.
+The final product is therefore a **composite vulnerability indicator**,
+not a machine-learning model. Predictive models are used as preliminary
+screening and validation tools.
 
-The two model families to be compared are:
+Three specifications are considered:
 
-$$
-M_0:
-\text{demographic history}
-\rightarrow
-\text{future population change}
-$$
+- a demographic-only vulnerability index;
+- a primary EO-enhanced index using lagged VIIRS nighttime lights;
+- an extended EO-enhanced index additionally including Sentinel-2 NDVI
+  and Sentinel-1 VH as exploratory territorial-context indicators.
 
-and
+Future two-year population change remains outside index construction and
+is used as an external validation criterion:
 
-$$
-M_1:
-\text{demographic history}
-+
-\text{Earth Observation information}
-\rightarrow
-\text{future population change}
-$$
+\[
+y_{i,t}^{(2)}
+=
+\log(Pop_{i,t+2})-\log(Pop_{i,t})
+\]
 
-The central empirical question is whether:
-
-$$
-\mathrm{Performance}(M_1)
->
-\mathrm{Performance}(M_0)
-$$
-
-under a temporally valid out-of-sample evaluation.
-
+Satellite variables are treated as indirect territorial proxies and not
+as direct measures of population, abandonment or causal drivers of
+depopulation.
 ---
 
 # 1. Study area
@@ -806,137 +805,239 @@ outputs/tables/
 
 ---
 
-# 13. Work log / decisions already completed
+# 13. EDA and predictive screening
 
-## Demography
+EDA confirmed strong redundancy among several EO variables.
 
-- [x] Repository and Python environment created
-- [x] Earth Engine authentication configured
-- [x] ISTAT population data ingested
-- [x] Balanced 2014-2026 population panel created
-- [x] 2019 historical/POSAS consistency verified
-- [x] Two-year population target created
-- [x] Extreme target values inspected
+The compact EO feature set retained for preliminary predictive analysis was:
 
-## Spatial data
+- Sentinel-2 summer NDVI mean;
+- Sentinel-1 VH annual mean;
+- VIIRS weighted annual mean.
 
-- [x] ISTAT municipal boundaries processed
-- [x] All 92 Umbria municipalities validated
+OLS, Ridge and Random Forest were used as preliminary checks of whether
+lagged EO information contains incremental predictive information beyond
+demographic history.
 
-## Satellite feasibility / QC
+Overall MAE improvement of compact EO specifications:
 
-- [x] Sentinel-2 regional availability checked
-- [x] Sentinel-2 monthly coverage checked
-- [x] Sentinel-2 pixel-level coverage checked
-- [x] Sentinel-2 municipality-level coverage checked
-- [x] Sentinel-1 municipality-level coverage checked
-- [x] VIIRS coverage checked
-- [x] Stray-light-corrected VIIRS product selected
-- [x] Common multi-sensor window fixed to 2017-2024
+- OLS: about +1.95%;
+- Ridge: about +2.02%;
+- Random Forest: about +2.80%.
 
-## Sentinel-2
-
-- [x] Fast prototype used to verify feasibility
-- [x] 2023 scale sensitivity checked
-- [x] Final scale fixed to 100 m
-- [x] Final 2017-2024 NDVI feature dataset built
-
-## Sentinel-1
-
-- [x] 2023 scale sensitivity checked
-- [x] Final scale fixed to 100 m
-- [x] Final 2017-2024 radar feature dataset built
-
-## VIIRS
-
-- [x] Annual `cf_cvg`-weighted radiance built
-- [x] Final scale fixed to 500 m
-- [x] Weighted vs unweighted sensitivity checked
-- [x] Weighted specification retained
-- [x] Final 2017-2024 VIIRS feature dataset built
-
-## Modeling-data preparation
-
-- [x] Demographic and all EO sources merged
-- [x] Final integrated 2017-2024 dataset validated
-- [x] One-year EO lags created
-- [x] Main core sample fixed to 2018-2023 prediction origins
-- [x] 2024 origin retained only as provisional 2026-target extension
+These results provide preliminary evidence of incremental EO information,
+but predictive modeling is not the final project output.
 
 ---
 
-# 14. Current checkpoint — 12 October 2026
+# 14. EO level-versus-change analysis
 
-## STOP POINT
+Annual EO changes were tested as possible dynamic early-warning signals.
 
-**Data preparation, satellite feature engineering, sensitivity checks, data integration and EO lag construction are complete.**
+Analysis sample:
 
-The next session should start directly from **Exploratory Data Analysis**.
-
-Do not repeat the satellite QC or feature-extraction phase unless a specific problem is discovered.
-
-Main modeling file to use next:
-
-```text
-DATASET/processed/modeling_dataset_lagged_eo.csv
-```
-
-Main analysis sample:
-
-- 552 observations;
+- 460 observations;
 - 92 municipalities;
-- prediction origins 2018-2023;
-- lagged EO predictors from 2017-2022;
-- two-year future population-growth target.
+- prediction origins 2019-2023.
 
-The 2024-origin observations remain separate because their target depends on the estimated 2026 population.
+Main results:
+
+| Sensor | Pooled level | Within municipality | Two-way FE | Two-way FE change |
+|---|---:|---:|---:|---:|
+| Sentinel-2 NDVI | -0.2666 | -0.1137 | -0.0174 | -0.0617 |
+| Sentinel-1 VH | -0.2738 | -0.0669 | -0.0302 | -0.0863 |
+| VIIRS | +0.2208 | +0.0098 | -0.0704 | -0.0365 |
+
+Annual changes also showed weak and unstable signs across years.
+
+Decision:
+
+> Annual EO changes are not included in the primary composite index.
+
+EO information is interpreted mainly as **structural territorial context**
+rather than as a stable annual deterioration signal.
 
 ---
 
-# 15. Next session — EDA
+# 15. Composite-index construction
 
-The next step is to create an EDA script under:
+All main components are standardized separately within each year.
+
+Higher values always indicate higher relative vulnerability among the
+92 Umbrian municipalities.
+
+## Demographic component
+
+Structural fragility:
+
+\[
+SF_{i,t}=-z(\log Pop_{i,t})
+\]
+
+Demographic momentum:
+
+\[
+DM_{i,t}
+=
+z\left[
+\frac{-z(g^{(1)}_{i,t})-z(g^{(2)}_{i,t})}{2}
+\right]
+\]
+
+Demographic Risk Index:
+
+\[
+DRI_{i,t}
+=
+z\left[
+\frac{SF_{i,t}+DM_{i,t}}{2}
+\right]
+\]
+
+## Primary EO-enhanced index
+
+VIIRS is used as the primary EO component:
+
+\[
+EOI_{i,t}=-z(VIIRS_{i,t-1})
+\]
+
+Final index:
+
+\[
+Index_{i,t}
+=
+z\left[
+0.5DRI_{i,t}+0.5EOI_{i,t}
+\right]
+\]
+
+The label `core` used in the code is only a working label.
+In the written project this specification is referred to as the
+**EO-enhanced demographic vulnerability index**.
+
+## Extended EO specification
+
+The exploratory extension also includes Sentinel-2 NDVI and Sentinel-1 VH.
+
+Their orientation is empirically informed and should not be interpreted
+as universal or causal.
+
+---
+
+# 16. Index validation
+
+Main validation sample:
+
+- 552 municipality-year observations;
+- 92 municipalities;
+- prediction origins 2018-2023.
+
+2024 is evaluated separately because its target ends in the estimated
+2026 population.
+
+## Overall results
+
+| Index | Pearson | Spearman | AUC |
+|---|---:|---:|---:|
+| Demographic-only | -0.2692 | -0.2774 | 0.5384 |
+| EO-enhanced | -0.2843 | -0.3071 | 0.5510 |
+| Extended EO-enhanced | -0.3262 | -0.3174 | 0.5747 |
+
+The EO-enhanced specification therefore shows a modest improvement over
+the demographic-only index.
+
+For the main EO-enhanced index, mean future two-year population change is:
+
+- lowest-risk quintile: about -0.65%;
+- highest-risk quintile: about -2.02%.
+
+Thus municipalities classified as more vulnerable subsequently experience
+larger average population decline.
+
+## Cluster bootstrap
+
+Municipalities were resampled as clusters.
+
+For the EO-enhanced index relative to DRI:
+
+- mean Spearman improvement: +0.0296;
+- 95% bootstrap interval: [-0.0092, 0.0662];
+- probability of improvement: 0.937.
+
+The evidence is favorable but not definitive because the bootstrap
+interval still includes zero.
+
+---
+
+# 17. Sensitivity and robustness
+
+The primary specification remains:
+
+\[
+50\% \text{ demographic block}
++
+50\% \text{ EO block}
+\]
+
+with year-specific z-score normalization.
+
+Sensitivity checks considered:
+
+- 70% demographic / 30% EO;
+- 30% demographic / 70% EO;
+- min-max normalization with 50/50 weights.
+
+Relative to the baseline:
+
+- yearly rank correlations are approximately 0.970-0.995;
+- top-20% overlap is approximately 0.865-0.947.
+
+All alternative specifications preserve the expected negative association
+with future population growth.
+
+Therefore the substantive conclusions are robust to reasonable changes
+in normalization and weighting.
+
+The main specification is not re-optimized on these results.
+
+---
+
+# 18. Current interpretation
+
+The current evidence supports the following cautious conclusion:
+
+> **A demographic vulnerability index identifies municipalities that
+> subsequently experience larger population decline, while adding lagged
+> Earth Observation information — especially nighttime lights — provides
+> a modest but broadly consistent improvement in this ordering.**
+
+The EO contribution appears mainly structural and territorial rather than
+a stable annual deterioration signal.
+
+The project does not claim that EO variables directly measure population
+decline or that the observed relationships are causal.
+
+---
+
+# 19. Current checkpoint — 14 October 2026
+
+Completed:
+
+- [x] demographic panel and target;
+- [x] municipality boundaries;
+- [x] satellite QC;
+- [x] Sentinel-1, Sentinel-2 and VIIRS feature engineering;
+- [x] lagged EO panel;
+- [x] EDA;
+- [x] preliminary OLS / Ridge / Random Forest analysis;
+- [x] EO level-versus-change analysis;
+- [x] composite-index construction;
+- [x] internal validation;
+- [x] municipality-cluster bootstrap;
+- [x] weighting and normalization robustness analysis.
+
+Primary specification:
 
 ```text
-src/modeling/
-```
-
-The first EDA tasks are:
-
-1. inspect the target distribution by prediction year;
-2. summarize the demographic predictors;
-3. summarize the lagged Sentinel-2, Sentinel-1 and VIIRS predictors;
-4. calculate predictor-target correlations as descriptive diagnostics only;
-5. inspect correlation and redundancy among EO features;
-6. identify a compact, interpretable EO feature set for $M_1$;
-7. check whether additional transformations or standardization are needed.
-
-Important: simple correlations in the EDA are **not** evidence of predictive performance.
-
-After EDA, proceed to:
-
-$$
-M_0:
-\text{demographic baseline}
-$$
-
-versus
-
-$$
-M_1:
-\text{demographic baseline}
-+
-\text{lagged EO features}
-$$
-
-using temporally valid out-of-sample evaluation.
-
----
-
-# 16. Main question to keep fixed
-
-The project should continue to answer one central question:
-
-> **Do lagged Earth Observation indicators provide robust incremental predictive value for future municipal population decline beyond demographic history alone?**
-
-The aim is not to maximize complexity, but to determine whether the satellite signal adds useful and defensible predictive information.
+Demographic vulnerability + lagged VIIRS
