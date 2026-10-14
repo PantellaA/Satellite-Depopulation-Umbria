@@ -1,0 +1,16 @@
+﻿feature,correlation_with_target
+log_pop,0.300749937422555
+s1_vh_annual_mean_lag1,-0.26073336350977905
+s2_ndvi_summer_mean_lag1,-0.249001816448173
+s2_ndvi_annual_mean_lag1,-0.244462002355539
+s1_vv_minus_vh_annual_mean_lag1,0.23992620818457558
+s2_ndvi_annual_median_lag1,-0.23927002954320045
+s2_ndvi_summer_median_lag1,-0.23809580366882022
+viirs_rad_annual_weighted_mean_lag1,0.2246855785458091
+s1_vv_minus_vh_annual_median_lag1,0.21376423647578294
+s1_vh_annual_median_lag1,-0.2118099686322272
+viirs_rad_annual_weighted_median_lag1,0.20854969152492525
+s1_vv_annual_mean_lag1,-0.20138154294273858
+growth_log_past_1y,0.155041289329676
+s1_vv_annual_median_lag1,-0.1378086569504288
+growth_log_past_2y,0.12394212155100506
