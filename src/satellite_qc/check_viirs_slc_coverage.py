@@ -1,334 +1,193 @@
+from pathlib import Path
+
 import ee
+import geemap
 import geopandas as gpd
 import pandas as pd
-import geemap
-from pathlib import Path
 
 
 PROJECT_ID = "satellite-depopulation-umbria"
+YEARS = range(2017, 2025)
+
 
 def find_project_root():
-    current = Path(__file__).resolve().parent
-
-    for parent in [current, *current.parents]:
-        if (
-            (parent / "src").exists()
-            and (parent / "requirements.txt").exists()
-        ):
-            return parent
-
+    for p in [Path(__file__).resolve().parent, *Path(__file__).resolve().parents]:
+        if (p / "src").exists() and (p / "requirements.txt").exists():
+            return p
     raise RuntimeError("Project root not found.")
 
 
-PROJECT_DIR = find_project_root()
-
-BOUNDARIES_FILE = (
-    PROJECT_DIR
-    / "DATASET"
-    / "processed"
-    / "umbria_municipalities_2026.geojson"
+ROOT = find_project_root()
+BOUNDARIES = (
+    ROOT / "DATASET" / "processed" / "umbria_municipalities_2026.geojson"
 )
-
-OUTPUT_DIR = (
-    PROJECT_DIR
-    / "outputs"
-    / "tables"
-)
-
-OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+OUT_DIR = ROOT / "outputs" / "tables"
 
 
-def observed_month(img):
+def load_municipalities():
+    gdf = gpd.read_file(BOUNDARIES)
+
+    if len(gdf) != 92:
+        raise ValueError(f"Expected 92 municipalities, found {len(gdf)}.")
+
+    gdf = gdf.to_crs(epsg=4326)
+    gdf = gdf[["codice_comune", "COMUNE", "geometry"]].copy()
+
+    print(f"Municipalities loaded: {len(gdf)}")
+    return geemap.geopandas_to_ee(gdf)
+
+
+def observed_month(image):
     return (
-        img.select("cf_cvg")
+        image.select("cf_cvg")
         .unmask(0)
         .gt(0)
         .rename("observed")
     )
 
 
-def cf_coverage(img):
+def cf_coverage(image):
     return (
-        img.select("cf_cvg")
+        image.select("cf_cvg")
         .unmask(0)
         .rename("cf_cvg")
     )
 
 
+def analyze_year(year, municipalities, collection):
+    yearly = collection.filterDate(
+        f"{year}-01-01",
+        f"{year + 1}-01-01",
+    )
+
+    n_months = yearly.size().getInfo()
+
+    months_observed = (
+        yearly
+        .map(observed_month)
+        .sum()
+        .rename("months_observed")
+    )
+
+    total_cf_cvg = (
+        yearly
+        .map(cf_coverage)
+        .sum()
+        .rename("total_cf_cvg")
+    )
+
+    metrics = (
+        months_observed
+        .addBands(total_cf_cvg)
+        .addBands(months_observed.gte(10).rename("months_ge10"))
+        .addBands(months_observed.gte(12).rename("months_12"))
+    )
+
+    stats = metrics.reduceRegions(
+        collection=municipalities,
+        reducer=ee.Reducer.mean(),
+        scale=500,
+        tileScale=4,
+    )
+
+    rows = []
+
+    for feature in stats.getInfo()["features"]:
+        p = feature["properties"]
+
+        rows.append({
+            "codice_comune": str(p["codice_comune"]).zfill(6),
+            "comune": p["COMUNE"],
+            "anno": year,
+            "n_months_collection": n_months,
+            "mean_months_observed": p.get("months_observed", 0),
+            "mean_total_cf_cvg": p.get("total_cf_cvg", 0),
+            "pct_pixels_ge10months": p.get("months_ge10", 0) * 100,
+            "pct_pixels_12months": p.get("months_12", 0) * 100,
+        })
+
+    return rows
+
+
 def main():
-
     ee.Initialize(project=PROJECT_ID)
-
     print("Earth Engine initialized correctly.")
 
-    # --------------------------------------------------
-    # Municipalities
-    # --------------------------------------------------
-
-    gdf = gpd.read_file(BOUNDARIES_FILE)
-
-    if len(gdf) != 92:
-        raise ValueError(
-            f"Expected 92 municipalities, found {len(gdf)}."
-        )
-
-    gdf = gdf.to_crs(epsg=4326)
-
-    gdf = gdf[
-        [
-            "codice_comune",
-            "COMUNE",
-            "geometry"
-        ]
-    ].copy()
-
-    municipalities = geemap.geopandas_to_ee(gdf)
-
-    print(f"Municipalities loaded: {len(gdf)}")
-
-    # --------------------------------------------------
-    # VIIRS STRAY-LIGHT CORRECTED
-    # --------------------------------------------------
+    municipalities = load_municipalities()
 
     viirs = (
-        ee.ImageCollection(
-            "NOAA/VIIRS/DNB/MONTHLY_V1/VCMSLCFG"
-        )
-        .filterBounds(
-            municipalities.geometry()
-        )
+        ee.ImageCollection("NOAA/VIIRS/DNB/MONTHLY_V1/VCMSLCFG")
+        .filterBounds(municipalities.geometry())
     )
 
     results = []
 
-    print()
-    print("======================================")
+    print("\n" + "=" * 44)
     print("VIIRS STRAY-LIGHT CORRECTED COVERAGE")
-    print("======================================")
+    print("=" * 44)
 
-    for year in range(2017, 2025):
-
-        print(f"\nProcessing {year}...")
-
-        start = f"{year}-01-01"
-        end = f"{year + 1}-01-01"
-
-        yearly = viirs.filterDate(start, end)
-
-        n_months = yearly.size().getInfo()
-
-        # Number of months with at least one
-        # cloud-free observation for each pixel
-        months_observed = (
-            yearly
-            .map(observed_month)
-            .sum()
-            .rename("months_observed")
+    for year in YEARS:
+        print(f"Processing {year}...")
+        results.extend(
+            analyze_year(year, municipalities, viirs)
         )
-
-        # Total number of cloud-free observations
-        # accumulated during the year
-        total_cf_cvg = (
-            yearly
-            .map(cf_coverage)
-            .sum()
-            .rename("total_cf_cvg")
-        )
-
-        ge10 = (
-            months_observed
-            .gte(10)
-            .rename("months_ge10")
-        )
-
-        all12 = (
-            months_observed
-            .gte(12)
-            .rename("months_12")
-        )
-
-        metrics = (
-            months_observed
-            .addBands(total_cf_cvg)
-            .addBands(ge10)
-            .addBands(all12)
-        )
-
-        stats = metrics.reduceRegions(
-            collection=municipalities,
-            reducer=ee.Reducer.mean(),
-            scale=500,
-            tileScale=4
-        )
-
-        features = stats.getInfo()["features"]
-
-        for feature in features:
-
-            p = feature["properties"]
-
-            results.append({
-                "codice_comune":
-                    str(p["codice_comune"]).zfill(6),
-
-                "comune":
-                    p["COMUNE"],
-
-                "anno":
-                    year,
-
-                "n_months_collection":
-                    n_months,
-
-                "mean_months_observed":
-                    p.get(
-                        "months_observed",
-                        0
-                    ),
-
-                "mean_total_cf_cvg":
-                    p.get(
-                        "total_cf_cvg",
-                        0
-                    ),
-
-                "pct_pixels_ge10months":
-                    p.get(
-                        "months_ge10",
-                        0
-                    ) * 100,
-
-                "pct_pixels_12months":
-                    p.get(
-                        "months_12",
-                        0
-                    ) * 100
-            })
-
-        print(f"{year} completed.")
-
-    # --------------------------------------------------
-    # DataFrame
-    # --------------------------------------------------
 
     df = pd.DataFrame(results)
+    expected = 92 * len(YEARS)
 
-    print()
-    print("======================================")
+    print("\n" + "=" * 44)
     print("DATASET CHECK")
-    print("======================================")
+    print("=" * 44)
+    print(f"Rows: {len(df)}")
+    print(f"Expected: {expected}")
+    print(f"Municipalities: {df['codice_comune'].nunique()}")
 
-    print("Rows:", len(df))
-    print("Expected:", 92 * 8)
-    print(
-        "Municipalities:",
-        df["codice_comune"].nunique()
-    )
-
-    # --------------------------------------------------
-    # Summary
-    # --------------------------------------------------
+    if len(df) != expected:
+        raise ValueError("Unexpected number of municipality-year rows.")
 
     summary = (
-        df.groupby("anno")
+        df.groupby("anno", as_index=False)
         .agg(
-            municipalities=(
-                "codice_comune",
-                "nunique"
-            ),
-
-            min_mean_months_observed=(
-                "mean_months_observed",
-                "min"
-            ),
-
-            median_months_observed=(
-                "mean_months_observed",
-                "median"
-            ),
-
-            min_total_cf_cvg=(
-                "mean_total_cf_cvg",
-                "min"
-            ),
-
-            min_pct_pixels_ge10months=(
-                "pct_pixels_ge10months",
-                "min"
-            ),
-
-            min_pct_pixels_12months=(
-                "pct_pixels_12months",
-                "min"
-            )
+            municipalities=("codice_comune", "nunique"),
+            min_mean_months_observed=("mean_months_observed", "min"),
+            median_months_observed=("mean_months_observed", "median"),
+            min_total_cf_cvg=("mean_total_cf_cvg", "min"),
+            min_pct_pixels_ge10months=("pct_pixels_ge10months", "min"),
+            min_pct_pixels_12months=("pct_pixels_12months", "min"),
         )
-        .reset_index()
     )
 
-    print()
-    print("======================================")
+    print("\n" + "=" * 44)
     print("YEARLY SUMMARY")
-    print("======================================")
-
-    print(
-        summary
-        .round(2)
-        .to_string(index=False)
-    )
-
-    # --------------------------------------------------
-    # Worst municipalities 2017
-    # --------------------------------------------------
-
-    print()
-    print("======================================")
-    print("WORST MUNICIPALITIES - 2017")
-    print("======================================")
+    print("=" * 44)
+    print(summary.round(2).to_string(index=False))
 
     worst = (
-        df[df["anno"] == 2017]
+        df[df["anno"].eq(2017)]
         .sort_values(
-            [
-                "pct_pixels_12months",
-                "mean_total_cf_cvg"
-            ]
+            ["pct_pixels_12months", "mean_total_cf_cvg"]
         )
         .head(15)
     )
 
-    print(
-        worst.round(2)
-        .to_string(index=False)
-    )
+    print("\n" + "=" * 44)
+    print("WORST MUNICIPALITIES - 2017")
+    print("=" * 44)
+    print(worst.round(2).to_string(index=False))
 
-    # --------------------------------------------------
-    # Save
-    # --------------------------------------------------
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     detail_file = (
-        OUTPUT_DIR
-        / "viirs_slc_municipality_coverage_2017_2024.csv"
+        OUT_DIR / "viirs_slc_municipality_coverage_2017_2024.csv"
     )
-
     summary_file = (
-        OUTPUT_DIR
-        / "viirs_slc_municipality_coverage_summary.csv"
+        OUT_DIR / "viirs_slc_municipality_coverage_summary.csv"
     )
 
-    df.to_csv(
-        detail_file,
-        index=False,
-        encoding="utf-8-sig"
-    )
+    df.to_csv(detail_file, index=False, encoding="utf-8-sig")
+    summary.to_csv(summary_file, index=False, encoding="utf-8-sig")
 
-    summary.to_csv(
-        summary_file,
-        index=False,
-        encoding="utf-8-sig"
-    )
-
-    print()
-    print("Files saved:")
+    print("\nFiles saved:")
     print(detail_file)
     print(summary_file)
 
