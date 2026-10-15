@@ -1,317 +1,124 @@
 from pathlib import Path
-import pandas as pd
 import re
+import pandas as pd
 
-
-# =========================================================
-# PATHS
-# =========================================================
 
 def find_project_root():
-    current = Path(__file__).resolve().parent
-
-    for parent in [current, *current.parents]:
-        if (
-            (parent / "src").exists()
-            and (parent / "requirements.txt").exists()
-        ):
-            return parent
-
+    for p in [Path(__file__).resolve().parent, *Path(__file__).resolve().parents]:
+        if (p / "src").exists() and (p / "requirements.txt").exists():
+            return p
     raise RuntimeError("Project root not found.")
 
 
-PROJECT_DIR = find_project_root()
-
-DATASET_DIR = PROJECT_DIR / "DATASET"
-OUTPUT_DIR = PROJECT_DIR / "outputs" / "tables"
-
-OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-
+ROOT = find_project_root()
+DATASET = ROOT / "DATASET"
+OUT = ROOT / "outputs" / "tables" / "check_2019_historical_vs_posas.csv"
 PROVINCES = ["PERUGIA", "TERNI"]
 
 
-# =========================================================
-# HISTORICAL 2019
-# =========================================================
+def read_historical_2019(path):
+    lines = Path(path).read_text(encoding="utf-8-sig").splitlines()
 
-def read_historical_2019(file_path):
+    m = re.search(r"Comune:\s*(\d{6})\s*-\s*(.+)$", lines[0].replace('"', ""))
+    if not m:
+        raise ValueError(f"Comune non riconosciuto: {Path(path).name}")
 
-    file_path = Path(file_path)
-
-    lines = file_path.read_text(
-        encoding="utf-8-sig"
-    ).splitlines()
-
-    # Comune
-    first_line = lines[0].replace('"', '')
-
-    match = re.search(
-        r"Comune:\s*(\d{6})\s*-\s*(.+)$",
-        first_line
-    )
-
-    if match is None:
-        raise ValueError(
-            f"Comune non riconosciuto: {file_path.name}"
-        )
-
-    codice_comune = match.group(1)
-    comune = match.group(2).strip()
-
-    # Prima tabella = Tutte le cittadinanze
-    header_idx = next(
-        i for i, line in enumerate(lines)
-        if line.startswith("Età/Anno;")
-    )
-
-    header = lines[header_idx].split(";")
-    years = [int(x) for x in header[1:]]
-
-    total_line = next(
-        line for line in lines[header_idx + 1:]
-        if line.startswith("Totale;")
-    )
-
-    totals = [
-        int(x)
-        for x in total_line.split(";")[1:]
-    ]
-
-    population_by_year = dict(
-        zip(years, totals)
-    )
+    header_i = next(i for i, x in enumerate(lines) if x.startswith("Età/Anno;"))
+    years = list(map(int, lines[header_i].split(";")[1:]))
+    totals = list(map(int, next(
+        x for x in lines[header_i + 1:] if x.startswith("Totale;")
+    ).split(";")[1:]))
 
     return {
-        "codice_comune": codice_comune,
-        "comune": comune,
-        "pop_2019_storico": population_by_year[2019]
+        "codice_comune": m.group(1),
+        "comune": m.group(2).strip(),
+        "pop_2019_storico": dict(zip(years, totals))[2019],
     }
 
 
-# =========================================================
-# POSAS 2019
-# =========================================================
-
-def read_posas_2019(file_path):
-
+def read_posas_2019(path):
     df = pd.read_csv(
-        file_path,
-        sep=";",
-        skiprows=1,
-        encoding="utf-8-sig",
-        dtype=str,
-        engine="python"
+        path, sep=";", skiprows=1, encoding="utf-8-sig",
+        dtype=str, engine="python"
     )
 
-    df["eta_num"] = pd.to_numeric(
-        df["Età"],
-        errors="coerce"
-    )
-
-    # 999 = totale comunale
-    df = df[
-        df["eta_num"] == 999
-    ].copy()
-
-    df = df[
-        [
-            "Codice comune",
-            "Comune",
-            "Totale"
-        ]
-    ]
-
-    df = df.rename(
-        columns={
-            "Codice comune": "codice_comune",
-            "Comune": "comune_posas",
-            "Totale": "pop_2019_posas"
-        }
-    )
+    df = df[pd.to_numeric(df["Età"], errors="coerce").eq(999)][
+        ["Codice comune", "Comune", "Totale"]
+    ].rename(columns={
+        "Codice comune": "codice_comune",
+        "Comune": "comune_posas",
+        "Totale": "pop_2019_posas",
+    })
 
     df["pop_2019_posas"] = pd.to_numeric(
-        df["pop_2019_posas"],
-        errors="raise"
+        df["pop_2019_posas"], errors="raise"
     ).astype(int)
 
     return df
 
 
-# =========================================================
-# READ ALL
-# =========================================================
+def build_check():
+    historical, posas = [], []
 
-historical_rows = []
-posas_frames = []
+    for province in PROVINCES:
+        folder = DATASET / province
 
-for province in PROVINCES:
-
-    province_dir = DATASET_DIR / province
-    historical_dir = province_dir / "2002-2019"
-
-    # -------------------------
-    # Historical
-    # -------------------------
-
-    historical_files = sorted(
-        historical_dir.glob(
-            "PopolazioneEta-SingolaArea-Comune_*.csv"
-        )
-    )
-
-    for file in historical_files:
-
-        historical_rows.append(
-            read_historical_2019(file)
-        )
-
-    # -------------------------
-    # POSAS 2019
-    # -------------------------
-
-    posas_file = next(
-        province_dir.glob(
-            "POSAS_2019_*.csv"
-        )
-    )
-
-    posas_frames.append(
-        read_posas_2019(posas_file)
-    )
-
-
-historical = pd.DataFrame(
-    historical_rows
-)
-
-posas = pd.concat(
-    posas_frames,
-    ignore_index=True
-)
-
-
-# =========================================================
-# MERGE
-# =========================================================
-
-check = historical.merge(
-    posas,
-    on="codice_comune",
-    how="outer"
-)
-
-
-# =========================================================
-# DIFFERENCES
-# =========================================================
-
-check["differenza"] = (
-    check["pop_2019_posas"]
-    - check["pop_2019_storico"]
-)
-
-check["differenza_assoluta"] = (
-    check["differenza"].abs()
-)
-
-check["differenza_percentuale"] = (
-    check["differenza"]
-    / check["pop_2019_storico"]
-    * 100
-)
-
-
-# =========================================================
-# SUMMARY
-# =========================================================
-
-print("\n======================================")
-print("2019: RICOSTRUZIONE vs POSAS")
-print("======================================")
-
-print(
-    "\nComuni confrontati:",
-    len(check)
-)
-
-print(
-    "Comuni perfettamente uguali:",
-    (check["differenza"] == 0).sum()
-)
-
-print(
-    "Comuni con differenze:",
-    (check["differenza"] != 0).sum()
-)
-
-print(
-    "\nDifferenza assoluta media:",
-    round(
-        check["differenza_assoluta"].mean(),
-        2
-    )
-)
-
-print(
-    "Differenza assoluta massima:",
-    check["differenza_assoluta"].max()
-)
-
-print(
-    "Differenza percentuale media assoluta:",
-    round(
-        check["differenza_percentuale"]
-        .abs()
-        .mean(),
-        4
-    ),
-    "%"
-)
-
-
-# =========================================================
-# TOP DIFFERENCES
-# =========================================================
-
-print("\n--- 15 differenze maggiori ---")
-
-top = (
-    check.sort_values(
-        "differenza_assoluta",
-        ascending=False
-    )
-    .head(15)
-)
-
-print(
-    top[
-        [
-            "codice_comune",
-            "comune",
-            "pop_2019_storico",
-            "pop_2019_posas",
-            "differenza",
-            "differenza_percentuale"
+        historical += [
+            read_historical_2019(f)
+            for f in sorted(
+                (folder / "2002-2019")
+                .glob("PopolazioneEta-SingolaArea-Comune_*.csv")
+            )
         ]
-    ].to_string(index=False)
-)
+
+        posas_file = next(folder.glob("POSAS_2019_*.csv"))
+        posas.append(read_posas_2019(posas_file))
+
+    check = pd.DataFrame(historical).merge(
+        pd.concat(posas, ignore_index=True),
+        on="codice_comune",
+        how="outer"
+    )
+
+    check["differenza"] = check["pop_2019_posas"] - check["pop_2019_storico"]
+    check["differenza_assoluta"] = check["differenza"].abs()
+    check["differenza_percentuale"] = (
+        check["differenza"] / check["pop_2019_storico"] * 100
+    )
+
+    return check
 
 
-# =========================================================
-# SAVE
-# =========================================================
+def print_summary(check):
+    print("\n" + "=" * 38)
+    print("2019: RICOSTRUZIONE vs POSAS")
+    print("=" * 38)
+    print(f"Comuni confrontati: {len(check)}")
+    print(f"Comuni perfettamente uguali: {(check['differenza'] == 0).sum()}")
+    print(f"Comuni con differenze: {(check['differenza'] != 0).sum()}")
+    print(f"Differenza assoluta media: {check['differenza_assoluta'].mean():.2f}")
+    print(f"Differenza assoluta massima: {check['differenza_assoluta'].max()}")
+    print(
+        "Differenza percentuale media assoluta: "
+        f"{check['differenza_percentuale'].abs().mean():.4f}%"
+    )
 
-output_file = (
-    OUTPUT_DIR
-    / "check_2019_historical_vs_posas.csv"
-)
+    print("\n--- 15 differenze maggiori ---")
+    cols = [
+        "codice_comune", "comune", "pop_2019_storico",
+        "pop_2019_posas", "differenza", "differenza_percentuale"
+    ]
+    print(
+        check.sort_values("differenza_assoluta", ascending=False)
+        .head(15)[cols]
+        .to_string(index=False)
+    )
 
-check.to_csv(
-    output_file,
-    index=False,
-    encoding="utf-8-sig"
-)
 
-print(
-    f"\nRisultato completo salvato in:\n{output_file}"
-)
+if __name__ == "__main__":
+    check = build_check()
+    print_summary(check)
+
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    check.to_csv(OUT, index=False, encoding="utf-8-sig")
+    print(f"\nRisultato completo salvato in:\n{OUT}")
