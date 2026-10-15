@@ -22,10 +22,6 @@ TABLES.mkdir(parents=True, exist_ok=True)
 FIGURES.mkdir(parents=True, exist_ok=True)
 
 
-# ---------------------------------------------------------
-# LOAD
-# ---------------------------------------------------------
-
 df = pd.read_csv(
     INDEX_FILE,
     dtype={"codice_comune": str}
@@ -38,10 +34,6 @@ geo["codice_comune"] = geo["codice_comune"].astype(str).str.zfill(6)
 
 latest = df[df["anno"] == 2024].copy()
 
-
-# ---------------------------------------------------------
-# 1. 2024 RANKING
-# ---------------------------------------------------------
 
 ranking = latest[
     [
@@ -75,10 +67,6 @@ ranking.to_csv(
 )
 
 
-# ---------------------------------------------------------
-# 2. BIGGEST EO RANKING SHIFTS
-# ---------------------------------------------------------
-
 shifts = ranking.sort_values(
     "eo_rank_shift",
     ascending=False
@@ -89,10 +77,6 @@ shifts.to_csv(
     index=False
 )
 
-
-# ---------------------------------------------------------
-# 3. 2018 -> 2024 RELATIVE EVOLUTION
-# ---------------------------------------------------------
 
 r2018 = df[df["anno"] == 2018][
     ["codice_comune", "comune", "rank_core", "index_core"]
@@ -126,10 +110,6 @@ evolution.to_csv(
 )
 
 
-# ---------------------------------------------------------
-# 4. MAP DATA
-# ---------------------------------------------------------
-
 map2024 = geo.merge(
     ranking,
     on="codice_comune",
@@ -140,9 +120,6 @@ if map2024["index_core"].isna().any():
     raise ValueError("Some municipalities did not match the index data.")
 
 
-# ---------------------------------------------------------
-# MAP 1 — 2024 EO-ENHANCED INDEX
-# ---------------------------------------------------------
 
 fig, ax = plt.subplots(figsize=(8, 10))
 
@@ -174,10 +151,6 @@ fig.savefig(
 plt.close(fig)
 
 
-# ---------------------------------------------------------
-# MAP 2 — EFFECT OF ADDING VIIRS
-# ---------------------------------------------------------
-
 fig, ax = plt.subplots(figsize=(8, 10))
 
 map2024.plot(
@@ -207,10 +180,6 @@ fig.savefig(
 
 plt.close(fig)
 
-
-# ---------------------------------------------------------
-# PRINT RESULTS
-# ---------------------------------------------------------
 
 print("=" * 60)
 print("TERRITORIAL INTERPRETATION")

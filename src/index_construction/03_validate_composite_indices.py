@@ -4,11 +4,6 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.metrics import roc_auc_score
 
-
-# ---------------------------------------------------------
-# Paths
-# ---------------------------------------------------------
-
 ROOT = Path(__file__).resolve().parents[2]
 
 INPUT = (
@@ -31,11 +26,6 @@ INDICES = {
     "Core": "index_core",
     "Extended": "index_extended",
 }
-
-
-# ---------------------------------------------------------
-# Helpers
-# ---------------------------------------------------------
 
 def evaluate(d, column):
     y = d[TARGET]
@@ -114,10 +104,6 @@ def bootstrap_validation(d, B=1000, seed=42):
     return pd.DataFrame(results)
 
 
-# ---------------------------------------------------------
-# Load
-# ---------------------------------------------------------
-
 df = pd.read_csv(
     INPUT,
     dtype={ID: str}
@@ -148,10 +134,6 @@ print(
 )
 
 
-# ---------------------------------------------------------
-# 1. Overall validation
-# ---------------------------------------------------------
-
 overall = []
 
 for name, column in INDICES.items():
@@ -171,9 +153,6 @@ overall = pd.DataFrame(overall)[
 ]
 
 
-# ---------------------------------------------------------
-# 2. Validation by year
-# ---------------------------------------------------------
 
 year_rows = []
 
@@ -190,10 +169,6 @@ for year, d in main.groupby("anno"):
 
 by_year = pd.DataFrame(year_rows)
 
-
-# ---------------------------------------------------------
-# 3. Quintile validation
-# ---------------------------------------------------------
 
 quintile_rows = []
 
@@ -235,10 +210,6 @@ quintiles = pd.concat(
 )
 
 
-# ---------------------------------------------------------
-# 4. Cluster bootstrap
-# ---------------------------------------------------------
-
 print("\nRunning municipality-cluster bootstrap...")
 
 boot = bootstrap_validation(
@@ -265,9 +236,7 @@ bootstrap_summary = pd.DataFrame(
 )
 
 
-# ---------------------------------------------------------
-# 5. 2024 sensitivity
-# ---------------------------------------------------------
+# 2024 sensitivity
 
 sensitivity = []
 
@@ -282,11 +251,6 @@ for name, column in INDICES.items():
     sensitivity.append(result)
 
 sensitivity = pd.DataFrame(sensitivity)
-
-
-# ---------------------------------------------------------
-# Save tables
-# ---------------------------------------------------------
 
 overall.to_csv(
     TABLES / "index_validation_overall.csv",
@@ -312,11 +276,6 @@ sensitivity.to_csv(
     TABLES / "index_validation_2024_sensitivity.csv",
     index=False
 )
-
-
-# ---------------------------------------------------------
-# Quintile figure
-# ---------------------------------------------------------
 
 fig, ax = plt.subplots(figsize=(8, 5))
 
@@ -349,10 +308,6 @@ fig.savefig(
 
 plt.close(fig)
 
-
-# ---------------------------------------------------------
-# Print
-# ---------------------------------------------------------
 
 print("\n" + "=" * 50)
 print("OVERALL VALIDATION: 2018-2023")

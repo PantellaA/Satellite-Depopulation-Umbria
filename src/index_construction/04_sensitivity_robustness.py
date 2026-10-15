@@ -2,9 +2,6 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-# =========================================================
-# PATHS
-# =========================================================
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -26,10 +23,6 @@ VIIRS = "viirs_rad_annual_weighted_mean_lag1"
 NDVI = "s2_ndvi_summer_mean_lag1"
 VH = "s1_vh_annual_mean_lag1"
 
-
-# =========================================================
-# HELPERS
-# =========================================================
 
 def z_by_year(df, col):
     mean = df.groupby("anno")[col].transform("mean")
@@ -176,10 +169,6 @@ def yearly_top20_overlap(df, a, b):
     return np.mean(overlaps)
 
 
-# =========================================================
-# LOAD
-# =========================================================
-
 df = pd.read_csv(
     INPUT,
     dtype={"codice_comune": str}
@@ -198,10 +187,6 @@ print("Observations:", len(df))
 print("Municipalities:", df["codice_comune"].nunique())
 print("Years:", df["anno"].min(), "-", df["anno"].max())
 
-
-# =========================================================
-# BUILD VARIANTS
-# =========================================================
 
 specifications = [
     ("z", 0.50),
@@ -234,19 +219,11 @@ for norm, demo_w in specifications:
     ])
 
 
-# =========================================================
-# BASELINES
-# =========================================================
-
 BASE_CORE = "core_z_50_50"
 BASE_EXT = "extended_z_50_50"
 
 
-# =========================================================
-# 1. RANKING ROBUSTNESS
-#
 # Can use 2018-2024 because target is not involved.
-# =========================================================
 
 robustness_rows = []
 
@@ -282,12 +259,9 @@ robustness = pd.DataFrame(
 )
 
 
-# =========================================================
-# 2. RELATION WITH FUTURE OUTCOME
-#
+
 # 2018-2023 only.
-# This is descriptive sensitivity, NOT model selection.
-# =========================================================
+# This is descriptive sensitivity, NOT model selection
 
 validation = df[
     (df["anno"] <= 2023)
@@ -340,9 +314,6 @@ performance = pd.DataFrame(
 )
 
 
-# =========================================================
-# 3. TOP-20 STABILITY BY YEAR
-# =========================================================
 
 top_rows = []
 
@@ -379,10 +350,6 @@ top_stability = pd.DataFrame(
 )
 
 
-# =========================================================
-# SAVE
-# =========================================================
-
 robustness.to_csv(
     OUT / "index_robustness_rankings.csv",
     index=False
@@ -398,10 +365,6 @@ top_stability.to_csv(
     index=False
 )
 
-
-# =========================================================
-# PRINT
-# =========================================================
 
 print("\n" + "=" * 55)
 print("RANKING ROBUSTNESS")

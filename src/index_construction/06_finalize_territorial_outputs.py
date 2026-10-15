@@ -25,10 +25,6 @@ TABLES.mkdir(parents=True, exist_ok=True)
 FIGURES.mkdir(parents=True, exist_ok=True)
 
 
-# =========================================================
-# LOAD
-# =========================================================
-
 df = pd.read_csv(
     INDEX_FILE,
     dtype={"codice_comune": str}
@@ -42,9 +38,6 @@ geo["codice_comune"] = geo["codice_comune"].astype(str).str.zfill(6)
 latest = df[df["anno"] == 2024].copy()
 
 
-# =========================================================
-# 2024 RANKING + EO EFFECT
-# =========================================================
 
 latest["eo_rank_shift"] = (
     latest["rank_dri"]
@@ -76,9 +69,6 @@ top_down = (
 )
 
 
-# =========================================================
-# 2018 -> 2024 RELATIVE CHANGE
-# =========================================================
 
 d2018 = df[df["anno"] == 2018][
     [
@@ -127,9 +117,6 @@ top_relative_decrease = (
 )
 
 
-# =========================================================
-# FINAL SUMMARY TABLE
-# =========================================================
 
 summary_rows = []
 
@@ -212,9 +199,6 @@ summary.to_csv(
 )
 
 
-# =========================================================
-# MAP DATA
-# =========================================================
 
 map2024 = geo.merge(
     latest[
@@ -235,11 +219,6 @@ if map2024["index_core"].isna().any():
         "Some municipalities did not match."
     )
 
-
-# =========================================================
-# MAP 1
-# EO-ENHANCED VULNERABILITY
-# =========================================================
 
 max_abs_index = abs(
     map2024["index_core"]
@@ -310,11 +289,6 @@ fig.savefig(
 plt.close(fig)
 
 
-# =========================================================
-# MAP 2
-# RANKING EFFECT OF VIIRS
-# =========================================================
-
 max_abs_shift = abs(
     map2024["eo_rank_shift"]
 ).max()
@@ -363,10 +337,6 @@ fig.savefig(
 plt.close(fig)
 
 
-# =========================================================
-# OPTIONAL BAR CHART
-# Biggest EO ranking changes
-# =========================================================
 
 plot_data = pd.concat([
     top_up[
@@ -409,9 +379,6 @@ fig.savefig(
 plt.close(fig)
 
 
-# =========================================================
-# PRINT FINAL TABLES
-# =========================================================
 
 print("=" * 65)
 print("FINAL TERRITORIAL OUTPUTS")

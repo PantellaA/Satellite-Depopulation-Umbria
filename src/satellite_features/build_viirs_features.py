@@ -6,188 +6,108 @@ import geopandas as gpd
 import pandas as pd
 
 
-# =========================================================
-# PROJECT ROOT
-# =========================================================
+PROJECT_ID = "satellite-depopulation-umbria"
+START_YEAR = 2017
+END_YEAR = 2024
+SCALE = 500
+
+VIIRS_COLLECTION = "NOAA/VIIRS/DNB/MONTHLY_V1/VCMSLCFG"
+
 
 def find_project_root():
-    current = Path(__file__).resolve().parent
-
-    for parent in [current, *current.parents]:
-        if (
-            (parent / "src").exists()
-            and (parent / "requirements.txt").exists()
-        ):
-            return parent
-
+    for p in [Path(__file__).resolve().parent, *Path(__file__).resolve().parents]:
+        if (p / "src").exists() and (p / "requirements.txt").exists():
+            return p
     raise RuntimeError("Project root not found.")
 
 
-PROJECT_DIR = find_project_root()
+ROOT = find_project_root()
 
-
-# =========================================================
-# PATHS
-# =========================================================
-
-BOUNDARIES_FILE = (
-    PROJECT_DIR
-    / "DATASET"
-    / "processed"
-    / "umbria_municipalities_2026.geojson"
+BOUNDARIES = (
+    ROOT / "DATASET" / "processed" / "umbria_municipalities_2026.geojson"
 )
 
 OUTPUT_FILE = (
-    PROJECT_DIR
-    / "DATASET"
-    / "processed"
-    / "viirs_features_2017_2024.csv"
+    ROOT / "DATASET" / "processed" / "viirs_features_2017_2024.csv"
 )
 
 SUMMARY_FILE = (
-    PROJECT_DIR
-    / "outputs"
-    / "tables"
-    / "viirs_features_summary.csv"
-)
-
-OUTPUT_FILE.parent.mkdir(
-    parents=True,
-    exist_ok=True
-)
-
-SUMMARY_FILE.parent.mkdir(
-    parents=True,
-    exist_ok=True
+    ROOT / "outputs" / "tables" / "viirs_features_summary.csv"
 )
 
 
-# =========================================================
-# CONFIGURATION
-# =========================================================
+def load_municipalities():
+    gdf = gpd.read_file(BOUNDARIES)
 
-PROJECT_ID = "satellite-depopulation-umbria"
+    if len(gdf) != 92:
+        raise ValueError(f"Expected 92 municipalities, found {len(gdf)}.")
 
-START_YEAR = 2017
-END_YEAR = 2024
+    gdf = gdf.to_crs(epsg=4326)
+    gdf = gdf[["codice_comune", "COMUNE", "geometry"]].copy()
 
-# VIIRS native pixel size is approximately 463.83 m.
-SCALE = 500
+    gdf["codice_comune"] = (
+        gdf["codice_comune"].astype(str).str.zfill(6)
+    )
 
-VIIRS_COLLECTION = (
-    "NOAA/VIIRS/DNB/MONTHLY_V1/VCMSLCFG"
-)
+    return gdf, geemap.geopandas_to_ee(gdf)
 
-
-# =========================================================
-# CHECKPOINT UTILITIES
-# =========================================================
 
 def load_existing_checkpoint():
-
     if not OUTPUT_FILE.exists():
         return pd.DataFrame(), set()
 
     existing = pd.read_csv(
         OUTPUT_FILE,
-        dtype={
-            "codice_comune": str
-        }
+        dtype={"codice_comune": str},
     )
 
     if existing.empty:
         return pd.DataFrame(), set()
 
     existing["codice_comune"] = (
-        existing["codice_comune"]
-        .astype(str)
-        .str.zfill(6)
+        existing["codice_comune"].astype(str).str.zfill(6)
     )
 
-    completed_years = set()
-
-    for year, year_df in existing.groupby("anno"):
-
-        if (
-            len(year_df) == 92
-            and year_df["codice_comune"].nunique() == 92
-        ):
-            completed_years.add(
-                int(year)
-            )
+    completed_years = {
+        int(year)
+        for year, d in existing.groupby("anno")
+        if len(d) == 92 and d["codice_comune"].nunique() == 92
+    }
 
     existing = existing[
-        existing["anno"].isin(
-            completed_years
-        )
+        existing["anno"].isin(completed_years)
     ].copy()
 
-    return (
-        existing,
-        completed_years
-    )
+    return existing, completed_years
 
 
 def save_checkpoint(results):
+    df = pd.DataFrame(results)
 
-    checkpoint = pd.DataFrame(
-        results
+    df["codice_comune"] = (
+        df["codice_comune"].astype(str).str.zfill(6)
     )
 
-    checkpoint["codice_comune"] = (
-        checkpoint["codice_comune"]
-        .astype(str)
-        .str.zfill(6)
-    )
-
-    checkpoint = (
-        checkpoint
-        .sort_values(
-            [
-                "anno",
-                "codice_comune"
-            ]
-        )
+    df = (
+        df
+        .sort_values(["anno", "codice_comune"])
         .reset_index(drop=True)
     )
 
-    checkpoint.to_csv(
+    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+
+    df.to_csv(
         OUTPUT_FILE,
         index=False,
-        encoding="utf-8-sig"
+        encoding="utf-8-sig",
     )
 
-    print(
-        f"Checkpoint saved: "
-        f"{len(checkpoint)} rows"
-    )
+    print(f"Checkpoint saved: {len(df)} rows")
 
-
-# =========================================================
-# MONTHLY WEIGHTED NUMERATOR
-# =========================================================
 
 def build_weighted_month(image):
-    """
-    For every monthly VIIRS image:
-
-        numerator = avg_rad * cf_cvg
-        denominator = cf_cvg
-
-    This allows construction of an annual radiance
-    weighted by the number of cloud-free observations.
-    """
-
-    radiance = (
-        image
-        .select("avg_rad")
-    )
-
-    coverage = (
-        image
-        .select("cf_cvg")
-    )
-
+    radiance = image.select("avg_rad")
+    coverage = image.select("cf_cvg")
     valid = coverage.gt(0)
 
     weighted_radiance = (
@@ -206,212 +126,59 @@ def build_weighted_month(image):
     return (
         weighted_radiance
         .addBands(coverage)
-        .copyProperties(
-            image,
-            ["system:time_start"]
-        )
+        .copyProperties(image, ["system:time_start"])
     )
 
-
-# =========================================================
-# MAIN
-# =========================================================
 
 def main():
+    ee.Initialize(project=PROJECT_ID)
+    print("Earth Engine initialized correctly.")
 
-    # =====================================================
-    # EARTH ENGINE
-    # =====================================================
+    gdf, municipalities = load_municipalities()
 
-    ee.Initialize(
-        project=PROJECT_ID
-    )
-
-    print(
-        "Earth Engine initialized correctly."
-    )
-
-
-    # =====================================================
-    # MUNICIPALITIES
-    # =====================================================
-
-    gdf = gpd.read_file(
-        BOUNDARIES_FILE
-    )
-
-    if len(gdf) != 92:
-
-        raise ValueError(
-            f"Expected 92 municipalities, "
-            f"found {len(gdf)}."
-        )
-
-    gdf = gdf.to_crs(
-        epsg=4326
-    )
-
-    gdf = gdf[
-        [
-            "codice_comune",
-            "COMUNE",
-            "geometry"
-        ]
-    ].copy()
-
-    gdf["codice_comune"] = (
-        gdf["codice_comune"]
-        .astype(str)
-        .str.zfill(6)
-    )
-
-    municipalities = (
-        geemap.geopandas_to_ee(
-            gdf
-        )
-    )
-
-    print(
-        f"Municipalities loaded: {len(gdf)}"
-    )
-
-    print(
-        f"Aggregation scale: {SCALE} m"
-    )
-
-
-    # =====================================================
-    # VIIRS COLLECTION
-    # =====================================================
+    print(f"Municipalities loaded: {len(gdf)}")
+    print(f"Aggregation scale: {SCALE} m")
 
     viirs = (
-        ee.ImageCollection(
-            VIIRS_COLLECTION
-        )
-        .filterBounds(
-            municipalities.geometry()
-        )
+        ee.ImageCollection(VIIRS_COLLECTION)
+        .filterBounds(municipalities.geometry())
     )
 
+    existing, completed_years = load_existing_checkpoint()
 
-    # =====================================================
-    # LOAD CHECKPOINT
-    # =====================================================
-
-    existing_df, completed_years = (
-        load_existing_checkpoint()
-    )
-
-    if not existing_df.empty:
-
-        results = (
-            existing_df
-            .to_dict(
-                orient="records"
-            )
-        )
-
-        print()
-        print(
-            "Existing checkpoint found."
-        )
-
-        print(
-            "Completed years:",
-            sorted(completed_years)
-        )
-
+    if not existing.empty:
+        results = existing.to_dict(orient="records")
+        print("\nExisting checkpoint found.")
+        print("Completed years:", sorted(completed_years))
     else:
-
         results = []
+        print("\nNo previous checkpoint found.")
 
-        print()
-        print(
-            "No previous checkpoint found."
-        )
+    print("\n" + "=" * 38)
+    print("FINAL VIIRS FEATURE EXTRACTION")
+    print("=" * 38)
 
-
-    # =====================================================
-    # EXTRACTION
-    # =====================================================
-
-    print()
-    print(
-        "======================================"
-    )
-    print(
-        "FINAL VIIRS FEATURE EXTRACTION"
-    )
-    print(
-        "======================================"
-    )
-
-
-    for year in range(
-        START_YEAR,
-        END_YEAR + 1
-    ):
+    for year in range(START_YEAR, END_YEAR + 1):
 
         if year in completed_years:
-
-            print()
-            print(
-                f"{year} already completed. "
-                f"Skipping."
-            )
-
+            print(f"\n{year} already completed. Skipping.")
             continue
 
+        print(f"\nProcessing {year}...")
 
-        print()
-        print(
-            f"Processing {year}..."
+        collection = viirs.filterDate(
+            f"{year}-01-01",
+            f"{year + 1}-01-01",
         )
 
-
-        # =================================================
-        # YEAR COLLECTION
-        # =================================================
-
-        collection = (
-            viirs
-            .filterDate(
-                f"{year}-01-01",
-                f"{year + 1}-01-01"
-            )
-        )
-
-        n_months = (
-            collection
-            .size()
-            .getInfo()
-        )
+        n_months = collection.size().getInfo()
 
         if n_months == 0:
-
             raise RuntimeError(
-                f"No VIIRS images "
-                f"found for {year}."
+                f"No VIIRS images found for {year}."
             )
 
-
-        # =================================================
-        # WEIGHT MONTHLY RADIANCE BY CF_CVG
-        # =================================================
-
-        weighted = (
-            collection
-            .map(
-                build_weighted_month
-            )
-        )
-
-
-        # =================================================
-        # ANNUAL NUMERATOR
-        #
-        # sum(avg_rad * cf_cvg)
-        # =================================================
+        weighted = collection.map(build_weighted_month)
 
         numerator = (
             weighted
@@ -419,60 +186,27 @@ def main():
             .sum()
         )
 
-
-        # =================================================
-        # ANNUAL DENOMINATOR
-        #
-        # sum(cf_cvg)
-        # =================================================
-
         denominator = (
             weighted
             .select("cf_cvg")
             .sum()
-            .rename(
-                "viirs_cf_cvg_annual"
-            )
+            .rename("viirs_cf_cvg_annual")
         )
-
-
-        # =================================================
-        # WEIGHTED ANNUAL RADIANCE
-        # =================================================
 
         annual_radiance = (
             numerator
             .divide(denominator)
-            .updateMask(
-                denominator.gt(0)
-            )
-            .rename(
-                "viirs_rad_annual"
-            )
+            .updateMask(denominator.gt(0))
+            .rename("viirs_rad_annual")
         )
 
-
-        # =================================================
-        # COMPOSITE FOR MUNICIPAL REDUCTION
-        # =================================================
-
-        composite = (
-            annual_radiance
-            .addBands(
-                denominator
-            )
-        )
-
-
-        # =================================================
-        # SPATIAL MEAN + MEDIAN
-        # =================================================
+        composite = annual_radiance.addBands(denominator)
 
         reducer = (
             ee.Reducer.mean()
             .combine(
                 reducer2=ee.Reducer.median(),
-                sharedInputs=True
+                sharedInputs=True,
             )
         )
 
@@ -482,368 +216,144 @@ def main():
                 collection=municipalities,
                 reducer=reducer,
                 scale=SCALE,
-                tileScale=8
+                tileScale=8,
             )
             .getInfo()["features"]
         )
 
-
-        # =================================================
-        # EXTRACT VALUES BY MUNICIPALITY
-        # =================================================
-
-        values_by_code = {}
+        values = {}
 
         for feature in stats:
+            p = feature["properties"]
+            code = str(p["codice_comune"]).zfill(6)
 
-            p = feature[
-                "properties"
-            ]
-
-            code = str(
-                p["codice_comune"]
-            ).zfill(6)
-
-            values_by_code[code] = {
-
+            values[code] = {
                 "rad_mean":
-                    p.get(
-                        "viirs_rad_annual_mean"
-                    ),
-
+                    p.get("viirs_rad_annual_mean"),
                 "rad_median":
-                    p.get(
-                        "viirs_rad_annual_median"
-                    ),
-
+                    p.get("viirs_rad_annual_median"),
                 "coverage_mean":
-                    p.get(
-                        "viirs_cf_cvg_annual_mean"
-                    ),
-
+                    p.get("viirs_cf_cvg_annual_mean"),
                 "coverage_median":
-                    p.get(
-                        "viirs_cf_cvg_annual_median"
-                    )
+                    p.get("viirs_cf_cvg_annual_median"),
             }
-
-
-        # =================================================
-        # YEAR RESULTS
-        # =================================================
 
         year_results = []
 
         for _, row in gdf.iterrows():
-
-            code = row[
-                "codice_comune"
-            ]
-
-            values = (
-                values_by_code.get(
-                    code,
-                    {}
-                )
-            )
+            code = row["codice_comune"]
+            v = values.get(code, {})
 
             year_results.append({
-
-                "codice_comune":
-                    code,
-
-                "comune":
-                    row["COMUNE"],
-
-                "anno":
-                    year,
-
-                "viirs_n_monthly_images":
-                    n_months,
-
+                "codice_comune": code,
+                "comune": row["COMUNE"],
+                "anno": year,
+                "viirs_n_monthly_images": n_months,
                 "viirs_rad_annual_weighted_mean":
-                    values.get(
-                        "rad_mean"
-                    ),
-
+                    v.get("rad_mean"),
                 "viirs_rad_annual_weighted_median":
-                    values.get(
-                        "rad_median"
-                    ),
-
-                # QC variables
+                    v.get("rad_median"),
                 "viirs_cf_cvg_annual_mean":
-                    values.get(
-                        "coverage_mean"
-                    ),
-
+                    v.get("coverage_mean"),
                 "viirs_cf_cvg_annual_median":
-                    values.get(
-                        "coverage_median"
-                    )
+                    v.get("coverage_median"),
             })
 
+        results.extend(year_results)
 
-        results.extend(
-            year_results
-        )
+        print(f"{year} completed.")
+        print(f"Monthly images used: {n_months}")
 
+        save_checkpoint(results)
 
-        print(
-            f"{year} completed."
-        )
-
-        print(
-            f"Monthly images used: "
-            f"{n_months}"
-        )
-
-        save_checkpoint(
-            results
-        )
-
-
-    # =====================================================
-    # FINAL DATAFRAME
-    # =====================================================
-
-    df = pd.DataFrame(
-        results
-    )
+    df = pd.DataFrame(results)
 
     df["codice_comune"] = (
-        df["codice_comune"]
-        .astype(str)
-        .str.zfill(6)
+        df["codice_comune"].astype(str).str.zfill(6)
     )
 
     df = (
         df
-        .sort_values(
-            [
-                "anno",
-                "codice_comune"
-            ]
-        )
+        .sort_values(["anno", "codice_comune"])
         .reset_index(drop=True)
     )
 
+    expected = 92 * (END_YEAR - START_YEAR + 1)
+    duplicates = df.duplicated(
+        ["codice_comune", "anno"]
+    ).sum()
 
-    # =====================================================
-    # DATASET CHECK
-    # =====================================================
+    print("\n" + "=" * 38)
+    print("DATASET CHECK")
+    print("=" * 38)
+    print(f"Rows: {len(df)}")
+    print(f"Expected: {expected}")
+    print(f"Municipalities: {df['codice_comune'].nunique()}")
+    print(f"Years: {df['anno'].min()} - {df['anno'].max()}")
+    print(f"Duplicate municipality-year rows: {duplicates}")
 
-    print()
-    print(
-        "======================================"
-    )
-    print(
-        "DATASET CHECK"
-    )
-    print(
-        "======================================"
-    )
-
-    expected_rows = (
-        92
-        * (
-            END_YEAR
-            - START_YEAR
-            + 1
-        )
-    )
-
-    print(
-        "Rows:",
-        len(df)
-    )
-
-    print(
-        "Expected:",
-        expected_rows
-    )
-
-    print(
-        "Municipalities:",
-        df[
-            "codice_comune"
-        ].nunique()
-    )
-
-    print(
-        "Years:",
-        df["anno"].min(),
-        "-",
-        df["anno"].max()
-    )
-
-    duplicates = (
-        df
-        .duplicated(
-            subset=[
-                "codice_comune",
-                "anno"
-            ]
-        )
-        .sum()
-    )
-
-    print(
-        "Duplicate municipality-year rows:",
-        duplicates
-    )
-
-    if len(df) != expected_rows:
-
+    if len(df) != expected:
         raise ValueError(
-            f"Expected {expected_rows} rows, "
-            f"found {len(df)}."
+            f"Expected {expected} rows, found {len(df)}."
         )
 
     if duplicates != 0:
-
         raise ValueError(
-            "Duplicate municipality-year "
-            "rows detected."
+            "Duplicate municipality-year rows detected."
         )
 
-
-    # =====================================================
-    # MISSING VALUES
-    # =====================================================
-
-    feature_columns = [
-
+    feature_cols = [
         "viirs_rad_annual_weighted_mean",
         "viirs_rad_annual_weighted_median",
-
         "viirs_cf_cvg_annual_mean",
-        "viirs_cf_cvg_annual_median"
+        "viirs_cf_cvg_annual_median",
     ]
 
-    print()
-    print(
-        "======================================"
-    )
-    print(
-        "MISSING VALUES"
-    )
-    print(
-        "======================================"
-    )
+    missing = df[feature_cols].isna().sum()
 
-    missing = (
-        df[
-            feature_columns
-        ]
-        .isna()
-        .sum()
-    )
+    print("\n" + "=" * 38)
+    print("MISSING VALUES")
+    print("=" * 38)
+    print(missing.to_string())
 
-    print(
-        missing
-    )
+    print("\n" + "=" * 38)
+    print("FEATURE RANGE CHECK")
+    print("=" * 38)
 
-
-    # =====================================================
-    # FEATURE RANGES
-    # =====================================================
-
-    print()
-    print(
-        "======================================"
-    )
-    print(
-        "FEATURE RANGE CHECK"
-    )
-    print(
-        "======================================"
-    )
-
-    for col in feature_columns:
-
+    for col in feature_cols:
         print(
             f"{col}: "
-            f"{df[col].min():.4f} "
-            f"to "
-            f"{df[col].max():.4f}"
+            f"{df[col].min():.4f} to {df[col].max():.4f}"
         )
-
-
-    # =====================================================
-    # YEARLY SUMMARY
-    # =====================================================
 
     summary = (
-        df
-        .groupby("anno")[
-            feature_columns
-        ]
-        .agg(
-            [
-                "mean",
-                "median",
-                "min",
-                "max"
-            ]
-        )
+        df.groupby("anno")[feature_cols]
+        .agg(["mean", "median", "min", "max"])
         .round(4)
     )
 
-    print()
-    print(
-        "======================================"
-    )
-    print(
-        "YEARLY FEATURE SUMMARY"
-    )
-    print(
-        "======================================"
-    )
+    print("\n" + "=" * 38)
+    print("YEARLY FEATURE SUMMARY")
+    print("=" * 38)
+    print(summary)
 
-    print(
-        summary
-    )
-
-
-    # =====================================================
-    # FINAL SAVE
-    # =====================================================
+    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+    SUMMARY_FILE.parent.mkdir(parents=True, exist_ok=True)
 
     df.to_csv(
         OUTPUT_FILE,
         index=False,
-        encoding="utf-8-sig"
+        encoding="utf-8-sig",
     )
 
-    summary.to_csv(
-        SUMMARY_FILE
-    )
+    summary.to_csv(SUMMARY_FILE)
 
-
-    print()
-    print(
-        "======================================"
-    )
-    print(
-        "VIIRS FEATURES COMPLETED"
-    )
-    print(
-        "======================================"
-    )
-
-    print()
-    print(
-        "Files saved:"
-    )
-
-    print(
-        OUTPUT_FILE
-    )
-
-    print(
-        SUMMARY_FILE
-    )
+    print("\n" + "=" * 38)
+    print("VIIRS FEATURES COMPLETED")
+    print("=" * 38)
+    print("\nFiles saved:")
+    print(OUTPUT_FILE)
+    print(SUMMARY_FILE)
 
 
 if __name__ == "__main__":

@@ -6,744 +6,288 @@ import geopandas as gpd
 import pandas as pd
 
 
-# =========================================================
-# PROJECT ROOT
-# =========================================================
-
-def find_project_root():
-    current = Path(__file__).resolve().parent
-
-    for parent in [current, *current.parents]:
-        if (
-            (parent / "src").exists()
-            and (parent / "requirements.txt").exists()
-        ):
-            return parent
-
-    raise RuntimeError("Project root not found.")
-
-
-PROJECT_DIR = find_project_root()
-
-
-# =========================================================
-# PATHS
-# =========================================================
-
-BOUNDARIES_FILE = (
-    PROJECT_DIR
-    / "DATASET"
-    / "processed"
-    / "umbria_municipalities_2026.geojson"
-)
-
-OUTPUT_FILE = (
-    PROJECT_DIR
-    / "DATASET"
-    / "processed"
-    / "sentinel2_features_2017_2024.csv"
-)
-
-SUMMARY_FILE = (
-    PROJECT_DIR
-    / "outputs"
-    / "tables"
-    / "sentinel2_features_summary.csv"
-)
-
-OUTPUT_FILE.parent.mkdir(
-    parents=True,
-    exist_ok=True
-)
-
-SUMMARY_FILE.parent.mkdir(
-    parents=True,
-    exist_ok=True
-)
-
-
-# =========================================================
-# CONFIGURATION
-# =========================================================
-
 PROJECT_ID = "satellite-depopulation-umbria"
-
 START_YEAR = 2017
 END_YEAR = 2024
-
-# Final aggregation scale.
-# Sensitivity analysis showed that 100 m produces
-# virtually identical municipality-level NDVI values
-# compared with 50 m, while being much faster.
 SCALE = 100
-
-# Remove globally very cloudy scenes before
-# pixel-level masking.
 MAX_CLOUD_PERCENTAGE = 20
 
 
-# =========================================================
-# SENTINEL-2 PREPROCESSING
-# =========================================================
+def find_project_root():
+    for p in [Path(__file__).resolve().parent, *Path(__file__).resolve().parents]:
+        if (p / "src").exists() and (p / "requirements.txt").exists():
+            return p
+    raise RuntimeError("Project root not found.")
+
+
+ROOT = find_project_root()
+
+BOUNDARIES = (
+    ROOT / "DATASET" / "processed" / "umbria_municipalities_2026.geojson"
+)
+
+OUTPUT_FILE = (
+    ROOT / "DATASET" / "processed" / "sentinel2_features_2017_2024.csv"
+)
+
+SUMMARY_FILE = (
+    ROOT / "outputs" / "tables" / "sentinel2_features_summary.csv"
+)
+
 
 def add_ndvi(image):
-    """
-    Compute NDVI and retain only terrestrial pixels.
-
-    SCL classes retained:
-        4 = Vegetation
-        5 = Not vegetated
-
-    This removes water, clouds, cloud shadows,
-    snow and problematic pixels.
-    """
-
+    """Compute NDVI keeping only terrestrial SCL classes 4 and 5."""
     scl = image.select("SCL")
-
-    terrestrial_mask = (
-        scl.eq(4)
-        .Or(scl.eq(5))
-    )
-
-    ndvi = (
-        image
-        .normalizedDifference(
-            ["B8", "B4"]
-        )
-        .rename("NDVI")
-        .updateMask(
-            terrestrial_mask
-        )
-    )
+    terrestrial = scl.eq(4).Or(scl.eq(5))
 
     return (
-        ndvi
-        .copyProperties(
-            image,
-            ["system:time_start"]
-        )
+        image.normalizedDifference(["B8", "B4"])
+        .rename("NDVI")
+        .updateMask(terrestrial)
+        .copyProperties(image, ["system:time_start"])
     )
 
 
-# =========================================================
-# MUNICIPALITY REDUCTION
-# =========================================================
+def load_municipalities():
+    gdf = gpd.read_file(BOUNDARIES)
 
-def extract_municipality_stats(
-    composite,
-    municipalities
-):
-    """
-    Compute spatial mean and median for each
-    municipality and for each band.
-    """
+    if len(gdf) != 92:
+        raise ValueError(f"Expected 92 municipalities, found {len(gdf)}.")
 
+    gdf = gdf.to_crs(epsg=4326)
+    gdf = gdf[["codice_comune", "COMUNE", "geometry"]].copy()
+    gdf["codice_comune"] = (
+        gdf["codice_comune"].astype(str).str.zfill(6)
+    )
+
+    return gdf, geemap.geopandas_to_ee(gdf)
+
+
+def extract_stats(composite, municipalities):
     reducer = (
         ee.Reducer.mean()
         .combine(
             reducer2=ee.Reducer.median(),
-            sharedInputs=True
+            sharedInputs=True,
         )
     )
 
-    stats = composite.reduceRegions(
-        collection=municipalities,
-        reducer=reducer,
-        scale=SCALE,
-        tileScale=8
+    return (
+        composite.reduceRegions(
+            collection=municipalities,
+            reducer=reducer,
+            scale=SCALE,
+            tileScale=8,
+        )
+        .getInfo()["features"]
     )
 
-    return stats.getInfo()["features"]
-
-
-# =========================================================
-# CHECKPOINT
-# =========================================================
 
 def save_checkpoint(results):
-
-    df = pd.DataFrame(results)
-
     df = (
-        df
-        .sort_values(
-            [
-                "anno",
-                "codice_comune"
-            ]
-        )
+        pd.DataFrame(results)
+        .sort_values(["anno", "codice_comune"])
         .reset_index(drop=True)
     )
+
+    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
 
     df.to_csv(
         OUTPUT_FILE,
         index=False,
-        encoding="utf-8-sig"
+        encoding="utf-8-sig",
     )
 
-    print(
-        f"Checkpoint saved: {len(df)} rows"
-    )
+    print(f"Checkpoint saved: {len(df)} rows")
 
-
-# =========================================================
-# MAIN
-# =========================================================
 
 def main():
+    ee.Initialize(project=PROJECT_ID)
+    print("Earth Engine initialized correctly.")
 
-    # -----------------------------------------------------
-    # Earth Engine
-    # -----------------------------------------------------
+    gdf, municipalities = load_municipalities()
 
-    ee.Initialize(
-        project=PROJECT_ID
-    )
-
-    print(
-        "Earth Engine initialized correctly."
-    )
-
-
-    # -----------------------------------------------------
-    # Municipalities
-    # -----------------------------------------------------
-
-    gdf = gpd.read_file(
-        BOUNDARIES_FILE
-    )
-
-    if len(gdf) != 92:
-        raise ValueError(
-            f"Expected 92 municipalities, "
-            f"found {len(gdf)}."
-        )
-
-    gdf = gdf.to_crs(
-        epsg=4326
-    )
-
-    gdf = gdf[
-        [
-            "codice_comune",
-            "COMUNE",
-            "geometry"
-        ]
-    ].copy()
-
-    gdf["codice_comune"] = (
-        gdf["codice_comune"]
-        .astype(str)
-        .str.zfill(6)
-    )
-
-    municipalities = (
-        geemap.geopandas_to_ee(
-            gdf
-        )
-    )
-
-    print(
-        f"Municipalities loaded: {len(gdf)}"
-    )
-
-    print(
-        f"Final aggregation scale: {SCALE} m"
-    )
-
-
-    # -----------------------------------------------------
-    # Sentinel-2 collection
-    # -----------------------------------------------------
+    print(f"Municipalities loaded: {len(gdf)}")
+    print(f"Final aggregation scale: {SCALE} m")
 
     sentinel2 = (
-        ee.ImageCollection(
-            "COPERNICUS/S2_SR_HARMONIZED"
-        )
-        .filterBounds(
-            municipalities.geometry()
-        )
+        ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED")
+        .filterBounds(municipalities.geometry())
         .filter(
             ee.Filter.lt(
                 "CLOUDY_PIXEL_PERCENTAGE",
-                MAX_CLOUD_PERCENTAGE
+                MAX_CLOUD_PERCENTAGE,
             )
         )
-        .select(
-            [
-                "B4",
-                "B8",
-                "SCL"
-            ]
-        )
+        .select(["B4", "B8", "SCL"])
     )
-
 
     results = []
 
+    print("\n" + "=" * 42)
+    print("FINAL SENTINEL-2 FEATURE EXTRACTION")
+    print("=" * 42)
 
-    # =====================================================
-    # FEATURE EXTRACTION
-    # =====================================================
+    for year in range(START_YEAR, END_YEAR + 1):
+        print(f"\nProcessing {year}...")
 
-    print()
-    print(
-        "======================================"
-    )
-    print(
-        "FINAL SENTINEL-2 FEATURE EXTRACTION"
-    )
-    print(
-        "======================================"
-    )
-
-
-    for year in range(
-        START_YEAR,
-        END_YEAR + 1
-    ):
-
-        print()
-        print(
-            f"Processing {year}..."
+        annual = sentinel2.filterDate(
+            f"{year}-01-01",
+            f"{year + 1}-01-01",
         )
 
-
-        # =================================================
-        # ANNUAL NDVI
-        # =================================================
-
-        annual_collection = (
-            sentinel2
-            .filterDate(
-                f"{year}-01-01",
-                f"{year + 1}-01-01"
-            )
+        summer = sentinel2.filterDate(
+            f"{year}-06-01",
+            f"{year}-09-01",
         )
 
-        n_images_annual = (
-            annual_collection
-            .size()
-            .getInfo()
-        )
+        n_annual = annual.size().getInfo()
+        n_summer = summer.size().getInfo()
 
-        if n_images_annual == 0:
-            raise RuntimeError(
-                f"No annual images for {year}."
-            )
+        if n_annual == 0:
+            raise RuntimeError(f"No annual images for {year}.")
+
+        if n_summer == 0:
+            raise RuntimeError(f"No summer images for {year}.")
 
         annual_composite = (
-            annual_collection
+            annual
             .map(add_ndvi)
             .median()
-            .rename(
-                "ndvi_annual"
-            )
+            .rename("ndvi_annual")
         )
-
-
-        # =================================================
-        # SUMMER NDVI
-        # June-August
-        # =================================================
-
-        summer_collection = (
-            sentinel2
-            .filterDate(
-                f"{year}-06-01",
-                f"{year}-09-01"
-            )
-        )
-
-        n_images_summer = (
-            summer_collection
-            .size()
-            .getInfo()
-        )
-
-        if n_images_summer == 0:
-            raise RuntimeError(
-                f"No summer images for {year}."
-            )
 
         summer_composite = (
-            summer_collection
+            summer
             .map(add_ndvi)
             .median()
-            .rename(
-                "ndvi_summer"
-            )
+            .rename("ndvi_summer")
         )
 
-
-        # =================================================
-        # COMBINE FEATURES
-        # =================================================
-
-        composite = (
-            annual_composite
-            .addBands(
-                summer_composite
-            )
+        composite = annual_composite.addBands(
+            summer_composite
         )
 
-
-        # =================================================
-        # MUNICIPALITY AGGREGATION
-        # =================================================
-
-        stats = (
-            extract_municipality_stats(
-                composite,
-                municipalities
-            )
+        stats = extract_stats(
+            composite,
+            municipalities,
         )
 
-
-        # =================================================
-        # CONVERT OUTPUT
-        # =================================================
-
-        values_by_code = {}
+        values = {}
 
         for feature in stats:
-
             p = feature["properties"]
+            code = str(p["codice_comune"]).zfill(6)
 
-            code = str(
-                p["codice_comune"]
-            ).zfill(6)
-
-            values_by_code[code] = {
-
-                "annual_mean":
-                    p.get(
-                        "ndvi_annual_mean"
-                    ),
-
-                "annual_median":
-                    p.get(
-                        "ndvi_annual_median"
-                    ),
-
-                "summer_mean":
-                    p.get(
-                        "ndvi_summer_mean"
-                    ),
-
-                "summer_median":
-                    p.get(
-                        "ndvi_summer_median"
-                    )
+            values[code] = {
+                "annual_mean": p.get("ndvi_annual_mean"),
+                "annual_median": p.get("ndvi_annual_median"),
+                "summer_mean": p.get("ndvi_summer_mean"),
+                "summer_median": p.get("ndvi_summer_median"),
             }
 
-
-        # =================================================
-        # FINAL ROWS
-        # =================================================
-
         for _, row in gdf.iterrows():
-
-            code = row[
-                "codice_comune"
-            ]
-
-            values = (
-                values_by_code.get(
-                    code,
-                    {}
-                )
-            )
+            code = row["codice_comune"]
+            v = values.get(code, {})
 
             results.append({
-
-                "codice_comune":
-                    code,
-
-                "comune":
-                    row["COMUNE"],
-
-                "anno":
-                    year,
-
-                # QC
-                "s2_n_images_annual":
-                    n_images_annual,
-
-                "s2_n_images_summer":
-                    n_images_summer,
-
-                # Features
-                "s2_ndvi_annual_mean":
-                    values.get(
-                        "annual_mean"
-                    ),
-
-                "s2_ndvi_annual_median":
-                    values.get(
-                        "annual_median"
-                    ),
-
-                "s2_ndvi_summer_mean":
-                    values.get(
-                        "summer_mean"
-                    ),
-
-                "s2_ndvi_summer_median":
-                    values.get(
-                        "summer_median"
-                    )
+                "codice_comune": code,
+                "comune": row["COMUNE"],
+                "anno": year,
+                "s2_n_images_annual": n_annual,
+                "s2_n_images_summer": n_summer,
+                "s2_ndvi_annual_mean": v.get("annual_mean"),
+                "s2_ndvi_annual_median": v.get("annual_median"),
+                "s2_ndvi_summer_mean": v.get("summer_mean"),
+                "s2_ndvi_summer_median": v.get("summer_median"),
             })
 
+        print(f"{year} completed.")
+        print(f"Annual scenes: {n_annual}")
+        print(f"Summer scenes: {n_summer}")
 
-        print(
-            f"{year} completed."
-        )
-
-        print(
-            f"Annual scenes: {n_images_annual}"
-        )
-
-        print(
-            f"Summer scenes: {n_images_summer}"
-        )
-
-        save_checkpoint(
-            results
-        )
-
-
-    # =====================================================
-    # FINAL DATAFRAME
-    # =====================================================
-
-    df = pd.DataFrame(
-        results
-    )
+        save_checkpoint(results)
 
     df = (
-        df
-        .sort_values(
-            [
-                "anno",
-                "codice_comune"
-            ]
-        )
+        pd.DataFrame(results)
+        .sort_values(["anno", "codice_comune"])
         .reset_index(drop=True)
     )
 
+    expected = 92 * (END_YEAR - START_YEAR + 1)
+    duplicates = df.duplicated(
+        ["codice_comune", "anno"]
+    ).sum()
 
-    # =====================================================
-    # STRUCTURAL CHECKS
-    # =====================================================
+    print("\n" + "=" * 42)
+    print("DATASET CHECK")
+    print("=" * 42)
+    print(f"Rows: {len(df)}")
+    print(f"Expected: {expected}")
+    print(f"Municipalities: {df['codice_comune'].nunique()}")
+    print(f"Years: {df['anno'].min()} - {df['anno'].max()}")
+    print(f"Duplicate municipality-year rows: {duplicates}")
 
-    print()
-    print(
-        "======================================"
-    )
-    print(
-        "DATASET CHECK"
-    )
-    print(
-        "======================================"
-    )
-
-    expected_rows = (
-        92
-        * (
-            END_YEAR
-            - START_YEAR
-            + 1
-        )
-    )
-
-    print(
-        "Rows:",
-        len(df)
-    )
-
-    print(
-        "Expected:",
-        expected_rows
-    )
-
-    print(
-        "Municipalities:",
-        df[
-            "codice_comune"
-        ].nunique()
-    )
-
-    print(
-        "Years:",
-        df["anno"].min(),
-        "-",
-        df["anno"].max()
-    )
-
-    duplicates = (
-        df
-        .duplicated(
-            subset=[
-                "codice_comune",
-                "anno"
-            ]
-        )
-        .sum()
-    )
-
-    print(
-        "Duplicate municipality-year rows:",
-        duplicates
-    )
-
-    if len(df) != expected_rows:
-        raise ValueError(
-            "Unexpected number of rows."
-        )
+    if len(df) != expected:
+        raise ValueError("Unexpected number of rows.")
 
     if duplicates != 0:
-        raise ValueError(
-            "Duplicate observations found."
-        )
+        raise ValueError("Duplicate observations found.")
 
-
-    # =====================================================
-    # FEATURE CHECKS
-    # =====================================================
-
-    feature_columns = [
+    feature_cols = [
         "s2_ndvi_annual_mean",
         "s2_ndvi_annual_median",
         "s2_ndvi_summer_mean",
-        "s2_ndvi_summer_median"
+        "s2_ndvi_summer_median",
     ]
 
-    print()
-    print(
-        "======================================"
-    )
-    print(
-        "MISSING VALUES"
-    )
-    print(
-        "======================================"
-    )
+    print("\n" + "=" * 42)
+    print("MISSING VALUES")
+    print("=" * 42)
+    print(df[feature_cols].isna().sum().to_string())
 
-    print(
-        df[
-            feature_columns
-        ]
-        .isna()
-        .sum()
-    )
+    print("\n" + "=" * 42)
+    print("NDVI RANGE CHECK")
+    print("=" * 42)
 
-
-    # =====================================================
-    # NDVI RANGE
-    # =====================================================
-
-    print()
-    print(
-        "======================================"
-    )
-    print(
-        "NDVI RANGE CHECK"
-    )
-    print(
-        "======================================"
-    )
-
-    for col in feature_columns:
-
+    for col in feature_cols:
         minimum = df[col].min()
         maximum = df[col].max()
 
-        print(
-            f"{col}: "
-            f"{minimum:.4f} "
-            f"to "
-            f"{maximum:.4f}"
-        )
+        print(f"{col}: {minimum:.4f} to {maximum:.4f}")
 
-        if (
-            minimum < -1
-            or maximum > 1
-        ):
+        if minimum < -1 or maximum > 1:
             raise ValueError(
                 f"Invalid NDVI values in {col}."
             )
 
-
-    # =====================================================
-    # YEARLY SUMMARY
-    # =====================================================
-
     summary = (
-        df
-        .groupby("anno")[
-            feature_columns
-        ]
-        .agg(
-            [
-                "mean",
-                "median",
-                "min",
-                "max"
-            ]
-        )
+        df.groupby("anno")[feature_cols]
+        .agg(["mean", "median", "min", "max"])
         .round(4)
     )
 
-    print()
-    print(
-        "======================================"
-    )
-    print(
-        "YEARLY FEATURE SUMMARY"
-    )
-    print(
-        "======================================"
-    )
+    print("\n" + "=" * 42)
+    print("YEARLY FEATURE SUMMARY")
+    print("=" * 42)
+    print(summary)
 
-    print(
-        summary
-    )
-
-
-    # =====================================================
-    # SAVE FINAL FILES
-    # =====================================================
+    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+    SUMMARY_FILE.parent.mkdir(parents=True, exist_ok=True)
 
     df.to_csv(
         OUTPUT_FILE,
         index=False,
-        encoding="utf-8-sig"
+        encoding="utf-8-sig",
     )
 
-    summary.to_csv(
-        SUMMARY_FILE
-    )
+    summary.to_csv(SUMMARY_FILE)
 
-    print()
-    print(
-        "======================================"
-    )
-    print(
-        "SENTINEL-2 FEATURES COMPLETED"
-    )
-    print(
-        "======================================"
-    )
-
-    print()
-    print(
-        OUTPUT_FILE
-    )
-
-    print(
-        SUMMARY_FILE
-    )
+    print("\n" + "=" * 42)
+    print("SENTINEL-2 FEATURES COMPLETED")
+    print("=" * 42)
+    print(OUTPUT_FILE)
+    print(SUMMARY_FILE)
 
 
 if __name__ == "__main__":
