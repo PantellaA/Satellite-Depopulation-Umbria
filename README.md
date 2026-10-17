@@ -1,36 +1,62 @@
-# Satellite-Based Early Warning of Depopulation in Umbria
-
 # EO-Enhanced Demographic Vulnerability to Depopulation in Umbria
 
-## Project purpose
+## Project overview
 
-This repository is the working record for a project developed for the
-**Big Data for Official Statistics** course.
+This repository contains the code, processed data and outputs for a project developed for the **Big Data for Official Statistics** course.
 
-The project aims to build and validate an interpretable
-**municipality-level composite indicator of vulnerability to future
-population decline**, combining official demographic information with
-lagged Earth Observation (EO) data.
+The project investigates whether Earth Observation (EO) information can enrich traditional official demographic statistics when the objective is to identify municipalities that are relatively more vulnerable to future population decline.
+
+The study focuses on all **92 municipalities of Umbria** and combines:
+
+- official municipal population data from ISTAT;
+- Sentinel-2 optical imagery;
+- Sentinel-1 SAR imagery;
+- VIIRS nighttime lights;
+- municipality boundaries from ISTAT.
 
 The main research question is:
 
-> **Can lagged Earth Observation information improve a demographic
-> vulnerability indicator's ability to identify municipalities that
-> subsequently experience larger population decline?**
+> **Can lagged Earth Observation information improve a demographic vulnerability indicator's ability to identify municipalities that subsequently experience larger population decline?**
 
-The final product is therefore a **composite vulnerability indicator**,
-not a machine-learning model. Predictive models are used as preliminary
-screening and validation tools.
+The final product is an **interpretable composite vulnerability indicator**. Predictive models are used as screening and validation tools, not as the final output.
 
-Three specifications are considered:
+Three indicator specifications are considered:
 
-- a demographic-only vulnerability index;
-- a primary EO-enhanced index using lagged VIIRS nighttime lights;
-- an extended EO-enhanced index additionally including Sentinel-2 NDVI
-  and Sentinel-1 VH as exploratory territorial-context indicators.
+1. **Demographic Risk Index (DRI)** — demographic information only;
+2. **EO-enhanced index (Core)** — demographic vulnerability plus lagged VIIRS nighttime lights;
+3. **Extended EO-enhanced index** — demographic vulnerability plus VIIRS, Sentinel-2 NDVI and Sentinel-1 VH.
 
-Future two-year population change remains outside index construction and
-is used as an external validation criterion:
+Future population change is **not used to construct the indices**. It is kept outside the index and used as an external validation criterion.
+
+---
+
+# 1. Conceptual and hierarchical design
+
+The indicator is built following a hierarchical logic:
+
+\[
+\text{Conceptual model}
+\rightarrow
+\text{Variables}
+\rightarrow
+\text{Dimensions}
+\rightarrow
+\text{Basic indicators}
+\rightarrow
+\text{Composite indicator}
+\]
+
+This structure is important because the project does not treat the final index as an arbitrary mathematical combination of variables. Each observed quantity is included because it represents a specific component of the conceptual model.
+
+## 1.1 Conceptual model
+
+The phenomenon of interest is:
+
+> **municipal vulnerability to future population decline**
+
+The objective is not to measure population decline that has already happened, but to build a relative indicator at time \(t\) and verify whether municipalities with higher vulnerability subsequently experience larger population losses over the following two years.
+
+For municipality \(i\) and prediction origin \(t\), future demographic change is measured as:
 
 \[
 y_{i,t}^{(2)}
@@ -38,12 +64,113 @@ y_{i,t}^{(2)}
 \log(Pop_{i,t+2})-\log(Pop_{i,t})
 \]
 
-Satellite variables are treated as indirect territorial proxies and not
-as direct measures of population, abandonment or causal drivers of
-depopulation.
+A more negative value indicates a larger subsequent population decline.
+
+## 1.2 Variables and dimensions
+
+The conceptual model is organized into two main information blocks.
+
+| Variable / block | Dimension | Basic indicator | Interpretation |
+|---|---|---|---|
+| Demographic vulnerability | Structural fragility | \(\log(Pop_t)\) | Smaller municipalities are treated as structurally more fragile |
+| Demographic vulnerability | Demographic momentum | 1-year population growth | Recent decline increases vulnerability |
+| Demographic vulnerability | Demographic momentum | 2-year population growth | Persistent recent decline increases vulnerability |
+| EO territorial context | Nighttime-light intensity | VIIRS weighted annual radiance at \(t-1\) | Lower nighttime-light intensity is interpreted as higher territorial vulnerability |
+| EO territorial context — exploratory | Vegetation / surface context | Sentinel-2 summer NDVI at \(t-1\) | Used only in the extended exploratory specification |
+| EO territorial context — exploratory | Radar surface context | Sentinel-1 VH annual mean at \(t-1\) | Used only in the extended exploratory specification |
+
+The **Core index** deliberately uses only VIIRS in the EO block because its polarity is easier to justify substantively. Sentinel-2 NDVI and Sentinel-1 VH are retained only in the **Extended** specification because their relationship with demographic vulnerability is more context-dependent.
+
+## 1.3 From basic indicators to composite indices
+
+All components are standardized **within each year** across the 92 Umbrian municipalities.
+
+For a generic variable \(x\):
+
+\[
+z_{i,t}
+=
+\frac{x_{i,t}-\bar{x}_t}{s_t}
+\]
+
+Therefore the final index has a **relative interpretation**:
+
+- values around 0 indicate vulnerability close to the regional average in that year;
+- positive values indicate above-average vulnerability;
+- negative values indicate below-average vulnerability.
+
+The index is not a probability and is not bounded between \(-1\) and \(+1\).
+
+The hierarchy is:
+
+\[
+\text{Basic demographic indicators}
+\rightarrow
+SF,\ DM
+\rightarrow
+DRI
+\]
+
+and then:
+
+\[
+DRI + EO
+\rightarrow
+\text{EO-enhanced vulnerability index}
+\]
+
+The exact formulas are reported in Section 10.
+
+## 1.4 Normative choices
+
+Composite-indicator construction necessarily involves explicit methodological choices. In this project the main choices are:
+
+- using municipal population size as a structural-fragility component;
+- orienting negative demographic growth toward higher vulnerability;
+- orienting lower VIIRS radiance toward higher vulnerability;
+- assigning equal weight to the demographic and EO blocks in the primary specification;
+- standardizing components separately within each year;
+- treating NDVI and VH as exploratory rather than primary EO components.
+
+These choices are not presented as universal truths. They are made explicit and are later checked through validation and sensitivity analysis.
+
 ---
 
-# 1. Study area
+# 2. Big Data and Official Statistics perspective
+
+The project integrates **traditional official demographic statistics** with **Earth Observation data** to produce a richer municipality-level representation of demographic vulnerability.
+
+The traditional statistical component is based on official ISTAT municipal population data, while the additional information comes from satellite sources:
+
+- Sentinel-2 optical imagery;
+- Sentinel-1 SAR imagery;
+- VIIRS nighttime lights.
+
+The analytical framework is therefore:
+
+\[
+\text{Official demographic statistics}
++
+\text{Earth Observation data}
+\rightarrow
+\text{EO-enhanced territorial vulnerability indicator}
+\]
+
+Earth Observation is used to complement, not replace, official statistics.
+
+The satellite variables are treated as indirect territorial proxies:
+
+- VIIRS nighttime lights provide information about nighttime activity and settlement intensity;
+- Sentinel-2 NDVI provides information about vegetation and land-surface characteristics;
+- Sentinel-1 VH backscatter provides information about surface and structural characteristics.
+
+These variables are not interpreted as direct measures of population or depopulation.
+
+The project therefore evaluates whether non-traditional digital data can add useful information to an official-statistics baseline while preserving interpretability, temporal consistency and transparent methodological choices.
+
+---
+
+# 3. Study area
 
 The analysis covers all **92 municipalities of Umbria**:
 
@@ -52,7 +179,7 @@ The analysis covers all **92 municipalities of Umbria**:
 
 Municipalities are identified primarily through the official ISTAT municipality code.
 
-For satellite aggregation, the project uses the 2026 ISTAT municipality boundaries as a fixed spatial reference for all years. The purpose is to keep the spatial support constant through time.
+For EO aggregation, the project uses the **2026 ISTAT municipality boundaries** as a fixed spatial reference for all years. This keeps spatial support constant through time.
 
 Processed boundary file:
 
@@ -60,33 +187,31 @@ Processed boundary file:
 DATASET/processed/umbria_municipalities_2026.geojson
 ```
 
-Boundary validation:
+Boundary checks:
 
 - municipalities: 92;
-- Perugia codes (`054xxx`): 59;
-- Terni codes (`055xxx`): 33;
+- Perugia municipality codes (`054xxx`): 59;
+- Terni municipality codes (`055xxx`): 33;
 - invalid geometries: 0;
 - missing geometries: 0.
 
-Known cosmetic issue: some municipality names can appear with encoding problems such as `CittÃ di Castello`. Municipality codes and geometries are unaffected, so this does not affect joins or modeling. The encoding issue can be cleaned later.
-
 ---
 
-# 2. Demographic data
+# 4. Demographic data
 
-## 2.1 Population panel
+## 4.1 Population panel
 
-Official ISTAT population data were assembled for:
+Official ISTAT municipal population data were assembled for:
 
-$$
+\[
 2014-2026
-$$
+\]
 
-The resulting balanced panel contains:
+The balanced panel contains:
 
-$$
+\[
 92 \times 13 = 1196
-$$
+\]
 
 municipality-year observations.
 
@@ -95,13 +220,13 @@ Sources:
 - historical municipal files for 2014-2019;
 - POSAS annual files for 2019-2026.
 
-Output:
+Processed output:
 
 ```text
 DATASET/processed/umbria_population_2014_2026.csv
 ```
 
-Validation results:
+Validation:
 
 - rows: 1196;
 - municipalities: 92;
@@ -112,9 +237,9 @@ Validation results:
 
 The 2026 population value is explicitly treated as an **estimate**.
 
-## 2.2 2019 consistency check
+## 4.2 2019 consistency check
 
-Because 2019 is available both in the historical files and POSAS, the two sources were compared municipality by municipality.
+The year 2019 is available in both the historical and POSAS sources, so the two values were compared municipality by municipality.
 
 Results:
 
@@ -123,60 +248,47 @@ Results:
 - mean difference: 0;
 - maximum absolute difference: 0.
 
-Conclusion: no break was detected in total municipal population in 2019.
-
 Output:
 
 ```text
 outputs/tables/check_2019_historical_vs_posas.csv
 ```
 
+No discontinuity in total municipal population was detected between the two sources.
+
 ---
 
-# 3. Prediction target
+# 5. Prediction target and demographic predictors
 
-The main target is cumulative two-year log population growth.
+The external validation target is cumulative two-year log population growth:
 
-For municipality $i$ and prediction origin $t$:
-
-$$
+\[
 y_{i,t}^{(2)}
 =
-\log(Pop_{i,t+2})
--
+\log(Pop_{i,t+2})-\log(Pop_{i,t})
+\]
+
+The corresponding two-year percentage change, annualized log growth, target year and future population value are also stored.
+
+The compact demographic predictor set is:
+
+\[
 \log(Pop_{i,t})
-$$
+\]
 
-The dataset also stores:
-
-- the corresponding two-year percentage change;
-- an annualized log-growth version;
-- the target year $t+2$;
-- the future population value $Pop_{i,t+2}$.
-
-Demographic predictors currently available include:
-
-$$
-\log(Pop_{i,t})
-$$
-
-$$
+\[
 g_{i,t}^{(1)}
 =
-\log(Pop_{i,t})
--
-\log(Pop_{i,t-1})
-$$
+\log(Pop_{i,t})-\log(Pop_{i,t-1})
+\]
 
-$$
+\[
 g_{i,t}^{(2)}
 =
-\log(Pop_{i,t})
--
-\log(Pop_{i,t-2})
-$$
+\log(Pop_{i,t})-\log(Pop_{i,t-2})
+\]
 
-The baseline is intentionally kept small and interpretable so that the incremental value of satellite information remains measurable.
+The demographic baseline is intentionally small and interpretable so that the incremental contribution of EO information remains measurable.
 
 Modeling-base output:
 
@@ -184,72 +296,44 @@ Modeling-base output:
 DATASET/processed/modeling_base_2017_2024.csv
 ```
 
-Size:
+The complete 2017-2024 modeling base contains:
 
-- 736 rows;
+- 736 municipality-year rows;
 - 92 municipalities;
-- prediction origins 2017-2024;
 - 0 duplicate municipality-year rows;
 - 0 missing modeling variables.
 
-Full-sample target summary:
-
-- mean two-year percentage change: about -1.31%;
-- median: about -1.18%;
-- minimum: about -14.04%;
-- maximum: about +14.22%.
-
-Extreme values are concentrated mainly in very small municipalities. They have **not** been deleted or winsorized. Robustness checks can be considered later.
-
-Sample flag:
-
-- `core`: prediction origins 2017-2023;
-- `provisional_2026_target`: prediction origin 2024, whose target uses the estimated 2026 population.
-
-Before EO lagging:
-
-- core observations: 644;
-- provisional observations: 92.
+The 2024 prediction origin is treated separately because its future target uses the estimated 2026 population.
 
 ---
 
-# 4. Satellite data and common time window
+# 6. Earth Observation data and feature engineering
 
 The project uses three EO sources:
 
-1. Sentinel-2 optical imagery;
-2. Sentinel-1 SAR imagery;
-3. VIIRS nighttime lights.
+1. **Sentinel-2** optical imagery;
+2. **Sentinel-1** SAR imagery;
+3. **VIIRS** nighttime lights.
 
-A dedicated feasibility/QC phase was completed before feature construction.
+A feasibility and quality-control phase was completed before final feature construction.
 
-The final common multi-sensor window is:
+The common multi-sensor window is:
 
-$$
+\[
 \boxed{2017-2024}
-$$
+\]
 
-This gives a maximum of:
+corresponding to a maximum of:
 
-$$
+\[
 92 \times 8 = 736
-$$
+\]
 
 municipality-year EO observations.
 
-The year 2016 is excluded from the main multi-sensor analysis because Sentinel-2 temporal density is weak in several small and mountainous municipalities, even though spatial coverage is complete.
+The year 2016 is excluded because Sentinel-2 temporal density is weak in several small and mountainous municipalities, despite complete spatial coverage.
 
-Examples from the 2016 Sentinel-2 audit:
-
-- Norcia: mean valid observations per pixel about 2.57;
-- Cascia: about 2.69;
-- Poggiodomo: about 2.71.
-
-From 2017 onward, Sentinel-2 temporal density becomes much stronger.
-
----
-
-# 5. Sentinel-2 feature engineering
+## 6.1 Sentinel-2
 
 Collection:
 
@@ -257,20 +341,17 @@ Collection:
 COPERNICUS/S2_SR_HARMONIZED
 ```
 
-Main preprocessing choices:
+Main preprocessing:
 
 - scene-level cloud filtering;
 - SCL-based masking;
-- terrestrial SCL classes retained:
-  - 4 = vegetation;
-  - 5 = non-vegetated land;
+- terrestrial SCL classes 4 and 5 retained;
 - clouds, shadows, snow, water and defective pixels excluded;
-- NDVI computed from B8 and B4;
-- annual temporal median composite;
-- summer temporal median composite;
+- NDVI computed from bands B8 and B4;
+- annual median and summer median composites;
 - summer defined as June-August.
 
-Final municipality-level Sentinel-2 features:
+Final municipality-level features include:
 
 ```text
 s2_ndvi_annual_mean
@@ -279,50 +360,22 @@ s2_ndvi_summer_mean
 s2_ndvi_summer_median
 ```
 
-## 5.1 Scale-sensitivity check
+A 2023 scale-sensitivity analysis compared 50 m, 100 m and 250 m aggregation scales.
 
-Test year: 2023.
+For 50 m versus 100 m:
 
-Scales compared:
+- correlation: approximately 0.9999;
+- mean absolute NDVI difference: approximately 0.001.
 
-- 50 m;
-- 100 m;
-- 250 m.
+Final choice:
 
-Main results:
+\[
+\boxed{100\text{ m}}
+\]
 
-- 50 m vs 100 m correlation: about 0.9999;
-- mean absolute difference: about 0.001 for municipality-level NDVI.
+This preserves municipality-level NDVI very closely while reducing computational cost.
 
-Decision:
-
-$$
-\boxed{\text{Final Sentinel-2 aggregation scale} = 100\text{ m}}
-$$
-
-Reason: 100 m preserves municipality-level NDVI extremely closely relative to 50 m while reducing computational cost substantially.
-
-Outputs:
-
-```text
-DATASET/processed/sentinel2_features_2017_2024.csv
-outputs/tables/sentinel2_features_summary.csv
-outputs/tables/sentinel2_scale_sensitivity_2023.csv
-outputs/tables/sentinel2_scale_sensitivity_summary_2023.csv
-```
-
-Final Sentinel-2 dataset:
-
-- rows: 736;
-- municipalities: 92;
-- years: 2017-2024;
-- missing final features: 0.
-
-Important modeling note: the four NDVI features are highly correlated. They are retained at the extraction stage, but they should not automatically all enter the same final model.
-
----
-
-# 6. Sentinel-1 feature engineering
+## 6.2 Sentinel-1
 
 Collection:
 
@@ -330,155 +383,84 @@ Collection:
 COPERNICUS/S1_GRD
 ```
 
-Filters:
+Main filters:
 
 - acquisition mode: IW;
-- polarization: VV;
-- polarization: VH.
+- VV polarization;
+- VH polarization.
 
-The GRD backscatter values are handled in dB.
+The GRD backscatter values are handled in dB. A low-backscatter edge mask removes VV values below \(-30\) dB.
 
-For each image, the project uses:
+Final features include annual municipality-level summaries of:
 
 - VV;
 - VH;
 - VV - VH.
 
-A simple low-backscatter edge mask removes VV values below -30 dB.
+A 2023 scale-sensitivity analysis again compared 50 m, 100 m and 250 m.
 
-Annual temporal median composites are produced and then aggregated within each municipality.
+For 50 m versus 100 m:
 
-Final municipality-level features:
+- VV correlation: 0.999015;
+- VH correlation: 0.999306;
+- VV-VH correlation: 0.999076.
 
-```text
-s1_vv_annual_mean
-s1_vv_annual_median
-s1_vh_annual_mean
-s1_vh_annual_median
-s1_vv_minus_vh_annual_mean
-s1_vv_minus_vh_annual_median
-```
+Final choice:
 
-## 6.1 Scale-sensitivity check
+\[
+\boxed{100\text{ m}}
+\]
 
-Test year: 2023.
+## 6.3 VIIRS nighttime lights
 
-Scales compared:
-
-- 50 m;
-- 100 m;
-- 250 m.
-
-50 m vs 100 m results:
-
-- VV correlation = 0.999015;
-- VH correlation = 0.999306;
-- VV - VH correlation = 0.999076.
-
-Mean absolute differences:
-
-- VV = 0.194539 dB;
-- VH = 0.189381 dB;
-- VV - VH = 0.011949 dB.
-
-Decision:
-
-$$
-\boxed{\text{Final Sentinel-1 aggregation scale} = 100\text{ m}}
-$$
-
-The 100 m scale preserves municipality-level structure very well and is computationally preferable to 50 m.
-
-Final output:
-
-```text
-DATASET/processed/sentinel1_features_2017_2024.csv
-```
-
-Validation:
-
-- rows: 736;
-- municipalities: 92;
-- years: 2017-2024;
-- duplicate municipality-year rows: 0;
-- missing radar features: 0.
-
-Observed feature ranges:
-
-- VV annual mean: -13.6977 to -8.4506 dB;
-- VV annual median: -11.4369 to -8.6548 dB;
-- VH annual mean: -20.8001 to -14.4559 dB;
-- VH annual median: -18.8154 to -14.4048 dB;
-- VV - VH annual mean: 5.5785 to 8.0964 dB;
-- VV - VH annual median: 5.4837 to 8.0920 dB.
-
-Image counts by year:
-
-```text
-2017  416
-2018  555
-2019  418
-2020  408
-2021  406
-2022  206
-2023  209
-2024  211
-```
-
-The drop after 2021 is noted, but earlier QC showed that municipality-level coverage remains sufficient for annual feature construction.
-
-Important modeling note: the six radar variables are also substantially correlated. Feature redundancy will be handled during EDA/model specification.
-
----
-
-# 7. VIIRS nighttime-light feature engineering
-
-Final collection:
+Collection:
 
 ```text
 NOAA/VIIRS/DNB/MONTHLY_V1/VCMSLCFG
 ```
 
-This product was selected after comparing it with the initially tested non-stray-light-corrected monthly product.
+VIIRS monthly radiance is aggregated at approximately 500 m.
 
-VIIRS native resolution is approximately 464 m, so the final municipal aggregation scale is set to:
+Monthly radiance is weighted using the `cf_cvg` band:
 
-$$
-\boxed{500\text{ m}}
-$$
-
-No 50/100/250 m spatial sensitivity test is used because such scales would be below or close to the native information content of the VIIRS product.
-
-## 7.1 Annual weighted radiance
-
-Monthly radiance is weighted using the `cf_cvg` band, which records the amount of cloud-free coverage contributing to the monthly composite.
-
-At pixel level:
-
-$$
+\[
 R_{annual}
 =
-\frac{\sum_m R_m \cdot cf_m}{\sum_m cf_m}
-$$
+\frac{\sum_m R_m \cdot cf_m}
+{\sum_m cf_m}
+\]
 
-Final municipality-level radiance features:
+Final radiance variables:
 
 ```text
 viirs_rad_annual_weighted_mean
 viirs_rad_annual_weighted_median
 ```
 
-Coverage summaries are retained mainly as QC variables:
+The weighted annual signal was compared with a simple unweighted monthly average.
+
+For the spatial mean:
+
+- correlation: 0.999955;
+- mean absolute difference: 0.010688.
+
+The `cf_cvg`-weighted specification is retained because it gives a more defensible treatment of unequal monthly observation coverage while leaving the municipal signal almost unchanged.
+
+---
+
+# 7. Integrated dataset and temporal design
+
+Demographic, Sentinel-1, Sentinel-2 and VIIRS data are merged by:
 
 ```text
-viirs_cf_cvg_annual_mean
-viirs_cf_cvg_annual_median
+codice_comune
+anno
 ```
 
-Final output:
+Main integrated output:
 
 ```text
-DATASET/processed/viirs_features_2017_2024.csv
+DATASET/processed/final_modeling_dataset_2017_2024.csv
 ```
 
 Validation:
@@ -486,215 +468,642 @@ Validation:
 - rows: 736;
 - municipalities: 92;
 - years: 2017-2024;
-- 12 monthly images available in every year;
-- missing final VIIRS features: 0.
-
-Observed ranges:
-
-- weighted spatial mean radiance: 0.4945 to 12.8286;
-- weighted spatial median radiance: 0.3212 to 8.9469.
-
-## 7.2 Weighting-sensitivity check
-
-The `cf_cvg`-weighted annual signal was compared with a simple unweighted monthly average.
-
-Overall results:
-
-Spatial mean:
-
-- correlation = 0.999955;
-- mean absolute difference = 0.010688;
-- maximum absolute difference = 0.174315;
-- mean bias = 0.001376.
-
-Spatial median:
-
-- correlation = 0.998738;
-- mean absolute difference = 0.015812;
-- maximum absolute difference = 0.508317;
-- mean bias = -0.004061.
-
-Decision:
-
-$$
-\boxed{\text{Retain } cf\_cvg\text{-weighted annual VIIRS radiance}}
-$$
-
-Reason: weighting gives a more defensible treatment of unequal observation coverage while leaving the municipality-level signal almost unchanged.
-
-Outputs:
-
-```text
-outputs/tables/viirs_weighting_sensitivity_2017_2024.csv
-outputs/tables/viirs_weighting_sensitivity_summary.csv
-```
-
----
-
-# 8. Integrated modeling dataset
-
-The demographic, Sentinel-2, Sentinel-1 and VIIRS datasets were merged using:
-
-```text
-codice_comune
-anno
-```
-
-Output:
-
-```text
-DATASET/processed/final_modeling_dataset_2017_2024.csv
-```
-
-Final validation:
-
-- rows: 736;
-- columns: 35;
-- municipalities: 92;
-- years: 2017-2024;
 - duplicate municipality-year rows: 0;
 - missing final satellite features: 0.
 
-Satellite and demographic key coverage matched exactly for all three EO sources.
+## 7.1 Lagged EO specification
 
-Sample composition:
+The main analysis uses **one-year-lagged EO information**:
 
-- `core`: 644;
-- `provisional_2026_target`: 92.
-
----
-
-# 9. Prediction timing and EO lag
-
-A key methodological decision was made before EDA and modeling.
-
-The main analysis will use **one-year-lagged EO features**.
-
-Instead of using satellite information collected during the same year as the demographic prediction origin, the main specification is:
-
-$$
+\[
 EO_{i,t-1}
 \rightarrow
 \Delta Pop_{i,t:t+2}
-$$
+\]
 
 Example:
 
 ```text
-Satellite predictors: 2019
-Population prediction origin: 2020
-Target population year: 2022
+EO year:                 2019
+Population origin year: 2020
+Future target year:     2022
 ```
 
-Reason: annual satellite observations from year $t$ are collected during the same calendar year in which the demographic target interval begins. Using $EO_{t-1}$ provides a cleaner ex-ante interpretation of the early-prediction exercise.
+This design avoids using satellite information collected during the same calendar year in which the target interval begins.
 
-Contemporaneous $EO_t$ features are **not discarded** and may later be used as a robustness/secondary analysis.
-
-Lagged dataset:
+Lagged output:
 
 ```text
 DATASET/processed/modeling_dataset_lagged_eo.csv
 ```
 
-Lag check:
+The usable lagged dataset contains:
 
-- 2017: 92 missing lagged EO values, as expected because 2016 is not part of the final EO dataset;
-- 2018-2024: 0 missing lagged EO values.
+- 644 rows;
+- 92 municipalities;
+- years 2018-2024.
 
-Final lagged dataset:
+The main validation sample excludes the provisional 2024 target:
 
-- rows: 644;
-- municipalities: 92;
-- years: 2018-2024.
-
-Main core modeling sample:
-
-$$
+\[
 92 \times 6 = 552
-$$
+\]
 
-observations with prediction origins:
+municipality-year observations for prediction origins 2018-2023.
 
-$$
-2018-2023
-$$
+## 7.2 Temporal validation
 
-Provisional extension:
+A random train/test split is not used.
 
-- 92 observations;
-- prediction origin 2024;
-- target uses estimated 2026 population.
+The data contain repeated observations of the same municipalities, temporal dependence and overlapping two-year targets. Predictive evaluation therefore uses temporally ordered validation.
+
+The purpose is to approximate the real analytical question:
+
+> using information available before the future population change is observed, does EO add useful information beyond demographic history?
 
 ---
 
-# 10. Modeling principles already fixed
+# 8. Data quality and methodological soundness
 
-These decisions should be treated as part of the current project design unless later evidence gives a strong reason to change them.
+Data quality is treated as a central part of the analytical pipeline rather than as a final diagnostic step.
 
-## 10.1 No random train/test split
+Following the course framework, the project considers several dimensions of statistical quality, including validity, reliability, reproducibility, comparability, parsimony and interpretability.
 
-Municipality-year observations are not independent because of:
+The available data do not allow the absolute measurement accuracy of every EO-derived variable to be established against a unique “true” value. Therefore, data quality is assessed through internal consistency checks, completeness, coverage, sensitivity analyses and reproducibility of the processing pipeline.
 
-- repeated observations of the same municipalities;
-- temporal dependence;
-- overlapping two-year targets;
-- spatial dependence between nearby municipalities.
+## Demographic data quality
 
-Therefore, a random train/test split would risk overly optimistic results.
+The municipal population panel was checked for completeness and consistency before any modeling or indicator construction.
 
-Evaluation will use temporally ordered validation, potentially including:
+The final panel contains all 92 Umbrian municipalities for every year from 2014 to 2026:
 
-- temporal holdout;
-- forward validation;
-- walk-forward validation;
-- embargo/gap periods when necessary because of overlapping two-year targets.
+\[
+92 \times 13 = 1196
+\]
 
-## 10.2 Satellite features are indirect proxies
+municipality-year observations.
 
-Satellite variables must not be interpreted as direct measures of population or abandonment.
+The following checks were satisfied:
 
-Examples:
+| Quality check | Result |
+|---|---:|
+| Municipalities per year | 92 |
+| Duplicate municipality-year observations | 0 |
+| Missing population values | 0 |
+| Years covered | 2014-2026 |
+| Total municipality-year observations | 1196 |
 
-- lower nighttime lights do not automatically imply population decline;
-- higher vegetation does not automatically imply abandonment;
-- radar backscatter changes do not automatically imply demographic change.
+An additional consistency check was possible for 2019 because total municipal population was available from both the historical ISTAT source and POSAS.
 
-Their value is judged by whether they improve out-of-sample prediction beyond demographic history.
+The comparison produced:
 
-## 10.3 Keep the feature space compact
+\[
+92/92
+\]
 
-The effective sample size is limited, especially once proper temporal validation is applied.
+exact municipality-level matches, with mean difference equal to 0 and maximum absolute difference equal to 0.
+
+This provides evidence of consistency between the two demographic sources at their point of overlap.
+
+The 2026 population value is an estimate and is therefore explicitly distinguished from the fully observed historical population values. Analyses whose future target depends on 2026 are treated as provisional.
+
+## Geospatial data quality
+
+Municipality boundaries were checked before being used for Earth Observation aggregation.
+
+The processed spatial dataset contains all 92 municipalities:
+
+- 59 in the Province of Perugia;
+- 33 in the Province of Terni;
+- 0 missing geometries;
+- 0 invalid geometries.
+
+Official ISTAT municipality codes are used as the main geographic identifier for joins between demographic, spatial and EO data.
+
+A single 2026 boundary layer is used for all years in order to maintain constant spatial support through time.
+
+## Earth Observation coverage
+
+Satellite data were not assumed to be automatically suitable for municipal analysis.
+
+A dedicated feasibility and quality-control phase was carried out before final feature extraction.
+
+For Sentinel-2, 2016 was excluded from the common multi-sensor period because some small and mountainous municipalities had low temporal observation density, despite complete spatial coverage.
+
+The final common EO period was therefore defined as:
+
+\[
+2017-2024
+\]
+
+For the final feature datasets:
+
+| EO source | Rows | Municipalities | Years | Missing final features |
+|---|---:|---:|---:|---:|
+| Sentinel-2 | 736 | 92 | 2017-2024 | 0 |
+| Sentinel-1 | 736 | 92 | 2017-2024 | 0 |
+| VIIRS | 736 | 92 | 2017-2024 | 0 |
+
+This ensures that the three EO sources have matching municipality-year coverage before integration.
+
+## Sensitivity to spatial aggregation
+
+The spatial aggregation scale of the satellite variables was explicitly checked rather than chosen arbitrarily.
+
+For Sentinel-2, municipality-level NDVI at 50 m and 100 m was almost identical:
+
+\[
+\rho \approx 0.9999
+\]
+
+with mean absolute difference of approximately 0.001.
+
+For Sentinel-1, correlations between 50 m and 100 m aggregation were also extremely high:
+
+\[
+\rho_{VV}=0.999015
+\]
+
+\[
+\rho_{VH}=0.999306
+\]
+
+\[
+\rho_{VV-VH}=0.999076
+\]
+
+The final 100 m aggregation scale therefore represents a parsimonious choice: it strongly preserves municipality-level information while reducing computational cost.
+
+For VIIRS, the aggregation scale is set to 500 m because its native information content is already substantially coarser than Sentinel-1 and Sentinel-2.
+
+## VIIRS observation-quality weighting
+
+Monthly VIIRS radiance is weighted using the `cf_cvg` band, which represents cloud-free observation coverage.
+
+The annual radiance is computed as:
+
+\[
+R_{annual}
+=
+\frac{\sum_m R_m \cdot cf_m}
+{\sum_m cf_m}
+\]
+
+The weighted annual signal was compared with an unweighted monthly average.
+
+For municipality-level spatial mean radiance:
+
+\[
+\rho = 0.999955
+\]
+
+and the mean absolute difference was approximately 0.0107.
+
+The weighted version is retained because it explicitly accounts for unequal observation coverage while leaving the municipality-level signal almost unchanged.
+
+## Temporal consistency and data leakage
+
+Temporal quality is also important because the project evaluates vulnerability to future population decline.
+
+The primary specification therefore uses lagged Earth Observation information:
+
+\[
+EO_{t-1}
+\rightarrow
+Population\ change_{t:t+2}
+\]
+
+This guarantees that the EO information used to construct the vulnerability indicator is available before the demographic outcome being used for validation.
+
+The resulting lagged dataset contains 644 municipality-year observations for 2018-2024.
+
+The main validation sample contains:
+
+\[
+92 \times 6 = 552
+\]
+
+observations for 2018-2023.
+
+The 2024 origin is kept separate because its two-year target ends in the estimated 2026 population.
+
+## Reliability and reproducibility
+
+The analytical pipeline is implemented through separate Python scripts for demographic processing, geospatial checks, satellite quality control, feature construction, modeling and composite-index construction.
+
+Processed datasets and analytical outputs are stored separately from raw data.
+
+Fixed processing rules are used for:
+
+- municipality identification;
+- EO filtering;
+- temporal aggregation;
+- spatial aggregation;
+- lag construction;
+- annual standardization;
+- index construction.
+
+This makes the analytical procedure repeatable and allows the same checks to be rerun after changes to the code or data.
+
+Sensitivity analyses are also used to evaluate whether important conclusions depend strongly on arbitrary analytical choices.
+
+## Comparability and parsimony
+
+Comparability is supported by applying the same definitions to all municipalities within each year and by maintaining a common spatial and temporal structure.
+
+The final composite indices use annual standardization:
+
+\[
+z_{i,t}
+=
+\frac{x_{i,t}-\bar{x}_t}{s_t}
+\]
+
+so municipalities are compared relative to the same regional distribution within each year.
+
+Parsimony is explicitly considered throughout the project.
+
+Highly redundant EO variables are not all included in the final specification. Predictive screening led to a compact set of representative EO variables, and the primary composite indicator uses only VIIRS in the EO block.
+
+The Extended specification including NDVI and VH is retained only as an exploratory comparison.
+
+## Interpretation of data quality
+
+The quality-control procedure does not imply that the data are free from measurement error or uncertainty.
+
+Instead, the project aims to ensure that:
+
+1. the data are sufficiently complete for the intended municipal analysis;
+2. the different sources can be integrated consistently;
+3. major processing choices do not produce unstable results;
+4. the temporal design avoids information leakage;
+5. the final indicator remains transparent, interpretable and reproducible.
+
+These controls are particularly important because Earth Observation variables are indirect territorial proxies and not direct demographic measurements.
+
+---
+
+# 9. Predictive screening
+
+Predictive modeling is used as a preliminary test of incremental EO information.
+
+EDA showed strong redundancy among several EO variables. A compact EO feature set was therefore retained:
+
+- Sentinel-2 summer NDVI mean;
+- Sentinel-1 VH annual mean;
+- VIIRS weighted annual mean.
+
+Three supervised models were evaluated:
+
+- OLS;
+- Ridge regression;
+- Random Forest.
+
+Overall improvements from adding the compact EO feature set to the demographic baseline were:
+
+| Model | MAE improvement | RMSE improvement |
+|---|---:|---:|
+| OLS | 1.95% | 0.60% |
+| Ridge | 2.02% | 0.65% |
+| Random Forest | 2.80% | 1.47% |
+
+The improvement is **modest**, and it is not uniform across all validation years.
+
+The purpose of these models is not to select a final black-box predictor. They are used to check whether EO variables contain incremental out-of-sample information before constructing the composite index.
+
+---
+
+# 10. EO temporal-change analysis
+
+Annual EO changes were also tested to determine whether they behave as dynamic early-warning signals.
+
+Analysis sample:
+
+- 460 observations;
+- 92 municipalities;
+- prediction origins 2019-2023.
+
+The main comparison considered pooled level associations, within-municipality associations and two-way fixed-effect specifications.
+
+| Sensor | Pooled level | Within municipality | Two-way FE | Two-way FE change |
+|---|---:|---:|---:|---:|
+| Sentinel-2 NDVI | -0.2666 | -0.1137 | -0.0174 | -0.0617 |
+| Sentinel-1 VH | -0.2738 | -0.0669 | -0.0302 | -0.0863 |
+| VIIRS | +0.2208 | +0.0098 | -0.0704 | -0.0365 |
+
+Annual changes showed weaker and less stable relationships than EO levels.
 
 Therefore:
 
-- avoid generating many arbitrary EO variables;
-- prefer interpretable features;
-- inspect redundancy before modeling;
-- use regularization or compact feature subsets where appropriate.
+> **Annual EO changes are not included in the primary composite index.**
 
-## 10.4 Do not remove extreme demographic observations automatically
-
-Very large percentage changes are often associated with very small municipalities.
-
-Current decision:
-
-- keep them in the main data;
-- inspect them explicitly;
-- use robustness analyses later if necessary.
+EO is interpreted mainly as **structural territorial context**, rather than as a stable year-to-year deterioration signal.
 
 ---
 
-# 11. Repository structure
+# 11. Composite-index construction
 
-Current working structure:
+All components are standardized within year. Higher final values always indicate higher **relative vulnerability** among the 92 municipalities in that year.
+
+## 11.1 Structural fragility
+
+\[
+SF_{i,t}
+=
+-z(\log Pop_{i,t})
+\]
+
+Smaller population size therefore corresponds to higher structural fragility.
+
+## 11.2 Demographic momentum
+
+\[
+DM_{i,t}
+=
+z\left[
+\frac{
+-z(g_{i,t}^{(1)})
+-z(g_{i,t}^{(2)})
+}{2}
+\right]
+\]
+
+More negative recent population growth corresponds to higher vulnerability.
+
+## 11.3 Demographic Risk Index
+
+\[
+DRI_{i,t}
+=
+z\left[
+\frac{
+SF_{i,t}+DM_{i,t}
+}{2}
+\right]
+\]
+
+This is the demographic-only benchmark.
+
+## 11.4 Primary EO component
+
+For the Core specification:
+
+\[
+EOI_{i,t}
+=
+-z(VIIRS_{i,t-1})
+\]
+
+Lower lagged nighttime-light intensity is therefore oriented toward higher vulnerability.
+
+## 11.5 EO-enhanced Core index
+
+\[
+Core_{i,t}
+=
+z\left[
+0.5\,DRI_{i,t}
++
+0.5\,EOI_{i,t}
+\right]
+\]
+
+The 50/50 weighting is deliberately simple and transparent.
+
+## 11.6 Extended EO specification
+
+The exploratory EO block also includes lagged Sentinel-2 NDVI and Sentinel-1 VH:
+
+\[
+EOI^{ext}_{i,t}
+=
+z\left[
+\frac{
+-z(VIIRS_{i,t-1})
++
+z(NDVI_{i,t-1})
++
+z(VH_{i,t-1})
+}{3}
+\right]
+\]
+
+and:
+
+\[
+Extended_{i,t}
+=
+z\left[
+0.5\,DRI_{i,t}
++
+0.5\,EOI^{ext}_{i,t}
+\right]
+\]
+
+The NDVI and VH polarities are empirically informed and are **not interpreted as universal or causal**. For this reason, the Core specification remains the primary index even though the Extended version performs slightly better empirically.
+
+Processed output:
 
 ```text
-BDOS/
+DATASET/processed/depopulation_composite_indices_2018_2024.csv
+```
+
+---
+
+# 12. Index validation
+
+The main validation sample contains:
+
+- 552 municipality-year observations;
+- 92 municipalities;
+- prediction origins 2018-2023.
+
+The 2024 origin is evaluated separately because its target uses estimated 2026 population.
+
+The central validation question is:
+
+> **Do municipalities assigned higher vulnerability at time \(t\) subsequently experience more negative population growth?**
+
+Because higher vulnerability should correspond to more negative future growth, negative Pearson and Spearman correlations are expected.
+
+## 12.1 Overall validation
+
+| Index | Pearson | Spearman | AUC |
+|---|---:|---:|---:|
+| Demographic-only DRI | -0.2692 | -0.2774 | 0.5384 |
+| EO-enhanced Core | -0.2843 | -0.3071 | 0.5510 |
+| Extended EO-enhanced | **-0.3262** | **-0.3174** | **0.5747** |
+
+The Extended specification gives the strongest empirical association with future decline.
+
+However, the **Core remains the primary specification** because it is more parsimonious and relies on the more directly interpretable VIIRS polarity.
+
+For the Core index, mean future two-year population change is approximately:
+
+- lowest-risk quintile: **-0.65%**;
+- highest-risk quintile: **-2.02%**.
+
+Municipalities classified as more vulnerable therefore experience larger subsequent average population losses.
+
+![Index validation by vulnerability quintile](outputs/figures/index_validation_quintiles.png)
+
+## 12.2 Binary decline discrimination
+
+AUC is used as a secondary validation measure to assess whether the indices distinguish municipalities that subsequently decline from those that do not.
+
+The decline rate in the main validation sample is high, so AUC is more informative than raw classification accuracy.
+
+The AUC values remain modest:
+
+- DRI: 0.5384;
+- Core: 0.5510;
+- Extended: 0.5747.
+
+The indicator should therefore not be described as a highly accurate classifier. Its main value is relative vulnerability ordering.
+
+## 12.3 Cluster bootstrap
+
+Municipalities are resampled as clusters so that repeated observations from the same municipality remain grouped.
+
+For Core relative to DRI:
+
+- mean Spearman improvement: +0.0296;
+- 95% bootstrap interval: [-0.0092, 0.0662];
+- bootstrap probability of improvement: 0.937.
+
+The evidence is favorable but not definitive because the interval includes zero.
+
+---
+
+# 13. Sensitivity and robustness
+
+The primary specification uses:
+
+\[
+50\% \text{ demographic block}
++
+50\% \text{ EO block}
+\]
+
+with year-specific z-score normalization.
+
+Sensitivity checks considered:
+
+- 70% demographic / 30% EO;
+- 30% demographic / 70% EO;
+- min-max normalization with 50/50 weights.
+
+Relative to the primary specification:
+
+- yearly rank correlations are approximately 0.970-0.995;
+- top-20% overlap is approximately 0.865-0.947.
+
+The main territorial ordering is therefore stable under reasonable changes in weighting and normalization.
+
+The primary specification is not re-optimized based on these results.
+
+---
+
+# 14. Territorial interpretation
+
+The 2024 index is used for territorial interpretation, while remembering that its future 2026 target is provisional.
+
+The ten municipalities with the highest Core vulnerability scores in 2024 are:
+
+1. Poggiodomo
+2. Vallo di Nera
+3. Sant'Anatolia di Narco
+4. Scheggino
+5. Parrano
+6. Costacciaro
+7. Polino
+8. Montecchio
+9. Monteleone di Spoleto
+10. Porano
+
+Poggiodomo has the highest 2024 Core score:
+
+\[
+Core = 2.570
+\]
+
+![EO-enhanced vulnerability index in 2024](outputs/figures/map_eo_enhanced_index_2024_final.png)
+
+Adding VIIRS does not simply reproduce the demographic ranking.
+
+Largest upward shifts from DRI to Core in 2024 include:
+
+- Preci: +22 positions;
+- Cascia: +17;
+- Nocera Umbra: +17;
+- Lisciano Niccone: +17;
+- Allerona: +16.
+
+Largest downward shifts include:
+
+- Giove: -57 positions;
+- Citerna: -28;
+- Trevi: -26;
+- San Gemini: -20;
+- Fossato di Vico: -18.
+
+![Change in vulnerability ranking after adding EO](outputs/figures/map_eo_rank_shift_2024_final.png)
+
+These movements show that the EO component changes the relative classification of some municipalities rather than uniformly shifting all scores.
+
+Because indices are standardized separately within each year, changes through time must be interpreted as **changes in relative position within Umbria**, not as direct changes in an absolute vulnerability scale.
+
+---
+
+# 15. Main findings
+
+The project supports four main conclusions.
+
+1. **Recent demographic information already contains a meaningful vulnerability signal.**
+
+   The DRI is negatively associated with subsequent two-year population growth.
+
+2. **Lagged EO adds incremental information, but the improvement is modest.**
+
+   Core improves the overall Spearman association from -0.2774 to -0.3071.
+
+3. **The Extended specification performs best empirically, but Core is more defensible as the primary indicator.**
+
+   Core uses VIIRS only in the EO block, while the NDVI and VH polarities are more context-dependent.
+
+4. **EO appears more useful as structural territorial context than as a short-term change signal.**
+
+   EO levels show clearer relationships with future demographic outcomes than annual EO changes.
+
+The final interpretation is therefore deliberately cautious:
+
+> **A demographic vulnerability indicator identifies municipalities that subsequently experience larger population decline, while adding lagged Earth Observation information — especially nighttime lights — provides a modest but broadly consistent improvement in relative vulnerability ordering.**
+
+---
+
+# 16. Limitations
+
+The project has several important limitations.
+
+- The analysis covers one Italian region and should not be interpreted as a nationally validated index.
+- The number of municipalities is limited to 92.
+- The validation horizon is relatively short.
+- Most municipality-year observations are in population decline, limiting binary discrimination.
+- EO indicators are proxies and do not have direct demographic interpretations.
+- The 2024 future target uses estimated 2026 population and is therefore treated as provisional.
+- Equal weighting is a transparent normative choice rather than an estimated optimal weighting scheme.
+- The results are associative and predictive, not causal.
+
+These limitations are part of the interpretation of the indicator rather than problems to be hidden.
+
+---
+
+# 17. Repository structure
+
+```text
+Satellite-Depopulation-Umbria/
 │
 ├── DATASET/
-│   ├── PERUGIA/                      # raw ISTAT files, ignored by Git
-│   ├── TERNI/                        # raw ISTAT files, ignored by Git
-│   ├── boundaries/                   # raw ISTAT boundaries, ignored by Git
 │   └── processed/
 │       ├── umbria_population_2014_2026.csv
 │       ├── umbria_municipalities_2026.geojson
@@ -703,23 +1112,12 @@ BDOS/
 │       ├── sentinel1_features_2017_2024.csv
 │       ├── viirs_features_2017_2024.csv
 │       ├── final_modeling_dataset_2017_2024.csv
-│       └── modeling_dataset_lagged_eo.csv
-│
-├── notebooks/
+│       ├── modeling_dataset_lagged_eo.csv
+│       └── depopulation_composite_indices_2018_2024.csv
 │
 ├── outputs/
+│   ├── figures/
 │   └── tables/
-│       ├── check_2019_historical_vs_posas.csv
-│       ├── sentinel2_features_summary.csv
-│       ├── sentinel2_scale_sensitivity_2023.csv
-│       ├── sentinel2_scale_sensitivity_summary_2023.csv
-│       ├── sentinel1_features_summary.csv
-│       ├── sentinel1_scale_sensitivity_2023.csv
-│       ├── sentinel1_scale_sensitivity_summary_2023.csv
-│       ├── viirs_features_summary.csv
-│       ├── viirs_weighting_sensitivity_2017_2024.csv
-│       ├── viirs_weighting_sensitivity_summary.csv
-│       └── final_modeling_dataset_summary.csv
 │
 ├── src/
 │   ├── demography/
@@ -746,27 +1144,41 @@ BDOS/
 │   │   ├── build_viirs_features.py
 │   │   └── check_viirs_weighting_sensitivity.py
 │   │
-│   └── modeling/
-│       ├── check_target_distribution.py
-│       ├── build_final_modeling_dataset.py
-│       └── prepare_modeling_features.py
+│   ├── modeling/
+│   │   ├── check_target_distribution.py
+│   │   ├── build_final_modeling_dataset.py
+│   │   ├── prepare_modeling_features.py
+│   │   ├── explore_modeling_dataset.py
+│   │   ├── compare_baseline_satellite_models.py
+│   │   ├── compare_ridge_models.py
+│   │   └── compare_random_forest_models.py
+│   │
+│   └── index_construction/
+│       ├── 01_analyze_eo_temporal_changes.py
+│       ├── 02_build_composite_indices.py
+│       ├── 03_validate_composite_indices.py
+│       ├── 04_sensitivity_robustness.py
+│       ├── 05_territorial_interpretation.py
+│       └── 06_finalize_territorial_outputs.py
 │
 ├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
 
+Raw ISTAT source files and raw boundary files are intentionally excluded from version control.
+
 ---
 
-# 12. Reproducibility
+# 18. Reproducibility
 
-Create the virtual environment:
+Create a virtual environment:
 
 ```powershell
 python -m venv .venv
 ```
 
-Activate it:
+Activate it on Windows:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
@@ -778,7 +1190,7 @@ Install dependencies:
 python -m pip install -r requirements.txt
 ```
 
-Google Earth Engine authentication is required.
+Google Earth Engine authentication is required for satellite extraction.
 
 Example:
 
@@ -789,346 +1201,72 @@ ee.Authenticate()
 ee.Initialize(project="satellite-depopulation-umbria")
 ```
 
-Raw ISTAT files and raw boundary files are excluded from version control.
+Users reproducing the project with their own Google Earth Engine account should replace the project identifier with one they can access.
 
-Processed datasets used in the analysis are stored under:
+Processed analytical datasets are stored under:
 
 ```text
 DATASET/processed/
 ```
 
-QC, sensitivity and summary tables are stored under:
+Tables and figures are stored under:
 
 ```text
 outputs/tables/
+outputs/figures/
+```
+
+The analytical pipeline should be run in the logical order:
+
+```text
+demography
+→ geospatial checks
+→ satellite QC
+→ satellite feature extraction
+→ integrated modeling dataset
+→ temporal predictive screening
+→ index construction
+→ validation
+→ sensitivity analysis
+→ territorial interpretation
 ```
 
 ---
 
-# 13. EDA and predictive screening
-
-EDA confirmed strong redundancy among several EO variables.
-
-The compact EO feature set retained for preliminary predictive analysis was:
-
-- Sentinel-2 summer NDVI mean;
-- Sentinel-1 VH annual mean;
-- VIIRS weighted annual mean.
-
-OLS, Ridge and Random Forest were used as preliminary checks of whether
-lagged EO information contains incremental predictive information beyond
-demographic history.
-
-Overall MAE improvement of compact EO specifications:
-
-- OLS: about +1.95%;
-- Ridge: about +2.02%;
-- Random Forest: about +2.80%.
-
-These results provide preliminary evidence of incremental EO information,
-but predictive modeling is not the final project output.
-
----
-
-# 14. EO level-versus-change analysis
-
-Annual EO changes were tested as possible dynamic early-warning signals.
-
-Analysis sample:
-
-- 460 observations;
-- 92 municipalities;
-- prediction origins 2019-2023.
-
-Main results:
-
-| Sensor | Pooled level | Within municipality | Two-way FE | Two-way FE change |
-|---|---:|---:|---:|---:|
-| Sentinel-2 NDVI | -0.2666 | -0.1137 | -0.0174 | -0.0617 |
-| Sentinel-1 VH | -0.2738 | -0.0669 | -0.0302 | -0.0863 |
-| VIIRS | +0.2208 | +0.0098 | -0.0704 | -0.0365 |
-
-Annual changes also showed weak and unstable signs across years.
-
-Decision:
-
-> Annual EO changes are not included in the primary composite index.
-
-EO information is interpreted mainly as **structural territorial context**
-rather than as a stable annual deterioration signal.
-
----
-
-# 15. Composite-index construction
-
-All main components are standardized separately within each year.
-
-Higher values always indicate higher relative vulnerability among the
-92 Umbrian municipalities.
-
-## Demographic component
-
-Structural fragility:
-
-\[
-SF_{i,t}=-z(\log Pop_{i,t})
-\]
-
-Demographic momentum:
-
-\[
-DM_{i,t}
-=
-z\left[
-\frac{-z(g^{(1)}_{i,t})-z(g^{(2)}_{i,t})}{2}
-\right]
-\]
-
-Demographic Risk Index:
-
-\[
-DRI_{i,t}
-=
-z\left[
-\frac{SF_{i,t}+DM_{i,t}}{2}
-\right]
-\]
-
-## Primary EO-enhanced index
-
-VIIRS is used as the primary EO component:
-
-\[
-EOI_{i,t}=-z(VIIRS_{i,t-1})
-\]
-
-Final index:
-
-\[
-Index_{i,t}
-=
-z\left[
-0.5DRI_{i,t}+0.5EOI_{i,t}
-\right]
-\]
-
-The label `core` used in the code is only a working label.
-In the written project this specification is referred to as the
-**EO-enhanced demographic vulnerability index**.
-
-## Extended EO specification
-
-The exploratory extension also includes Sentinel-2 NDVI and Sentinel-1 VH.
-
-Their orientation is empirically informed and should not be interpreted
-as universal or causal.
-
----
-
-# 16. Index validation
-
-Main validation sample:
-
-- 552 municipality-year observations;
-- 92 municipalities;
-- prediction origins 2018-2023.
-
-2024 is evaluated separately because its target ends in the estimated
-2026 population.
-
-## Overall results
-
-| Index | Pearson | Spearman | AUC |
-|---|---:|---:|---:|
-| Demographic-only | -0.2692 | -0.2774 | 0.5384 |
-| EO-enhanced | -0.2843 | -0.3071 | 0.5510 |
-| Extended EO-enhanced | -0.3262 | -0.3174 | 0.5747 |
-
-The EO-enhanced specification therefore shows a modest improvement over
-the demographic-only index.
-
-For the main EO-enhanced index, mean future two-year population change is:
-
-- lowest-risk quintile: about -0.65%;
-- highest-risk quintile: about -2.02%.
-
-Thus municipalities classified as more vulnerable subsequently experience
-larger average population decline.
-
-## Cluster bootstrap
-
-Municipalities were resampled as clusters.
-
-For the EO-enhanced index relative to DRI:
-
-- mean Spearman improvement: +0.0296;
-- 95% bootstrap interval: [-0.0092, 0.0662];
-- probability of improvement: 0.937.
-
-The evidence is favorable but not definitive because the bootstrap
-interval still includes zero.
-
----
-
-# 17. Sensitivity and robustness
-
-The primary specification remains:
-
-\[
-50\% \text{ demographic block}
-+
-50\% \text{ EO block}
-\]
-
-with year-specific z-score normalization.
-
-Sensitivity checks considered:
-
-- 70% demographic / 30% EO;
-- 30% demographic / 70% EO;
-- min-max normalization with 50/50 weights.
-
-Relative to the baseline:
-
-- yearly rank correlations are approximately 0.970-0.995;
-- top-20% overlap is approximately 0.865-0.947.
-
-All alternative specifications preserve the expected negative association
-with future population growth.
-
-Therefore the substantive conclusions are robust to reasonable changes
-in normalization and weighting.
-
-The main specification is not re-optimized on these results.
-
----
-
-# 18. Current interpretation
-
-The current evidence supports the following cautious conclusion:
-
-> **A demographic vulnerability index identifies municipalities that
-> subsequently experience larger population decline, while adding lagged
-> Earth Observation information — especially nighttime lights — provides
-> a modest but broadly consistent improvement in this ordering.**
-
-The EO contribution appears mainly structural and territorial rather than
-a stable annual deterioration signal.
-
-The project does not claim that EO variables directly measure population
-decline or that the observed relationships are causal.
-
----
-
-# 19. Current checkpoint — 14 October 2026
-
-Completed:
-
-- [x] demographic panel and target;
-- [x] municipality boundaries;
-- [x] satellite QC;
-- [x] Sentinel-1, Sentinel-2 and VIIRS feature engineering;
-- [x] lagged EO panel;
-- [x] EDA;
-- [x] preliminary OLS / Ridge / Random Forest analysis;
+# 19. Project status
+
+Completed components:
+
+- [x] demographic population panel;
+- [x] demographic target construction;
+- [x] municipality-boundary validation;
+- [x] satellite feasibility and quality control;
+- [x] Sentinel-1 feature engineering;
+- [x] Sentinel-2 feature engineering;
+- [x] VIIRS feature engineering;
+- [x] integrated municipality-year dataset;
+- [x] lagged EO design;
+- [x] exploratory data analysis;
+- [x] OLS predictive screening;
+- [x] Ridge predictive screening;
+- [x] Random Forest predictive screening;
 - [x] EO level-versus-change analysis;
 - [x] composite-index construction;
-- [x] internal validation;
+- [x] index validation;
 - [x] municipality-cluster bootstrap;
-- [x] weighting and normalization robustness analysis.
+- [x] weighting and normalization sensitivity analysis;
+- [x] territorial interpretation and final maps.
 
 Primary specification:
 
 ```text
 Demographic vulnerability + lagged VIIRS
+```
 
-## Territorial interpretation completed
-
-The final territorial-analysis phase was completed using the 2024
-EO-enhanced vulnerability index.
-
-The analysis focused on:
-
-- the municipalities with the highest vulnerability scores;
-- changes in ranking after adding VIIRS to the demographic component;
-- changes in relative vulnerability ranking between 2018 and 2024;
-- presentation-ready territorial maps.
-
-### Highest-vulnerability municipalities in 2024
-
-The ten municipalities with the highest EO-enhanced vulnerability scores are:
-
-1. Poggiodomo
-2. Vallo di Nera
-3. Sant'Anatolia di Narco
-4. Scheggino
-5. Parrano
-6. Costacciaro
-7. Polino
-8. Montecchio
-9. Monteleone di Spoleto
-10. Porano
-
-The highest score is observed for Poggiodomo:
-
-\[
-Index = 2.570
-\]
-
-### Effect of adding VIIRS
-
-Adding lagged VIIRS information does not simply reproduce the demographic
-ranking.
-
-Largest upward ranking shifts:
-
-- Preci: +22 positions;
-- Cascia: +17;
-- Nocera Umbra: +17;
-- Lisciano Niccone: +17;
-- Allerona: +16.
-
-Largest downward ranking shifts:
-
-- Giove: -57 positions;
-- Citerna: -28;
-- Trevi: -26;
-- San Gemini: -20;
-- Fossato di Vico: -18.
-
-This shows that EO information meaningfully reclassifies some
-municipalities rather than uniformly increasing or decreasing
-vulnerability.
-
-### Relative evolution from 2018 to 2024
-
-Largest increases in relative vulnerability rank include:
-
-- Porano: rank 57 -> 10;
-- Paciano: 49 -> 23;
-- Alviano: 39 -> 16;
-- Montecastrilli: 63 -> 44;
-- San Gemini: 79 -> 61.
-
-Largest decreases include:
-
-- Preci: rank 7 -> 53;
-- Lisciano Niccone: 23 -> 52;
-- Campello sul Clitunno: 24 -> 48;
-- Cascia: 15 -> 38;
-- Montegabbione: 5 -> 28.
-
-These changes must be interpreted as **relative changes within Umbria**.
-Because the index is standardized separately within each year, a change
-in ranking does not necessarily imply an equivalent change in absolute
-vulnerability.
-
-### Final territorial outputs
-
-Tables:
+Extended specification:
 
 ```text
-outputs/tables/territorial_ranking_2024.csv
-outputs/tables/territorial_eo_rank_shifts_2024.csv
-outputs/tables/territorial_rank_evolution_2018_2024.csv
-outputs/tables/territorial_summary_final.csv
+Demographic vulnerability + lagged VIIRS + lagged NDVI + lagged VH
+```
+
+The primary focus remains the **interpretable EO-enhanced composite vulnerability indicator**, not predictive-model complexity.
