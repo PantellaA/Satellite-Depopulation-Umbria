@@ -263,11 +263,21 @@ def main():
         "index_core",
         "index_extended",
     ]:
-        df[f"rank_{name.replace('index_', '')}"] = (
+        suffix = name.replace("index_", "")
+
+        df[f"rank_{suffix}"] = (
             rank_high_risk(df, name)
         )
 
-        df[f"percentile_{name.replace('index_', '')}"] = (
+
+    for name in [
+        "dri",
+        "index_core",
+        "index_extended",
+    ]:
+        suffix = name.replace("index_", "")
+
+        df[f"percentile_{suffix}"] = (
             percentile_high_risk(df, name)
         )
 

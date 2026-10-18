@@ -1,8 +1,10 @@
 from pathlib import Path
+
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
 from sklearn.metrics import roc_auc_score
+
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -19,6 +21,7 @@ FIGURES.mkdir(parents=True, exist_ok=True)
 
 
 TARGET = "target_log_growth_2y"
+TARGET_PCT = "target_pct_change_2y"
 ID = "codice_comune"
 
 INDICES = {
@@ -26,6 +29,7 @@ INDICES = {
     "Core": "index_core",
     "Extended": "index_extended",
 }
+
 
 def evaluate(d, column):
     y = d[TARGET]
@@ -55,36 +59,34 @@ def bootstrap_validation(d, B=1000, seed=42):
         for code, g in d.groupby(ID)
     }
 
-    municipalities = np.array(list(groups.keys()))
+    municipalities = np.array(list(groups))
     results = []
 
     for _ in range(B):
-
         sampled = rng.choice(
             municipalities,
             size=len(municipalities),
-            replace=True
+            replace=True,
         )
 
         boot = pd.concat(
             [groups[m] for m in sampled],
-            ignore_index=True
+            ignore_index=True,
         )
 
+        decline = (boot[TARGET] < 0).astype(int)
         rho = {}
         auc = {}
-
-        decline = (boot[TARGET] < 0).astype(int)
 
         for name, column in INDICES.items():
             rho[name] = boot[column].corr(
                 boot[TARGET],
-                method="spearman"
+                method="spearman",
             )
 
             auc[name] = roc_auc_score(
                 decline,
-                boot[column]
+                boot[column],
             )
 
         results.append({
@@ -106,20 +108,23 @@ def bootstrap_validation(d, B=1000, seed=42):
 
 df = pd.read_csv(
     INPUT,
-    dtype={ID: str}
+    dtype={ID: str},
 )
 
 df[ID] = df[ID].str.zfill(6)
 
 # Main validation:
-# only observed targets, 2018-2023
+# observed targets only, 2018-2023
 main = df[
     (df["anno"] <= 2023)
     & (df["sample_type"] == "core")
 ].copy()
 
-# 2024 kept separate
-sens2024 = df[df["anno"] == 2024].copy()
+# 2024 kept separate because the target uses estimated 2026 population
+sens2024 = df[
+    df["anno"] == 2024
+].copy()
+
 
 print("=" * 50)
 print("COMPOSITE INDEX VALIDATION")
@@ -130,9 +135,11 @@ print(
     "Years:",
     main["anno"].min(),
     "-",
-    main["anno"].max()
+    main["anno"].max(),
 )
 
+
+# Overall validation
 
 overall = []
 
@@ -153,27 +160,26 @@ overall = pd.DataFrame(overall)[
 ]
 
 
+# Validation by year
 
 year_rows = []
 
 for year, d in main.groupby("anno"):
     for name, column in INDICES.items():
-
-        result = evaluate(d, column)
-
         year_rows.append({
             "year": year,
             "index": name,
-            **result
+            **evaluate(d, column),
         })
 
 by_year = pd.DataFrame(year_rows)
 
 
+# Quintile validation
+
 quintile_rows = []
 
 for name, column in INDICES.items():
-
     temp = main.copy()
 
     percentile = (
@@ -181,14 +187,28 @@ for name, column in INDICES.items():
         .rank(pct=True)
     )
 
-    temp["quintile"] = np.ceil(
-        percentile * 5
-    ).clip(1, 5).astype(int)
+    temp["quintile"] = (
+        np.ceil(percentile * 5)
+        .clip(1, 5)
+        .astype(int)
+    )
 
     q = (
         temp.groupby("quintile")[TARGET]
         .agg(["mean", "median", "count"])
         .reset_index()
+    )
+
+    q["mean_pct_change"] = (
+        temp.groupby("quintile")[TARGET_PCT]
+        .mean()
+        .values
+    )
+
+    q["median_pct_change"] = (
+        temp.groupby("quintile")[TARGET_PCT]
+        .median()
+        .values
     )
 
     q["decline_rate"] = (
@@ -206,26 +226,51 @@ for name, column in INDICES.items():
 
 quintiles = pd.concat(
     quintile_rows,
-    ignore_index=True
+    ignore_index=True,
 )
 
+
+# Municipality-cluster bootstrap
 
 print("\nRunning municipality-cluster bootstrap...")
 
 boot = bootstrap_validation(
     main,
-    B=1000
+    B=1000,
 )
+
+observed = (
+    overall
+    .set_index("index")
+)
+
+observed_improvements = {
+    "core_minus_dri_spearman":
+        observed.loc["DRI", "spearman"]
+        - observed.loc["Core", "spearman"],
+
+    "extended_minus_dri_spearman":
+        observed.loc["DRI", "spearman"]
+        - observed.loc["Extended", "spearman"],
+
+    "core_minus_dri_auc":
+        observed.loc["Core", "auc_decline"]
+        - observed.loc["DRI", "auc_decline"],
+
+    "extended_minus_dri_auc":
+        observed.loc["Extended", "auc_decline"]
+        - observed.loc["DRI", "auc_decline"],
+}
 
 bootstrap_summary = []
 
 for column in boot.columns:
-
     values = boot[column].dropna()
 
     bootstrap_summary.append({
         "comparison": column,
-        "estimate": values.mean(),
+        "estimate": observed_improvements[column],
+        "bootstrap_mean": values.mean(),
         "ci_2.5": values.quantile(0.025),
         "ci_97.5": values.quantile(0.975),
         "probability_improvement": (values > 0).mean(),
@@ -236,83 +281,104 @@ bootstrap_summary = pd.DataFrame(
 )
 
 
-# 2024 sensitivity
+# 2024 provisional sensitivity
 
 sensitivity = []
 
 for name, column in INDICES.items():
-
     result = evaluate(
         sens2024,
-        column
+        column,
     )
 
     result["index"] = name
     sensitivity.append(result)
 
-sensitivity = pd.DataFrame(sensitivity)
+sensitivity = pd.DataFrame(
+    sensitivity
+)
+
+
+# Save tables
 
 overall.to_csv(
     TABLES / "index_validation_overall.csv",
-    index=False
+    index=False,
 )
 
 by_year.to_csv(
     TABLES / "index_validation_by_year.csv",
-    index=False
+    index=False,
 )
 
 quintiles.to_csv(
     TABLES / "index_validation_quintiles.csv",
-    index=False
+    index=False,
 )
 
 bootstrap_summary.to_csv(
     TABLES / "index_validation_bootstrap.csv",
-    index=False
+    index=False,
 )
 
 sensitivity.to_csv(
     TABLES / "index_validation_2024_sensitivity.csv",
-    index=False
+    index=False,
 )
 
-fig, ax = plt.subplots(figsize=(8, 5))
+
+# Quintile figure
+
+fig, ax = plt.subplots(
+    figsize=(8, 5)
+)
 
 for name in INDICES:
-
     q = quintiles[
         quintiles["index"] == name
     ]
 
     ax.plot(
         q["quintile"],
-        q["mean"] * 100,
+        q["mean_pct_change"],
         marker="o",
-        label=name
+        label=name,
     )
 
-ax.axhline(0, linewidth=1)
+ax.axhline(
+    0,
+    linewidth=1,
+)
 
-ax.set_xlabel("Vulnerability quintile (1 = low, 5 = high)")
-ax.set_ylabel("Mean future population change (%)")
-ax.set_title("Future population change by vulnerability quintile")
+ax.set_xlabel(
+    "Vulnerability quintile (1 = low, 5 = high)"
+)
+
+ax.set_ylabel(
+    "Mean future two-year population change (%)"
+)
+
+ax.set_title(
+    "Future population change by vulnerability quintile"
+)
+
 ax.legend()
 
 fig.tight_layout()
 
 fig.savefig(
     FIGURES / "index_validation_quintiles.png",
-    dpi=300
+    dpi=300,
 )
 
 plt.close(fig)
 
 
+# Console output
+
 print("\n" + "=" * 50)
 print("OVERALL VALIDATION: 2018-2023")
 print("=" * 50)
-
 print(
     overall.round(4).to_string(index=False)
 )
@@ -320,7 +386,6 @@ print(
 print("\n" + "=" * 50)
 print("QUINTILES")
 print("=" * 50)
-
 print(
     quintiles.round(4).to_string(index=False)
 )
@@ -328,7 +393,6 @@ print(
 print("\n" + "=" * 50)
 print("CLUSTER BOOTSTRAP")
 print("=" * 50)
-
 print(
     bootstrap_summary.round(4).to_string(index=False)
 )
@@ -336,7 +400,6 @@ print(
 print("\n" + "=" * 50)
 print("2024 SENSITIVITY — PROVISIONAL")
 print("=" * 50)
-
 print(
     sensitivity.round(4).to_string(index=False)
 )

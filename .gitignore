@@ -23,3 +23,6 @@ DATASET/boundaries/
 .DS_Store
 Thumbs.db
 
+# Intermediate EO maps
+outputs/figures/map_eo_enhanced_index_2024.png
+outputs/figures/map_eo_rank_shift_2024.png
