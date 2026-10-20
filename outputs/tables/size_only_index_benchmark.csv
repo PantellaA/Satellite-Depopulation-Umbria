@@ -1,0 +1,5 @@
+indicator,pearson,spearman,auc_decline
+Population size only,-0.3018,-0.3087,0.5134
+DRI,-0.2692,-0.2774,0.5384
+Core,-0.2843,-0.3071,0.551
+Extended,-0.3262,-0.3174,0.5747
