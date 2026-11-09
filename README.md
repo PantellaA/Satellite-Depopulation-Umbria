@@ -1,4 +1,4 @@
-# EO-Enhanced Demographic Vulnerability to Depopulation in Umbria
+# Can Earth Observation Improve Depopulation Vulnerability Assessment? Evidence from Umbrian Municipalities
 
 ## Project overview
 
@@ -8,7 +8,7 @@ The project investigates whether Earth Observation (EO) information can enrich t
 
 The study focuses on all **92 municipalities of Umbria** and combines:
 
-- official municipal population data from ISTAT;
+- official municipal population data from ISTAT, including population by single year of age;
 - Sentinel-2 optical imagery;
 - Sentinel-1 SAR imagery;
 - VIIRS nighttime lights;
@@ -22,11 +22,13 @@ The final product is an **interpretable composite vulnerability indicator**. Pre
 
 Three indicator specifications are considered:
 
-1. **Demographic Risk Index (DRI)** — demographic information only;
-2. **EO-enhanced index (Core)** — demographic vulnerability plus lagged VIIRS nighttime lights;
+1. **Demographic Risk Index (DRI)** — demographic information only: population size, demographic momentum and age structure;
+2. **EO-enhanced index (Core)** — DRI plus lagged (log) VIIRS nighttime lights;
 3. **Extended EO-enhanced index** — demographic vulnerability plus VIIRS, Sentinel-2 NDVI and Sentinel-1 VH.
 
 Future population change is **not used to construct the indices**. It is kept outside the index and used as an external validation criterion.
+
+A previous two-dimension demographic index (size + momentum, here called **DRI base**) is retained as a benchmark, because comparing the two shows how strongly the answer to the research question depends on the quality of the demographic baseline.
 
 ---
 
@@ -73,7 +75,9 @@ The conceptual model is organized into two main information blocks.
 | Demographic vulnerability | Structural fragility | $\log(\text{Pop}_t)$ | Smaller municipalities are treated as structurally more fragile |
 | Demographic vulnerability | Demographic momentum | 1-year population growth | Recent decline increases vulnerability |
 | Demographic vulnerability | Demographic momentum | 2-year population growth | Persistent recent decline increases vulnerability |
-| EO territorial context | Nighttime-light intensity | VIIRS weighted annual radiance at $t-1$ | Lower nighttime-light intensity is interpreted as higher territorial vulnerability |
+| Demographic vulnerability | Age structure | $\log$ old-age index (65+ / 0-14) | Older populations have weaker natural renewal |
+| Demographic vulnerability | Age structure | Share of residents aged 20-39 | Fewer young adults means fewer future births and lower settlement capacity |
+| EO territorial context | Nighttime-light intensity | $\log$ VIIRS weighted annual radiance at $t-1$ | Lower nighttime-light intensity is interpreted as higher territorial vulnerability |
 | EO territorial context — exploratory | Vegetation / surface context | Sentinel-2 summer NDVI at $t-1$ | Used only in the extended exploratory specification |
 | EO territorial context — exploratory | Radar surface context | Sentinel-1 VH annual mean at $t-1$ | Used only in the extended exploratory specification |
 
@@ -102,7 +106,7 @@ The hierarchy is:
 $$
 \text{Basic demographic indicators}
 \rightarrow
-\text{SF},\ \text{DM}
+\text{SF},\ \text{DM},\ \text{AS}
 \rightarrow
 \text{DRI}
 $$
@@ -123,7 +127,10 @@ Composite-indicator construction necessarily involves explicit methodological ch
 
 - using municipal population size as a structural-fragility component;
 - orienting negative demographic growth toward higher vulnerability;
+- orienting a higher old-age index and a lower share of young adults toward higher vulnerability (fixed a priori from demographic theory, not from the validation data);
 - orienting lower VIIRS radiance toward higher vulnerability;
+- log-transforming VIIRS radiance and the old-age index before standardization, because both are strongly right-skewed;
+- assigning equal weight to the three demographic dimensions;
 - assigning equal weight to the demographic and EO blocks in the primary specification;
 - standardizing components separately within each year;
 - treating NDVI and VH as exploratory rather than primary EO components.
@@ -252,6 +259,33 @@ outputs/tables/check_2019_historical_vs_posas.csv
 
 No discontinuity in total municipal population was detected between the two sources.
 
+## 4.3 Age-structure indicators
+
+The same ISTAT files report population by single year of age on 1 January. They are used to build two standard age-structure indicators for every municipality and year (2014-2026):
+
+$$
+\text{OAI}_{i,t} = 100 \cdot \frac{\text{Pop}^{65+}_{i,t}}{\text{Pop}^{0-14}_{i,t}}
+\qquad
+\text{YA}_{i,t} = \frac{\text{Pop}^{20-39}_{i,t}}{\text{Pop}_{i,t}}
+$$
+
+where OAI is the ISTAT old-age index (*indice di vecchiaia*) and YA is the share of young adults.
+
+Checks:
+
+- 1196 municipality-year rows, 0 duplicates;
+- age-group totals match the population panel in every municipality-year;
+- the 2019 historical and POSAS age groups (0-14, 20-39, 65+) match exactly in all 92 municipalities.
+
+The old-age index ranges from about 116 to 1900 (Poggiodomo), so it enters the index in logs.
+
+Outputs:
+
+```text
+DATASET/processed/umbria_age_structure_2014_2026.csv
+outputs/tables/check_2019_age_structure_historical_vs_posas.csv
+```
+
 ---
 
 # 5. Prediction target and demographic predictors
@@ -278,7 +312,7 @@ $$
 g_{i,t}^{(2)} = \log\left(\text{Pop}_{i,t}\right) - \log\left(\text{Pop}_{i,t-2}\right)
 $$
 
-The demographic baseline is intentionally small and interpretable so that the incremental contribution of EO information remains measurable.
+This compact set is the baseline of the original predictive screening (Section 9). The composite index additionally uses the age-structure indicators of Section 4.3, and Section 9.2 repeats the screening with them.
 
 Modeling-base output:
 
@@ -548,7 +582,7 @@ $$
 
 exact municipality-level matches, with mean difference equal to 0 and maximum absolute difference equal to 0.
 
-This provides evidence of consistency between the two demographic sources at their point of overlap.
+This provides evidence of consistency between the two demographic sources at their point of overlap. The same holds for the age groups used by the age-structure indicators (0-14, 20-39, 65+), which also match exactly in 2019.
 
 The 2026 population value is an estimate and is therefore explicitly distinguished from the fully observed historical population values. Analyses whose future target depends on 2026 are treated as provisional.
 
@@ -778,6 +812,27 @@ The classification evidence is weak overall but shows a small positive EO contri
 
 At the default 0.5 probability threshold, both models classify all out-of-sample observations as decline, giving balanced accuracy 0.50, sensitivity 1.00 and specificity 0.00. This reflects the strong class imbalance in the validation sample and confirms that binary classification is only a secondary diagnostic. The continuous target and the relative vulnerability ranking remain the primary analytical framework.
 
+## 9.2 Screening against a richer demographic baseline
+
+The screening was repeated with the same temporal design after adding the two age-structure indicators (log old-age index, share aged 20-39) to the demographic baseline.
+
+| Model | Age structure vs compact baseline | EO gain vs compact baseline | EO gain vs full baseline |
+|---|---:|---:|---:|
+| OLS | -0.97% | +1.95% | +1.10% |
+| Ridge | -0.93% | +2.29% | +1.25% |
+| Random Forest | -1.02% | +2.80% | +3.78% |
+
+Values are out-of-sample MAE improvements (positive = lower error). The compact-baseline OLS and Random Forest figures reproduce Section 9 exactly; the Ridge figure differs slightly because this script tunes the penalty with `RidgeCV`.
+
+Two results matter. First, age structure does **not** reduce the error of point predictions of growth, even though it is the strongest single *ranking* signal (Section 12.2): it orders municipalities well but does not help predict the exact size of the change. Second, EO still lowers MAE modestly against the richer baseline, especially for the Random Forest.
+
+Outputs:
+
+```text
+outputs/tables/full_demographic_baseline_summary.csv
+outputs/tables/full_demographic_baseline_performance.csv
+```
+
 ---
 
 # 10. EO temporal-change analysis
@@ -828,25 +883,39 @@ $$
 
 More negative recent population growth corresponds to higher vulnerability.
 
-## 11.3 Demographic Risk Index
+## 11.3 Age structure
 
 $$
-\text{DRI}_{i,t} = z\left[\frac{\text{SF}_{i,t} + \text{DM}_{i,t}}{2}\right]
+\text{AS}_{i,t} = z\left[\frac{z\left(\log \text{OAI}_{i,t}\right) - z\left(\text{YA}_{i,t}\right)}{2}\right]
 $$
 
-This is the demographic-only benchmark.
+An older population and fewer young adults correspond to higher vulnerability.
 
-## 11.4 Primary EO component
+## 11.4 Demographic Risk Index
+
+$$
+\text{DRI}_{i,t} = z\left[\frac{\text{SF}_{i,t} + \text{DM}_{i,t} + \text{AS}_{i,t}}{3}\right]
+$$
+
+This is the demographic-only benchmark. The previous two-dimension version is kept for comparison:
+
+$$
+\text{DRI}^{\text{base}}_{i,t} = z\left[\frac{\text{SF}_{i,t} + \text{DM}_{i,t}}{2}\right]
+$$
+
+## 11.5 Primary EO component
 
 For the Core specification:
 
 $$
-\text{EOI}_{i,t} = -z\left(\text{VIIRS}_{i,t-1}\right)
+\text{EOI}_{i,t} = -z\left(\log \text{VIIRS}_{i,t-1}\right)
 $$
 
 Lower lagged nighttime-light intensity is therefore oriented toward higher vulnerability.
 
-## 11.5 EO-enhanced Core index
+The logarithm is used because raw radiance is strongly right-skewed (skewness about 3.5; annual z-scores from about -0.8 to +6.4). Without it, the EO component mainly separates the few urban municipalities and barely differentiates the small municipalities the index is meant to rank.
+
+## 11.6 EO-enhanced Core index
 
 $$
 \text{Core}_{i,t} = z\left[0.5\,\text{DRI}_{i,t} + 0.5\,\text{EOI}_{i,t}\right]
@@ -854,12 +923,12 @@ $$
 
 The 50/50 weighting is deliberately simple and transparent.
 
-## 11.6 Extended EO specification
+## 11.7 Extended EO specification
 
 The exploratory EO block also includes lagged Sentinel-2 NDVI and Sentinel-1 VH:
 
 $$
-\text{EOI}^{\text{ext}}_{i,t} = z\left[\frac{-z\left(\text{VIIRS}_{i,t-1}\right) + z\left(\text{NDVI}_{i,t-1}\right) + z\left(\text{VH}_{i,t-1}\right)}{3}\right]
+\text{EOI}^{\text{ext}}_{i,t} = z\left[\frac{-z\left(\log \text{VIIRS}_{i,t-1}\right) + z\left(\text{NDVI}_{i,t-1}\right) + z\left(\text{VH}_{i,t-1}\right)}{3}\right]
 $$
 
 and:
@@ -868,7 +937,7 @@ $$
 \text{Extended}_{i,t} = z\left[0.5\,\text{DRI}_{i,t} + 0.5\,\text{EOI}^{\text{ext}}_{i,t}\right]
 $$
 
-The NDVI and VH polarities are empirically informed and are **not interpreted as universal or causal**. For this reason, the Core specification remains the primary index even though the Extended version performs slightly better empirically.
+The NDVI and VH polarities are empirically informed and are **not interpreted as universal or causal**. Because they were chosen by looking at their association with future population change, the same outcome later used for validation, part of the Extended index's advantage is built in by construction. NDVI and VH are also correlated with municipality size (Spearman about 0.4-0.5), so they partly re-measure rurality. For these reasons the Core specification remains the primary index even though the Extended version performs slightly better empirically.
 
 Processed output:
 
@@ -898,109 +967,95 @@ Because higher vulnerability should correspond to more negative future growth, n
 
 | Index | Pearson | Spearman | AUC |
 |---|---:|---:|---:|
-| Demographic-only DRI | -0.2692 | -0.2774 | 0.5384 |
-| EO-enhanced Core | -0.2843 | -0.3071 | 0.5510 |
-| Extended EO-enhanced | **-0.3262** | **-0.3174** | **0.5747** |
+| DRI base (size + momentum) | -0.2692 | -0.2774 | 0.5384 |
+| Demographic-only DRI | -0.3370 | -0.3391 | 0.5724 |
+| EO-enhanced Core | -0.3424 | -0.3409 | 0.5675 |
+| Extended EO-enhanced | **-0.3635** | **-0.3476** | **0.5932** |
 
-The Extended specification gives the strongest empirical association with future decline.
+Two comparisons answer different questions.
 
-However, the **Core remains the primary specification** because it is more parsimonious and relies on the more directly interpretable VIIRS polarity.
+- **DRI base → DRI** (adding age structure): Spearman improves from -0.277 to -0.339 and AUC from 0.538 to 0.572.
+- **DRI → Core** (adding VIIRS): Spearman changes from -0.339 to -0.341 and AUC from 0.572 to 0.568, so essentially no change.
+
+Against the earlier two-dimension baseline, VIIRS appeared to help (Core vs DRI base). Once the demographic baseline also measures age structure, that apparent gain disappears.
 
 For the Core index, mean future two-year population change is approximately:
 
-- lowest-risk quintile: **-0.64%**;
-- highest-risk quintile: **-1.97%**.
+- lowest-risk quintile: **-0.49%**;
+- highest-risk quintile: **-2.17%**.
 
 Municipalities classified as more vulnerable therefore experience larger subsequent average population losses.
 
 ![Index validation by vulnerability quintile](outputs/figures/index_validation_quintiles.png)
 
-## 12.2 Population-size benchmark and incremental VIIRS information
+## 12.2 Single-dimension benchmarks and incremental VIIRS information
 
-A simple benchmark based only on structural population size was added to test whether the EO-enhanced index provides information beyond a very parsimonious demographic signal.
-
-The benchmark uses the same annual structural-fragility component already included in the DRI:
-
-$$
-\text{SF}_{i,t} = -z_t\left(\log\left(\text{Pop}_{i,t}\right)\right)
-$$
-
-Results on the main 2018-2023 validation sample are:
+Simple single-dimension scores test what each piece of information contributes on its own.
 
 | Indicator | Pearson | Spearman | AUC |
 |---|---:|---:|---:|
-| Population size only | -0.3018 | **-0.3087** | 0.5134 |
-| Demographic-only DRI | -0.2692 | -0.2774 | 0.5384 |
-| EO-enhanced Core | -0.2843 | **-0.3071** | 0.5510 |
-| Extended EO-enhanced | **-0.3262** | **-0.3174** | **0.5747** |
+| Population size only | -0.3018 | -0.3087 | 0.5134 |
+| Age structure only | -0.3577 | **-0.3495** | **0.6212** |
+| DRI base (size + momentum) | -0.2692 | -0.2774 | 0.5384 |
+| Demographic-only DRI | -0.3370 | -0.3391 | 0.5724 |
+| EO-enhanced Core | -0.3424 | -0.3409 | 0.5675 |
+| Extended EO-enhanced | **-0.3635** | -0.3476 | 0.5932 |
 
-The result is important for interpretation. Population size alone is already a strong rank benchmark: its Spearman correlation with future population growth (-0.3087) is essentially the same as the Core index (-0.3071). Therefore, the Core result should not be interpreted as evidence that VIIRS adds a large amount of independent predictive information beyond municipality size.
-
-At the same time, the Core improves binary decline discrimination relative to population size alone:
-
-$$
-\text{AUC}: 0.5134 \rightarrow 0.5510
-$$
-
-To quantify how much of the VIIRS signal is distinct from municipality size, VIIRS was also evaluated conditional on $\log(\text{Pop})$ and year effects.
+Age structure alone is the strongest single signal, both for ranking and for decline discrimination. Population size alone ranks about as well as the old Core index did. Note that the composite indices are not tuned to beat these single components: their weights are fixed a priori.
 
 VIIRS is strongly associated with municipality size:
 
 - Pearson correlation with $\log(\text{Pop})$: **0.5673**;
 - Spearman correlation with $\log(\text{Pop})$: **0.6830**.
 
-After controlling for municipality size and year, the remaining association with future growth is small:
+Its incremental association with future growth was tested in two ways.
 
-- partial Pearson correlation: **0.0634**;
-- partial rank correlation: **0.1099**.
+| Conditioning set | Partial Pearson | Partial rank corr. | $R^2$ without VIIRS | $R^2$ with VIIRS | $\Delta R^2$ |
+|---|---:|---:|---:|---:|---:|
+| $\log(\text{Pop})$ + year (raw VIIRS) | 0.0634 | 0.1099 | 0.1049 | 0.1084 | 0.0036 |
+| Size + momentum + age structure + year (log VIIRS) | 0.0682 | 0.0505 | 0.1566 | 0.1606 | 0.0039 |
 
-The corresponding linear-model $R^2$ changes only from:
+For comparison, adding age structure to size and year effects raises $R^2$ from 0.105 to 0.155 ($\Delta R^2 \approx 0.05$), more than ten times what VIIRS adds in either specification. Momentum adds very little on top of size (0.105 → 0.107).
 
-$$
-0.1049 \rightarrow 0.1084
-$$
-
-when VIIRS is added to population size and year effects, for an incremental:
-
-$$
-\Delta R^2 = 0.0036
-$$
-
-The conclusion is therefore deliberately cautious: **VIIRS provides complementary territorial information, but a substantial part of its signal overlaps with structural municipality size and its independent short-term predictive contribution is limited.**
+The conclusion is therefore deliberately cautious: **VIIRS carries territorial information that overlaps strongly with municipality size and age structure, and its independent short-term contribution is small.**
 
 Outputs:
 
 ```text
 outputs/tables/size_only_index_benchmark.csv
 outputs/tables/viirs_increment_beyond_population_size.csv
+outputs/tables/viirs_increment_beyond_full_demography.csv
 ```
 
 ## 12.3 Binary decline discrimination
 
 AUC is used as a secondary validation measure to assess whether the indices distinguish municipalities that subsequently decline from those that do not.
 
-The decline rate in the main validation sample is high, so AUC is more informative than raw classification accuracy.
+The decline rate in the main validation sample is high (about 84%), so AUC is more informative than raw classification accuracy.
 
 The AUC values remain modest:
 
-- DRI: 0.5384;
-- Core: 0.5510;
-- Extended: 0.5747.
+- DRI base: 0.5384;
+- DRI: 0.5724;
+- Core: 0.5675;
+- Extended: 0.5932.
 
 The indicator should therefore not be described as a highly accurate classifier. Its main value is relative vulnerability ordering.
 
 ## 12.4 Cluster bootstrap
 
-Municipalities are resampled as clusters so that repeated observations from the same municipality remain grouped.
+Municipalities are resampled as clusters (1000 replications) so that repeated observations from the same municipality remain grouped. Positive values indicate an improvement of the second index over the first.
 
-For Core relative to DRI:
+| Comparison | Metric | Estimate | 95% interval | P(improvement) |
+|---|---|---:|---:|---:|
+| DRI base → DRI (age structure) | Spearman | +0.0616 | [+0.0295, +0.0955] | 1.000 |
+| DRI base → DRI (age structure) | AUC | +0.0340 | [+0.0098, +0.0561] | 0.997 |
+| DRI → Core (VIIRS) | Spearman | +0.0019 | [-0.0436, +0.0457] | 0.518 |
+| DRI → Core (VIIRS) | AUC | -0.0049 | [-0.0430, +0.0313] | 0.399 |
+| DRI → Extended (VIIRS, NDVI, VH) | Spearman | +0.0086 | [-0.0451, +0.0560] | 0.604 |
+| DRI → Extended (VIIRS, NDVI, VH) | AUC | +0.0208 | [-0.0230, +0.0602] | 0.805 |
 
-- observed Spearman improvement: +0.0297;
-- bootstrap mean improvement: +0.0296;
-- 95% bootstrap interval: [-0.0092, 0.0662];
-- bootstrap probability of improvement: 0.937.
-
-The evidence is favorable but not definitive because the interval includes zero.
+The improvement from age structure is clearly different from zero. The improvements from EO are not: their intervals are centred near zero.
 
 ---
 
@@ -1018,14 +1073,15 @@ Sensitivity checks considered:
 
 - 70% demographic / 30% EO;
 - 30% demographic / 70% EO;
-- min-max normalization with 50/50 weights.
+- min-max normalization with 50/50 weights;
+- raw instead of log VIIRS.
 
 Relative to the primary specification:
 
-- yearly rank correlations are approximately 0.970-0.995;
-- top-20% overlap is approximately 0.865-0.947.
+- yearly rank correlations are approximately 0.975-0.997;
+- top-20% overlap is approximately 0.872-0.962.
 
-The main territorial ordering is therefore stable under reasonable changes in weighting and normalization.
+The main territorial ordering is therefore stable under reasonable changes in weighting, normalization and VIIRS transformation. The log transformation barely changes validation performance (Core Spearman -0.341 with log VIIRS, -0.342 with raw VIIRS); it is retained for measurement reasons, not because it performs better.
 
 The primary specification is not re-optimized based on these results.
 
@@ -1039,19 +1095,19 @@ The ten municipalities with the highest Core vulnerability scores in 2024 are:
 
 1. Poggiodomo
 2. Vallo di Nera
-3. Sant'Anatolia di Narco
-4. Scheggino
-5. Parrano
-6. Costacciaro
-7. Polino
-8. Montecchio
-9. Monteleone di Spoleto
-10. Porano
+3. Parrano
+4. Sant'Anatolia di Narco
+5. Polino
+6. Scheggino
+7. Monteleone di Spoleto
+8. Costacciaro
+9. Sellano
+10. Scheggia e Pascelupo
 
 Poggiodomo has the highest 2024 Core score:
 
 $$
-\text{Core} = 2.570
+\text{Core} = 3.569
 $$
 
 ![EO-enhanced vulnerability index in 2024](outputs/figures/map_eo_enhanced_index_2024_final.png)
@@ -1060,23 +1116,23 @@ Adding VIIRS does not simply reproduce the demographic ranking.
 
 Largest upward shifts from DRI to Core in 2024 include:
 
-- Preci: +22 positions;
-- Cascia: +17;
-- Nocera Umbra: +17;
-- Lisciano Niccone: +17;
-- Allerona: +16.
+- Cascia: +31 positions;
+- Norcia: +27;
+- Allerona: +26;
+- San Venanzo: +21;
+- Lisciano Niccone: +21.
 
 Largest downward shifts include:
 
-- Giove: -57 positions;
-- Citerna: -28;
-- Trevi: -26;
-- San Gemini: -20;
-- Fossato di Vico: -18.
+- Giove: -49 positions;
+- San Gemini: -25;
+- Trevi: -23;
+- Narni: -23;
+- Castel Viscardo: -23.
 
 ![Change in vulnerability ranking after adding EO](outputs/figures/map_eo_rank_shift_2024_final.png)
 
-These movements show that the EO component changes the relative classification of some municipalities rather than uniformly shifting all scores.
+These movements show that the EO component changes the relative classification of some municipalities rather than uniformly shifting all scores. Several of the upward shifts (Cascia, Norcia) are in the area hit by the 2016 Central Italy earthquake, where nighttime lights may capture settlement disruption that resident-population figures do not; this is a hypothesis for interpretation, not a tested result.
 
 Because indices are standardized separately within each year, changes through time must be interpreted as **changes in relative position within Umbria**, not as direct changes in an absolute vulnerability scale.
 
@@ -1086,29 +1142,29 @@ Because indices are standardized separately within each year, changes through ti
 
 The project supports five main conclusions.
 
-1. **Municipality size is already a strong structural benchmark.**
+1. **The answer depends on the demographic baseline.**
 
-   The population-size-only score reaches a Spearman correlation of -0.3087 with future two-year population growth, showing that structural scale alone contains substantial information about relative demographic vulnerability in Umbria.
+   Against a two-dimension baseline (size + momentum), adding lagged VIIRS appeared to improve the indicator. Against a baseline that also measures age structure, the improvement disappears: Core and DRI have essentially the same Spearman correlation (-0.341 vs -0.339) and AUC (0.568 vs 0.572), and the bootstrap interval for the difference is centred on zero.
 
-2. **Lagged EO adds complementary information, but the independent contribution of VIIRS is modest.**
+2. **Age structure is the strongest single signal in official statistics.**
 
-   The Core index reaches a Spearman correlation of -0.3071 and an AUC of 0.5510. Its rank association is essentially the same as the population-size-only benchmark, although decline discrimination improves relative to size alone.
+   The age-structure dimension alone reaches a Spearman correlation of -0.350 and an AUC of 0.621, better than any composite index. Adding it to the DRI is a clearly significant improvement (bootstrap 95% interval for the Spearman gain: [+0.030, +0.096]).
 
-3. **A substantial part of the VIIRS signal overlaps with municipality size.**
+3. **Most of the VIIRS signal overlaps with size and age structure.**
 
-   VIIRS has a Spearman correlation of 0.6830 with $\log(\text{Pop})$. After controlling for population size and year effects, the partial rank association with future growth is only 0.1099 and the incremental $R^2$ is 0.0036.
+   VIIRS has a Spearman correlation of 0.683 with $\log(\text{Pop})$. After controlling for the full demographic block, the incremental $R^2$ of log VIIRS is 0.004, against about 0.05 for age structure added to size.
 
 4. **The Extended specification performs best empirically, but Core remains the primary indicator.**
 
-   The Extended index reaches the strongest overall Pearson, Spearman and AUC values, but NDVI and VH polarities are more context-dependent and empirically informed. The Core therefore remains the more defensible primary specification.
+   NDVI and VH polarities were informed by the validation outcome and their gain is not statistically distinguishable from zero, so the Core remains the more defensible primary specification.
 
-5. **EO is more useful as structural territorial context than as a strong short-term forecasting signal.**
+5. **EO is more useful as structural territorial context than as a forecasting signal.**
 
-   EO levels show clearer relationships with future demographic outcomes than annual EO changes, while the additional predictive gain after controlling for structural size is limited.
+   In point prediction, EO still lowers out-of-sample MAE modestly even against the richer baseline (about 1-4%), and EO changes the ranking of specific municipalities in an interpretable way. EO levels behave more consistently than annual EO changes.
 
 The final interpretation is therefore deliberately cautious:
 
-> **Municipality size already provides a strong demographic benchmark. Lagged Earth Observation — especially nighttime lights — adds modest complementary territorial information, but much of the VIIRS signal overlaps with structural population size. EO should therefore complement official statistics rather than be interpreted as a strong independent predictor of future depopulation.**
+> **Earth Observation does not substantially improve depopulation vulnerability assessment once official demographic statistics are used fully. Age structure from ISTAT data carries most of the signal; lagged nighttime lights mostly re-measure municipality size and ageing. EO should complement official statistics as territorial context, not be presented as a strong independent predictor of future depopulation.**
 
 ---
 
@@ -1124,6 +1180,8 @@ The project has several important limitations.
 - EO indicators are proxies and do not have direct demographic interpretations.
 - The 2024 future target uses estimated 2026 population and is therefore treated as provisional.
 - Equal weighting is a transparent normative choice rather than an estimated optimal weighting scheme.
+- The age-structure dimension was added after the first version of the project, and the comparison with the earlier baseline is shown openly; its polarity and weights were fixed from demographic theory, not tuned on the validation data.
+- Natural balance and migration flows are not included; they would require the ISTAT demographic balance files.
 - The results are associative and predictive, not causal.
 
 These limitations are part of the interpretation of the indicator rather than problems to be hidden.
@@ -1138,6 +1196,7 @@ Satellite-Depopulation-Umbria/
 ├── DATASET/
 │   └── processed/
 │       ├── umbria_population_2014_2026.csv
+│       ├── umbria_age_structure_2014_2026.csv
 │       ├── umbria_municipalities_2026.geojson
 │       ├── modeling_base_2017_2024.csv
 │       ├── sentinel2_features_2017_2024.csv
@@ -1155,7 +1214,8 @@ Satellite-Depopulation-Umbria/
 │   ├── demography/
 │   │   ├── build_population_panel.py
 │   │   ├── check_2019_consistency.py
-│   │   └── build_modeling_base.py
+│   │   ├── build_modeling_base.py
+│   │   └── build_age_structure_indicators.py
 │   │
 │   ├── geospatial/
 │   │   └── check_municipality_boundaries.py
@@ -1184,7 +1244,8 @@ Satellite-Depopulation-Umbria/
 │   │   ├── compare_baseline_satellite_models.py
 │   │   ├── compare_ridge_models.py
 │   │   ├── compare_random_forest_models.py
-│   │   └── compare_logistic_models.py
+│   │   ├── compare_logistic_models.py
+│   │   └── compare_full_demographic_baseline.py
 │   │
 │   └── index_construction/
 │       ├── 01_analyze_eo_temporal_changes.py
@@ -1260,16 +1321,17 @@ outputs/figures/
 The analytical pipeline should be run in the following logical order:
 
 ```text
-demography
+demography (population panel, age structure)
 → geospatial checks
 → satellite QC
 → satellite feature extraction
 → integrated modeling dataset
 → temporal predictive screening
 → logistic decline classification
+→ screening against the full demographic baseline
 → index construction
 → validation
-→ population-size benchmark and incremental VIIRS check
+→ single-dimension benchmarks and incremental VIIRS check
 → sensitivity analysis
 → territorial interpretation
 ```
@@ -1281,6 +1343,7 @@ demography
 Completed components:
 
 - [x] demographic population panel;
+- [x] age-structure indicators;
 - [x] demographic target construction;
 - [x] municipality-boundary validation;
 - [x] satellite feasibility and quality control;
@@ -1294,10 +1357,11 @@ Completed components:
 - [x] Ridge predictive screening;
 - [x] Random Forest predictive screening;
 - [x] Logistic decline classification;
+- [x] screening against the full demographic baseline;
 - [x] EO level-versus-change analysis;
 - [x] composite-index construction;
 - [x] index validation;
-- [x] population-size benchmark and incremental VIIRS check;
+- [x] single-dimension benchmarks and incremental VIIRS checks;
 - [x] municipality-cluster bootstrap;
 - [x] weighting and normalization sensitivity analysis;
 - [x] territorial interpretation and final maps.
@@ -1305,13 +1369,13 @@ Completed components:
 Primary specification:
 
 ```text
-Demographic vulnerability + lagged VIIRS
+Demographic vulnerability (size + momentum + age structure) + lagged log VIIRS
 ```
 
 Extended specification:
 
 ```text
-Demographic vulnerability + lagged VIIRS + lagged NDVI + lagged VH
+Demographic vulnerability + lagged log VIIRS + lagged NDVI + lagged VH
 ```
 
-The primary focus remains the **interpretable EO-enhanced composite vulnerability indicator**, not predictive-model complexity.
+The primary focus remains the **interpretable EO-enhanced composite vulnerability indicator**, not predictive-model complexity.

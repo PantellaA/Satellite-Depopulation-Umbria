@@ -1,5 +1,6 @@
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 
@@ -10,6 +11,9 @@ GROWTH_2Y = "growth_log_past_2y"
 VIIRS = "viirs_rad_annual_weighted_mean_lag1"
 NDVI = "s2_ndvi_summer_mean_lag1"
 VH = "s1_vh_annual_mean_lag1"
+
+OLD_AGE_INDEX = "old_age_index"
+YOUNG_ADULTS = "share_young_adults"
 
 TARGET = "target_log_growth_2y"
 
@@ -26,6 +30,11 @@ ROOT = find_project_root()
 INPUT_FILE = (
     ROOT / "DATASET" / "processed"
     / "modeling_dataset_lagged_eo.csv"
+)
+
+AGE_FILE = (
+    ROOT / "DATASET" / "processed"
+    / "umbria_age_structure_2014_2026.csv"
 )
 
 OUTPUT_FILE = (
@@ -102,6 +111,24 @@ def main():
         .str.zfill(6)
     )
 
+    # ISTAT age structure on 1 January of the origin year t.
+    age = pd.read_csv(
+        AGE_FILE,
+        dtype={"codice_comune": str},
+    )
+    df = df.merge(
+        age[["codice_comune", "anno", OLD_AGE_INDEX, YOUNG_ADULTS]],
+        on=["codice_comune", "anno"],
+        how="left",
+        validate="1:1",
+    )
+
+    # Both indicators are strongly right-skewed (VIIRS skewness ~3.5;
+    # old-age index up to ~1900 in the smallest municipalities), so they
+    # enter the index in logs before annual standardization.
+    df["log_old_age_index"] = np.log(df[OLD_AGE_INDEX])
+    df["log_viirs_lag1"] = np.log(df[VIIRS])
+
     df = (
         df.sort_values(["anno", "codice_comune"])
         .reset_index(drop=True)
@@ -126,6 +153,8 @@ def main():
         VIIRS,
         NDVI,
         VH,
+        "log_old_age_index",
+        YOUNG_ADULTS,
         TARGET,
         "anno",
         "codice_comune",
@@ -152,6 +181,8 @@ def main():
         VIIRS,
         NDVI,
         VH,
+        "log_old_age_index",
+        YOUNG_ADULTS,
     ]
 
     missing_values = df[predictors].isna().sum()
@@ -178,7 +209,9 @@ def main():
     df["z_log_pop"] = zscore_by_year(df, POP)
     df["z_growth_1y"] = zscore_by_year(df, GROWTH_1Y)
     df["z_growth_2y"] = zscore_by_year(df, GROWTH_2Y)
-    df["z_viirs"] = zscore_by_year(df, VIIRS)
+    df["z_viirs"] = zscore_by_year(df, "log_viirs_lag1")
+    df["z_old_age_index"] = zscore_by_year(df, "log_old_age_index")
+    df["z_young_adults"] = zscore_by_year(df, YOUNG_ADULTS)
     df["z_ndvi"] = zscore_by_year(df, NDVI)
     df["z_vh"] = zscore_by_year(df, VH)
 
@@ -187,6 +220,8 @@ def main():
     df["risk_growth_1y"] = -df["z_growth_1y"]
     df["risk_growth_2y"] = -df["z_growth_2y"]
     df["risk_viirs"] = -df["z_viirs"]
+    df["risk_old_age_index"] = df["z_old_age_index"]
+    df["risk_young_adults"] = -df["z_young_adults"]
 
     # Exploratory territorial-context orientations.
     df["risk_ndvi_context"] = df["z_ndvi"]
@@ -208,10 +243,35 @@ def main():
         )
     )
 
-    dri_raw = (
+    age_structure_raw = (
+        df["risk_old_age_index"]
+        + df["risk_young_adults"]
+    ) / 2
+
+    df["demographic_age_structure"] = (
+        standardize_series_by_year(
+            df,
+            age_structure_raw,
+        )
+    )
+
+    # Previous two-dimension DRI (size + momentum), kept as a benchmark.
+    dri_base_raw = (
         df["demographic_structural_fragility"]
         + df["demographic_momentum"]
     ) / 2
+
+    df["dri_base"] = standardize_series_by_year(
+        df,
+        dri_base_raw,
+    )
+
+    # Primary DRI: three equally weighted demographic dimensions.
+    dri_raw = (
+        df["demographic_structural_fragility"]
+        + df["demographic_momentum"]
+        + df["demographic_age_structure"]
+    ) / 3
 
     df["dri"] = standardize_series_by_year(
         df,
@@ -458,8 +518,11 @@ def main():
         "depopulation vulnerability."
     )
     print(
-        "- Core index = demographic vulnerability "
-        "+ VIIRS."
+        "- DRI = population size + demographic momentum "
+        "+ age structure."
+    )
+    print(
+        "- Core index = DRI + log VIIRS."
     )
     print(
         "- Extended index additionally includes "

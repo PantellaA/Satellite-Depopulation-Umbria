@@ -25,6 +25,7 @@ TARGET_PCT = "target_pct_change_2y"
 ID = "codice_comune"
 
 INDICES = {
+    "DRI base": "dri_base",
     "DRI": "dri",
     "Core": "index_core",
     "Extended": "index_extended",
@@ -90,6 +91,12 @@ def bootstrap_validation(d, B=1000, seed=42):
             )
 
         results.append({
+            "dri_minus_dri_base_spearman":
+                rho["DRI base"] - rho["DRI"],
+
+            "dri_minus_dri_base_auc":
+                auc["DRI"] - auc["DRI base"],
+
             "core_minus_dri_spearman":
                 rho["DRI"] - rho["Core"],
 
@@ -245,6 +252,14 @@ observed = (
 )
 
 observed_improvements = {
+    "dri_minus_dri_base_spearman":
+        observed.loc["DRI base", "spearman"]
+        - observed.loc["DRI", "spearman"],
+
+    "dri_minus_dri_base_auc":
+        observed.loc["DRI", "auc_decline"]
+        - observed.loc["DRI base", "auc_decline"],
+
     "core_minus_dri_spearman":
         observed.loc["DRI", "spearman"]
         - observed.loc["Core", "spearman"],
