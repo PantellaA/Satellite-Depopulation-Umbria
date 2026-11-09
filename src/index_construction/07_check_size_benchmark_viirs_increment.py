@@ -41,6 +41,8 @@ def main():
 
     indicators = {
         "Population size only": "demographic_structural_fragility",
+        "Age structure only": "demographic_age_structure",
+        "DRI base (size + momentum)": "dri_base",
         "DRI": "dri",
         "Core": "index_core",
         "Extended": "index_extended",
@@ -79,6 +81,40 @@ def main():
         np.column_stack([log_pop.to_numpy(), viirs.to_numpy(), year_dummies.to_numpy()]),
     )
 
+    # Same test, conditioning on the full demographic block used by the DRI
+    # (size, momentum, age structure) and using log VIIRS as in the index.
+    log_viirs = np.log(viirs)
+    full_controls = np.column_stack([
+        log_pop.to_numpy(),
+        df["demographic_momentum"].to_numpy(),
+        df["demographic_age_structure"].to_numpy(),
+        year_dummies.to_numpy(),
+    ])
+    full_rank_controls = np.column_stack([
+        log_pop.rank(method="average").to_numpy(),
+        df["demographic_momentum"].rank(method="average").to_numpy(),
+        df["demographic_age_structure"].rank(method="average").to_numpy(),
+        year_dummies.to_numpy(),
+    ])
+    r2_full = ols_r2(target, full_controls)
+    r2_full_viirs = ols_r2(
+        target, np.column_stack([full_controls, log_viirs.to_numpy()])
+    )
+    full_results = pd.DataFrame([{
+        "partial_pearson_logviirs_target":
+            correlation(residualize(log_viirs, full_controls),
+                        residualize(target, full_controls)),
+        "partial_rank_correlation_logviirs_target":
+            correlation(residualize(log_viirs.rank(method="average"), full_rank_controls),
+                        residualize(target.rank(method="average"), full_rank_controls)),
+        "r2_full_demography_year": r2_full,
+        "r2_full_demography_logviirs_year": r2_full_viirs,
+        "delta_r2_logviirs": r2_full_viirs - r2_full,
+    }])
+    full_results.to_csv(
+        OUTPUT_DIR / "viirs_increment_beyond_full_demography.csv", index=False
+    )
+
     viirs_results = pd.DataFrame([{
         "viirs_logpop_pearson": viirs.corr(log_pop, method="pearson"),
         "viirs_logpop_spearman": viirs.corr(log_pop, method="spearman"),
@@ -94,6 +130,8 @@ def main():
     print(benchmark.round(4).to_string(index=False))
     print("\nVIIRS conditional on population size")
     print(viirs_results.round(4).to_string(index=False))
+    print("\nLog VIIRS conditional on full demographic block")
+    print(full_results.round(4).to_string(index=False))
 
 
 if __name__ == "__main__":

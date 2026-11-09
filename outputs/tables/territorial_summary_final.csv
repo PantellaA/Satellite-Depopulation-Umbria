@@ -1,51 +1,51 @@
 ﻿category,position,codice_comune,comune,value,detail_1,detail_2
-Highest vulnerability 2024,1,054042,Poggiodomo,2.569875996878453,1,1
-Highest vulnerability 2024,2,054058,Vallo di Nera,2.066106777996491,2,3
-Highest vulnerability 2024,3,054045,Sant'Anatolia di Narco,2.054571903714838,3,2
-Highest vulnerability 2024,4,054047,Scheggino,1.4960416822695892,4,4
-Highest vulnerability 2024,5,055025,Parrano,1.2413793359001877,5,7
-Highest vulnerability 2024,6,054016,Costacciaro,1.2166934934739893,6,6
-Highest vulnerability 2024,7,055027,Polino,1.2153653649118883,7,9
-Highest vulnerability 2024,8,055018,Montecchio,1.081589120283339,8,8
-Highest vulnerability 2024,9,054031,Monteleone di Spoleto,1.0637154688720054,9,14
-Highest vulnerability 2024,10,055028,Porano,1.0436424517021123,10,5
-Largest upward EO shift 2024,1,054043,Preci,22.0,75,53
-Largest upward EO shift 2024,2,054007,Cascia,17.0,55,38
-Largest upward EO shift 2024,3,054034,Nocera Umbra,17.0,64,47
-Largest upward EO shift 2024,4,054025,Lisciano Niccone,17.0,69,52
-Largest upward EO shift 2024,5,055002,Allerona,16.0,53,37
-Largest upward EO shift 2024,6,054057,Valfabbrica,15.0,60,45
-Largest upward EO shift 2024,7,055004,Amelia,15.0,74,59
-Largest upward EO shift 2024,8,054035,Norcia,11.0,43,32
-Largest upward EO shift 2024,9,054024,Gubbio,11.0,83,72
-Largest upward EO shift 2024,10,054059,Valtopina,11.0,47,36
-Largest downward EO shift 2024,1,055014,Giove,-57.0,27,84
-Largest downward EO shift 2024,2,054011,Citerna,-28.0,49,77
-Largest downward EO shift 2024,3,054054,Trevi,-26.0,42,68
-Largest downward EO shift 2024,4,055029,San Gemini,-20.0,41,61
-Largest downward EO shift 2024,5,054019,Fossato di Vico,-18.0,31,49
-Largest downward EO shift 2024,6,054053,Torgiano,-17.0,70,87
-Largest downward EO shift 2024,7,054030,Montefalco,-13.0,45,58
-Largest downward EO shift 2024,8,055005,Arrone,-11.0,30,41
-Largest downward EO shift 2024,9,055011,Fabro,-11.0,28,39
-Largest downward EO shift 2024,10,055010,Castel Viscardo,-11.0,23,34
-Largest relative increase 2018-2024,1,055028,Porano,47.0,57,10
-Largest relative increase 2018-2024,2,054036,Paciano,26.0,49,23
-Largest relative increase 2018-2024,3,055003,Alviano,23.0,39,16
-Largest relative increase 2018-2024,4,055017,Montecastrilli,19.0,63,44
-Largest relative increase 2018-2024,5,055029,San Gemini,18.0,79,61
-Largest relative increase 2018-2024,6,055026,Penna in Teverina,18.0,48,30
-Largest relative increase 2018-2024,7,054031,Monteleone di Spoleto,17.0,26,9
-Largest relative increase 2018-2024,8,055011,Fabro,17.0,56,39
-Largest relative increase 2018-2024,9,055024,Otricoli,14.0,28,14
-Largest relative increase 2018-2024,10,055005,Arrone,14.0,55,41
-Largest relative decrease 2018-2024,1,054043,Preci,-46.0,7,53
-Largest relative decrease 2018-2024,2,054025,Lisciano Niccone,-29.0,23,52
-Largest relative decrease 2018-2024,3,054005,Campello sul Clitunno,-24.0,24,48
-Largest relative decrease 2018-2024,4,054007,Cascia,-23.0,15,38
-Largest relative decrease 2018-2024,5,055020,Montegabbione,-23.0,5,28
-Largest relative decrease 2018-2024,6,054022,Gualdo Cattaneo,-18.0,38,56
-Largest relative decrease 2018-2024,7,054020,Fratta Todina,-18.0,44,62
-Largest relative decrease 2018-2024,8,054011,Citerna,-16.0,61,77
-Largest relative decrease 2018-2024,9,054019,Fossato di Vico,-16.0,33,49
-Largest relative decrease 2018-2024,10,054046,Scheggia e Pascelupo,-15.0,6,21
+Highest vulnerability 2024,1,054042,Poggiodomo,3.568636501113808,1,1
+Highest vulnerability 2024,2,054058,Vallo di Nera,1.9432500888398057,2,2
+Highest vulnerability 2024,3,055025,Parrano,1.8442976264775075,3,4
+Highest vulnerability 2024,4,054045,Sant'Anatolia di Narco,1.7404173827638965,4,3
+Highest vulnerability 2024,5,055027,Polino,1.4588241767407102,5,7
+Highest vulnerability 2024,6,054047,Scheggino,1.4339108378343222,6,8
+Highest vulnerability 2024,7,054031,Monteleone di Spoleto,1.4102266676264266,7,16
+Highest vulnerability 2024,8,054016,Costacciaro,1.3809743616567922,8,5
+Highest vulnerability 2024,9,054048,Sellano,1.2280314634836942,9,9
+Highest vulnerability 2024,10,054046,Scheggia e Pascelupo,1.2160434854738342,10,21
+Largest upward EO shift 2024,1,054043,Preci,32.0,68,36
+Largest upward EO shift 2024,2,054007,Cascia,31.0,69,38
+Largest upward EO shift 2024,3,054035,Norcia,27.0,62,35
+Largest upward EO shift 2024,4,055002,Allerona,26.0,57,31
+Largest upward EO shift 2024,5,055030,San Venanzo,21.0,37,16
+Largest upward EO shift 2024,6,054025,Lisciano Niccone,21.0,64,43
+Largest upward EO shift 2024,7,054024,Gubbio,20.0,80,60
+Largest upward EO shift 2024,8,054041,Pietralunga,18.0,38,20
+Largest upward EO shift 2024,9,054056,Umbertide,17.0,84,67
+Largest upward EO shift 2024,10,054057,Valfabbrica,16.0,56,40
+Largest downward EO shift 2024,1,055014,Giove,-49.0,26,75
+Largest downward EO shift 2024,2,055029,San Gemini,-25.0,40,65
+Largest downward EO shift 2024,3,054054,Trevi,-23.0,48,71
+Largest downward EO shift 2024,4,055022,Narni,-23.0,49,72
+Largest downward EO shift 2024,5,055010,Castel Viscardo,-23.0,18,41
+Largest downward EO shift 2024,6,054019,Fossato di Vico,-20.0,39,59
+Largest downward EO shift 2024,7,054050,Spello,-20.0,60,80
+Largest downward EO shift 2024,8,054011,Citerna,-19.0,66,85
+Largest downward EO shift 2024,9,054030,Montefalco,-19.0,44,63
+Largest downward EO shift 2024,10,055026,Penna in Teverina,-19.0,15,34
+Largest relative increase 2018-2024,1,055026,Penna in Teverina,27.0,61,34
+Largest relative increase 2018-2024,2,055028,Porano,23.0,47,24
+Largest relative increase 2018-2024,3,055006,Attigliano,16.0,84,68
+Largest relative increase 2018-2024,4,055011,Fabro,14.0,63,49
+Largest relative increase 2018-2024,5,055017,Montecastrilli,14.0,60,46
+Largest relative increase 2018-2024,6,054036,Paciano,13.0,40,27
+Largest relative increase 2018-2024,7,055004,Amelia,13.0,64,51
+Largest relative increase 2018-2024,8,054031,Monteleone di Spoleto,11.0,18,7
+Largest relative increase 2018-2024,9,055029,San Gemini,11.0,76,65
+Largest relative increase 2018-2024,10,055018,Montecchio,11.0,22,11
+Largest relative decrease 2018-2024,1,054043,Preci,-27.0,9,36
+Largest relative decrease 2018-2024,2,054025,Lisciano Niccone,-19.0,24,43
+Largest relative decrease 2018-2024,3,054020,Fratta Todina,-18.0,51,69
+Largest relative decrease 2018-2024,4,054007,Cascia,-15.0,23,38
+Largest relative decrease 2018-2024,5,054022,Gualdo Cattaneo,-15.0,43,58
+Largest relative decrease 2018-2024,6,055020,Montegabbione,-14.0,4,18
+Largest relative decrease 2018-2024,7,054005,Campello sul Clitunno,-13.0,35,48
+Largest relative decrease 2018-2024,8,054011,Citerna,-12.0,73,85
+Largest relative decrease 2018-2024,9,054008,Castel Ritaldi,-11.0,55,66
+Largest relative decrease 2018-2024,10,054026,Magione,-11.0,71,82

@@ -23,6 +23,10 @@ VIIRS = "viirs_rad_annual_weighted_mean_lag1"
 NDVI = "s2_ndvi_summer_mean_lag1"
 VH = "s1_vh_annual_mean_lag1"
 
+# Age-structure inputs created in 02_build_composite_indices.py
+OLD_AGE = "log_old_age_index"
+YOUNG = "share_young_adults"
+
 
 def z_by_year(df, col):
     mean = df.groupby("anno")[col].transform("mean")
@@ -48,84 +52,76 @@ def standardize_derived(df, x):
     return (x - mean) / sd
 
 
-def build_indices(df, normalization="z", demo_weight=0.5):
+def build_indices(df, normalization="z", demo_weight=0.5, viirs_scale="log"):
     """
     Returns:
         core index
         extended index
+
+    The primary specification uses annual z-scores, 50/50 weights and log VIIRS.
+    The demographic block always has three equally weighted dimensions:
+    population size, demographic momentum and age structure.
     """
 
     eo_weight = 1 - demo_weight
 
+    work = df.copy()
+    work["_viirs"] = (
+        np.log(work[VIIRS]) if viirs_scale == "log" else work[VIIRS]
+    )
+
     if normalization == "z":
 
         # Orientation: higher = higher vulnerability
-        pop = -z_by_year(df, POP)
-        g1 = -z_by_year(df, G1)
-        g2 = -z_by_year(df, G2)
+        pop = -z_by_year(work, POP)
+        g1 = -z_by_year(work, G1)
+        g2 = -z_by_year(work, G2)
+        old = z_by_year(work, OLD_AGE)
+        young = -z_by_year(work, YOUNG)
 
-        viirs = -z_by_year(df, VIIRS)
-        ndvi = z_by_year(df, NDVI)
-        vh = z_by_year(df, VH)
+        viirs = -z_by_year(work, "_viirs")
+        ndvi = z_by_year(work, NDVI)
+        vh = z_by_year(work, VH)
 
-        momentum = standardize_derived(
-            df,
-            (g1 + g2) / 2
-        )
-
-        dri = standardize_derived(
-            df,
-            (pop + momentum) / 2
-        )
+        momentum = standardize_derived(work, (g1 + g2) / 2)
+        age = standardize_derived(work, (old + young) / 2)
+        dri = standardize_derived(work, (pop + momentum + age) / 3)
 
         eoi_core = viirs
-
-        eoi_extended = standardize_derived(
-            df,
-            (viirs + ndvi + vh) / 3
-        )
+        eoi_extended = standardize_derived(work, (viirs + ndvi + vh) / 3)
 
         core = standardize_derived(
-            df,
-            demo_weight * dri
-            + eo_weight * eoi_core
+            work, demo_weight * dri + eo_weight * eoi_core
         )
-
         extended = standardize_derived(
-            df,
-            demo_weight * dri
-            + eo_weight * eoi_extended
+            work, demo_weight * dri + eo_weight * eoi_extended
         )
 
     elif normalization == "minmax":
 
         # All components between 0 and 1.
         # Higher = higher vulnerability.
-        pop = 1 - minmax_by_year(df, POP)
-        g1 = 1 - minmax_by_year(df, G1)
-        g2 = 1 - minmax_by_year(df, G2)
+        pop = 1 - minmax_by_year(work, POP)
+        g1 = 1 - minmax_by_year(work, G1)
+        g2 = 1 - minmax_by_year(work, G2)
+        old = minmax_by_year(work, OLD_AGE)
+        young = 1 - minmax_by_year(work, YOUNG)
 
-        viirs = 1 - minmax_by_year(df, VIIRS)
+        viirs = 1 - minmax_by_year(work, "_viirs")
 
         # Empirical orientation for extended version
-        ndvi = minmax_by_year(df, NDVI)
-        vh = minmax_by_year(df, VH)
+        ndvi = minmax_by_year(work, NDVI)
+        vh = minmax_by_year(work, VH)
 
         momentum = (g1 + g2) / 2
-        dri = (pop + momentum) / 2
+        age = (old + young) / 2
+        dri = (pop + momentum + age) / 3
 
         eoi_core = viirs
         eoi_extended = (viirs + ndvi + vh) / 3
 
-        core = (
-            demo_weight * dri
-            + eo_weight * eoi_core
-        )
-
-        extended = (
-            demo_weight * dri
-            + eo_weight * eoi_extended
-        )
+        core = demo_weight * dri + eo_weight * eoi_core
+        extended = demo_weight * dri + eo_weight * eoi_extended
 
     else:
         raise ValueError("Unknown normalization.")
@@ -189,23 +185,27 @@ print("Years:", df["anno"].min(), "-", df["anno"].max())
 
 
 specifications = [
-    ("z", 0.50),
-    ("z", 0.70),
-    ("z", 0.30),
-    ("minmax", 0.50),
+    ("z", 0.50, "log"),
+    ("z", 0.70, "log"),
+    ("z", 0.30, "log"),
+    ("minmax", 0.50, "log"),
+    ("z", 0.50, "raw"),
 ]
 
 variant_names = []
 
-for norm, demo_w in specifications:
+for norm, demo_w, viirs_scale in specifications:
 
     core, extended = build_indices(
         df,
         normalization=norm,
-        demo_weight=demo_w
+        demo_weight=demo_w,
+        viirs_scale=viirs_scale,
     )
 
     tag = f"{norm}_{int(demo_w*100)}_{int((1-demo_w)*100)}"
+    if viirs_scale != "log":
+        tag += f"_{viirs_scale}viirs"
 
     core_name = f"core_{tag}"
     ext_name = f"extended_{tag}"
