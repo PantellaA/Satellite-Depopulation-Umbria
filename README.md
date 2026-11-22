@@ -1057,6 +1057,41 @@ Municipalities are resampled as clusters (1000 replications) so that repeated ob
 
 The improvement from age structure is clearly different from zero. The improvements from EO are not: their intervals are centred near zero.
 
+## 12.5 What night lights measure: population density
+
+The VIIRS variable is the **mean** radiance over each municipality, i.e. light per unit of area. It is therefore closely related to population density, which can be computed from official statistics alone:
+
+$$
+\text{Density}_{i,t} = \frac{\text{Pop}_{i,t}}{\text{Area}_i}
+$$
+
+with the municipal area taken from the 2026 ISTAT boundaries.
+
+- Spearman correlation between lagged VIIRS radiance and density (2018-2023): **0.937**, between 0.930 and 0.949 in every single year;
+- for comparison, the correlation with population size is 0.683.
+
+Replacing night lights with density in the Core construction, $z\left[0.5\,\text{DRI} + 0.5\left(-z(\log \text{Density})\right)\right]$, gives:
+
+| Indicator | Spearman | AUC | $\Delta R^2$ over full demography |
+|---|---:|---:|---:|
+| Core (DRI + night lights) | -0.3409 | 0.5675 | 0.0039 |
+| Core with density instead of night lights | -0.3484 | 0.5755 | 0.0041 |
+
+Adding log VIIRS on top of log density and the full demographic block raises $R^2$ by only **0.0003** (0.1607 → 0.1610).
+
+In 2024, the DRI → Core rank shift is positively related to municipal area (Spearman 0.47) and negatively to density (-0.44): night lights move sparsely settled municipalities up and compact ones down (Section 14).
+
+The night-light signal is therefore largely reproducible from ISTAT population data and municipal boundaries.
+
+Outputs:
+
+```text
+outputs/tables/viirs_density_correlations.csv
+outputs/tables/viirs_density_index_comparison.csv
+outputs/tables/viirs_density_increment.csv
+outputs/tables/viirs_density_rank_shift_2024.csv
+```
+
 ---
 
 # 13. Sensitivity and robustness
@@ -1116,7 +1151,8 @@ Adding VIIRS does not simply reproduce the demographic ranking.
 
 Largest upward shifts from DRI to Core in 2024 include:
 
-- Cascia: +31 positions;
+- Preci: +32 positions;
+- Cascia: +31;
 - Norcia: +27;
 - Allerona: +26;
 - San Venanzo: +21;
@@ -1132,7 +1168,7 @@ Largest downward shifts include:
 
 ![Change in vulnerability ranking after adding EO](outputs/figures/map_eo_rank_shift_2024_final.png)
 
-These movements show that the EO component changes the relative classification of some municipalities rather than uniformly shifting all scores. Several of the upward shifts (Cascia, Norcia) are in the area hit by the 2016 Central Italy earthquake, where nighttime lights may capture settlement disruption that resident-population figures do not; this is a hypothesis for interpretation, not a tested result.
+These movements show that the EO component changes the relative classification of some municipalities rather than uniformly shifting all scores. The three largest upward shifts (Preci, Cascia, Norcia) are sparsely settled mountain municipalities (about 9-16 residents per km² in 2024), while the largest downward shift, Giove, is a small but compact town (about 121 residents per km²), which matches the density pattern of Section 12.5. Preci, Cascia and Norcia are also in the area hit by the 2016 Central Italy earthquake, where nighttime lights might capture settlement disruption that resident-population figures do not; with these data the two explanations cannot be separated, so this remains a hypothesis, not a tested result.
 
 Because indices are standardized separately within each year, changes through time must be interpreted as **changes in relative position within Umbria**, not as direct changes in an absolute vulnerability scale.
 
@@ -1148,11 +1184,11 @@ The project supports five main conclusions.
 
 2. **Age structure is the strongest single signal in official statistics.**
 
-   The age-structure dimension alone reaches a Spearman correlation of -0.350 and an AUC of 0.621, better than any composite index. Adding it to the DRI is a clearly significant improvement (bootstrap 95% interval for the Spearman gain: [+0.030, +0.096]).
+   The age-structure dimension alone reaches a Spearman correlation of -0.350 and an AUC of 0.621, better than any composite index. Adding it to the DRI is a clearly significant improvement (bootstrap 95% interval for the Spearman gain: [+0.029, +0.095]).
 
-3. **Most of the VIIRS signal overlaps with size and age structure.**
+3. **Most of the VIIRS signal overlaps with density, size and age structure.**
 
-   VIIRS has a Spearman correlation of 0.683 with $\log(\text{Pop})$. After controlling for the full demographic block, the incremental $R^2$ of log VIIRS is 0.004, against about 0.05 for age structure added to size.
+   VIIRS has a Spearman correlation of 0.683 with $\log(\text{Pop})$ and of 0.937 with population density. After controlling for the full demographic block, the incremental $R^2$ of log VIIRS is 0.004, against about 0.05 for age structure added to size, and a Core index built with density instead of night lights performs at least as well (Section 12.5).
 
 4. **The Extended specification performs best empirically, but Core remains the primary indicator.**
 
@@ -1164,7 +1200,7 @@ The project supports five main conclusions.
 
 The final interpretation is therefore deliberately cautious:
 
-> **Earth Observation does not substantially improve depopulation vulnerability assessment once official demographic statistics are used fully. Age structure from ISTAT data carries most of the signal; lagged nighttime lights mostly re-measure municipality size and ageing. EO should complement official statistics as territorial context, not be presented as a strong independent predictor of future depopulation.**
+> **Earth Observation does not substantially improve depopulation vulnerability assessment once official demographic statistics are used fully. Age structure from ISTAT data carries most of the signal; lagged nighttime lights mostly re-measure population density, size and ageing. EO should complement official statistics as territorial context, not be presented as a strong independent predictor of future depopulation.**
 
 ---
 
@@ -1254,7 +1290,8 @@ Satellite-Depopulation-Umbria/
 │       ├── 04_sensitivity_robustness.py
 │       ├── 05_territorial_interpretation.py
 │       ├── 06_finalize_territorial_outputs.py
-│       └── 07_check_size_benchmark_viirs_increment.py
+│       ├── 07_check_size_benchmark_viirs_increment.py
+│       └── 08_check_viirs_vs_density.py
 │
 ├── .gitignore
 ├── requirements.txt
@@ -1334,6 +1371,7 @@ demography (population panel, age structure)
 → single-dimension benchmarks and incremental VIIRS check
 → sensitivity analysis
 → territorial interpretation
+→ night lights versus population density
 ```
 
 ---
@@ -1362,6 +1400,7 @@ Completed components:
 - [x] composite-index construction;
 - [x] index validation;
 - [x] single-dimension benchmarks and incremental VIIRS checks;
+- [x] night lights versus population density check;
 - [x] municipality-cluster bootstrap;
 - [x] weighting and normalization sensitivity analysis;
 - [x] territorial interpretation and final maps.
